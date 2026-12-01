@@ -2,7 +2,69 @@
 
 **Diagnostic measurements, not an unbiased production-accuracy estimate.** This is a vendor-run evaluation on this repository's gold corpus. Cases overlap the local index's source data; variants of one location are not independent samples. Do not read these tables as a general accuracy ranking.
 
-The newest measurement is the OpenGeocoding 1.13.0 comparison below. The 4,183-query tables after it are an earlier, separate measurement; do not compare percentages across tables. Earlier comparisons, of OpenGeocoding 1.7.0 on 29,013 queries, 1.5.0 on 24,350, 1.0.1 on 18,129 and 0.18.0 on 11,671 matched queries, are in this file's history ([1.7.0](https://github.com/Mokto/opengeocoding/blob/fb6517a401820182ea879548dc0c39231326de90/SCORECARD.md), [1.5.0](https://github.com/Mokto/opengeocoding/blob/e1fb39ac6c13e22be80bc0749b88270c9641425c/SCORECARD.md), [1.0.1](https://github.com/Mokto/opengeocoding/blob/4b49315f1bf21fcd4b72275ed34639ae3fa7280b/SCORECARD.md), [0.18.0](https://github.com/Mokto/opengeocoding/blob/290f5226acb14a990d1094771c504399b530f8e9/SCORECARD.md)).
+The newest measurement is the Photon sample directly below, a one-engine addition scored against the OpenGeocoding 1.13.0 answers of the comparison after it. That 1.13.0 comparison is the newest full one. The 4,183-query tables after it are an earlier, separate measurement; do not compare percentages across tables. Earlier comparisons, of OpenGeocoding 1.7.0 on 29,013 queries, 1.5.0 on 24,350, 1.0.1 on 18,129 and 0.18.0 on 11,671 matched queries, are in this file's history ([1.7.0](https://github.com/Mokto/opengeocoding/blob/fb6517a401820182ea879548dc0c39231326de90/SCORECARD.md), [1.5.0](https://github.com/Mokto/opengeocoding/blob/e1fb39ac6c13e22be80bc0749b88270c9641425c/SCORECARD.md), [1.0.1](https://github.com/Mokto/opengeocoding/blob/4b49315f1bf21fcd4b72275ed34639ae3fa7280b/SCORECARD.md), [0.18.0](https://github.com/Mokto/opengeocoding/blob/290f5226acb14a990d1094771c504399b530f8e9/SCORECARD.md)).
+
+## Photon on a 2,359-case sample (1 December 2026)
+
+Nominatim, Photon and Pelias are the engines most OpenStreetMap users run. **Only Photon is measured here, and only on a sample.** The measurement used free hosted services only, with no local deployment. The public Photon instance asks for fair use, so the run is one request per second over a fixed sample, not the 26,219 queries of the table below. Nominatim has no hosted instance we may use for this volume (the OpenStreetMap Foundation's server allows one request per second and no bulk use; geocode.maps.co, already in the tables below, serves Nominatim). Pelias has no keyless hosted instance. Both adapters are in the evaluator and unit-tested on made-up responses, but no live query has been run through them; see [Providers not measured](#providers-not-measured).
+
+**Sample.** The 27,710 forward cases of the full corpus without the Korean school cases (the corpus of the 1.13.0 comparison; the OpenStreetMap global-address panel is not in it). Cases are ordered by SHA-256 of `osm-engines-2026|<case id>`: the first 2,000 are the world sample, and the first 500 US/Canada cases in that order are the US/Canada sample (141 of them are already in the world sample), 2,359 cases in all. Cases were chosen by this hash only, before any answer was seen. Variants of one location can fall in the sample together, and each sample is small, so per-country and per-registry cells hold a few dozen cases at most. The sample's JSONL SHA-256 is `54aa3197af6e73269555ca752a84acddc636b3e8e8b6e1595916631160d34387`.
+
+| Sample | Cases | OpenGeocoding 1.13.0 | Photon | Both pass | Only OpenGeocoding | Only Photon | Neither | Sign-test p |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| World | 2,000 | 1,825 (91.3%) | 1,029 (51.5%) | 995 | 830 | 34 | 141 | 2.1e-199 |
+| US/Canada | 500 | 491 (98.2%) | 129 (25.8%) | 128 | 363 | 1 | 8 | 1.9e-107 |
+| Both samples | 2,359 | 2,176 (92.2%) | 1,128 (47.8%) | 1,093 | 1,083 | 35 | 148 | 1.6e-270 |
+
+For comparison, OpenGeocoding passes 91.7% of the 26,219 frozen queries without Korean schools and 97.8% of the 1,947 US/Canada queries, so the sample is close to the full corpus. The held-out split is not reported: the sample is too small for it.
+
+**What Photon passes and fails.** By kind of case, over the 2,359:
+
+| Kind | Cases | OpenGeocoding 1.13.0 | Photon | Only OpenGeocoding | Only Photon |
+|---|---:|---:|---:|---:|---:|
+| Address registries (house or street level) | 1,801 | 1,763 | 793 | 975 | 5 |
+| Wikidata towns, cities, villages and districts | 483 | 344 | 292 | 81 | 29 |
+| GLEIF company addresses, town level | 74 | 68 | 42 | 27 | 1 |
+
+| Country (cases ≥ 25) | Cases | OpenGeocoding 1.13.0 | Photon | Only OpenGeocoding | Only Photon |
+|---|---:|---:|---:|---:|---:|
+| United States | 302 | 298 | 105 | 194 | 1 |
+| Denmark | 149 | 147 | 147 | 2 | 2 |
+| Canada | 130 | 128 | 13 | 115 | 0 |
+| Spain | 127 | 125 | 18 | 107 | 0 |
+| Netherlands | 102 | 102 | 96 | 6 | 0 |
+| Indonesia | 100 | 70 | 53 | 25 | 8 |
+| Norway | 91 | 91 | 90 | 1 | 0 |
+| France | 86 | 84 | 36 | 49 | 1 |
+| Japan | 71 | 70 | 2 | 68 | 0 |
+| Switzerland | 70 | 70 | 66 | 4 | 0 |
+| Taiwan | 64 | 62 | 0 | 62 | 0 |
+| Poland | 55 | 55 | 45 | 10 | 0 |
+| Colombia | 35 | 35 | 1 | 34 | 0 |
+| Belgium | 32 | 32 | 24 | 8 | 0 |
+| New Zealand | 30 | 30 | 30 | 0 | 0 |
+| Iceland | 27 | 27 | 17 | 10 | 0 |
+| Luxembourg | 26 | 25 | 20 | 5 | 0 |
+| Singapore | 25 | 25 | 4 | 21 | 0 |
+| Mexico | 25 | 9 | 2 | 7 | 0 |
+
+Every country, with its sign-test p-value, is in [osm-engines-sample-by-country.tsv](docs/evaluation/osm-engines-sample-by-country.tsv); the rows with no country are cases that accept several.
+
+- **Photon matches OpenGeocoding where OpenStreetMap evidently carries the house numbers:** Denmark (147 of 149), Norway, the Netherlands, New Zealand, Switzerland and Poland all pass at 82% to 100%. In Denmark and New Zealand it is level; in Denmark two cases are won by each side.
+- **Photon is far behind where OpenStreetMap lacks house numbers or the corpus asks for a house:** it passes 25.8% of the US/Canada sample, 13 of 130 Canadian cases and 105 of 302 US ones. Most failures answer the street (`too_coarse`: 163 of 371 failures in the US/Canada sample) or nothing (84). In Japan, Taiwan and Colombia it passes 3 of 170 cases, and in Singapore and Mexico 6 of 50.
+- **Cases only Photon passes:** 35 of 2,359 (1.5%), 29 of them Wikidata places (8 in Indonesia, the rest mostly islands and small countries), 1 a GLEIF town and 5 registry cases. In no country with 25 or more cases does Photon pass more cases than OpenGeocoding; the countries with a few cases where it does (Equatorial Guinea, Comoros, Kiribati, Saint Lucia, Togo, the Faroe Islands, Chad and South Africa, one to three cases each) are noise.
+- **31 of Photon's 2,359 answers are errors, not wrong answers:** the first result is a river, island, park or boundary that the adapter does not credit at any address level (the adapter's type `other`, as for the other providers' unsupported types). Even if every one were a pass, Photon would have 1,159 (49.1%).
+
+| Artifact | Value |
+|---|---|
+| Photon | public instance `photon.komoot.io`, version 1.3.0 (`69293f73`), data imported 21 November 2026 (read from `/status` before and after the run); extent not verified by us, the operator's index |
+| Collection | 1 December 2026, 05:48 to 06:33 UTC, one request per second, no retries, 2,359 requests |
+| Request | `GET /api`, `q` (the query), `lang=en`, `limit=1`; nothing else. No country filter, no location bias, no layer filter. No non-default server setting: we did not run the instance |
+| OpenGeocoding side | the 1.13.0 answers of the next section (`v1.13.0-local-2026-11-15`), re-scored with this evaluator: 2,176 passes on the sample, the same as the saved results |
+| Evaluator | `evaluate` built from this repository's branch; binary SHA-256 `fb67c79a75212e6327283f709a2fd86bddbb341389701a0b2206525f719a05b7` |
+| Scope of data | the 1.13.0 corpus, Korean school cases excluded; no Photon-specific region restriction |
+
+OpenStreetMap, Photon's data, is also an input to OpenGeocoding's index, and the corpus's registries are inputs to OpenGeocoding. These are the same caveats as for the other providers, and a reason to read the gaps with care. Read the table as a pass rate on this repository's cases, not as production accuracy of either engine.
 
 ## OpenGeocoding 1.13.0 against cached provider responses (15 November 2026)
 
@@ -170,6 +232,8 @@ A missing result is not a failed geographic test and receives no score.
 | TomTom | Collected; not published while evaluation and publication rights are reviewed |
 | Esri ArcGIS | No collection; the Location Platform agreement requires prior written permission for benchmarking and publication |
 | LocationIQ | Collected; not published while retention and publication terms are reviewed |
+| Nominatim | Adapter written, not run: it needs an instance of our own or a hosted one whose terms allow the volume; the OpenStreetMap Foundation's server is excluded |
+| Pelias | Adapter written, not run: no keyless hosted instance; needs a Geocode Earth or Stadia Maps key, or an instance of our own |
 
 ## What a pass means
 
