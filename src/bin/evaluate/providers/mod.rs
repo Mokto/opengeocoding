@@ -25,7 +25,10 @@ mod here;
 mod locationiq;
 mod mapbox;
 mod mapsco;
+mod nominatim;
 mod opencage;
+mod pelias;
+mod photon;
 pub mod reverse;
 mod tomtom;
 
@@ -44,7 +47,7 @@ pub struct Provider {
     reverse: Option<reverse::Reverse>,
 }
 
-static PROVIDERS: [Provider; 10] = [
+static PROVIDERS: [Provider; 13] = [
     arcgis::PROVIDER,
     geoapify::PROVIDER,
     geocodio::PROVIDER,
@@ -52,6 +55,9 @@ static PROVIDERS: [Provider; 10] = [
     opencage::PROVIDER,
     mapbox::PROVIDER,
     mapsco::PROVIDER,
+    nominatim::PROVIDER,
+    photon::PROVIDER,
+    pelias::PROVIDER,
     google::PROVIDER,
     here::PROVIDER,
     tomtom::PROVIDER,
@@ -69,6 +75,26 @@ pub fn named(name: &str) -> Result<&'static Provider> {
                 .join(", ")
         )
     })
+}
+
+/// Base URL of a self-hosted or hosted instance, from the environment; it is part of the cache key.
+fn base_url(variable: &str, default: Option<&str>) -> String {
+    match std::env::var(variable) {
+        Ok(url) if !url.trim().is_empty() => url.trim().trim_end_matches('/').to_owned(),
+        _ => default.map_or_else(|| format!("unset:{variable}"), str::to_owned),
+    }
+}
+
+fn check_endpoint(endpoint: &str) -> Result<()> {
+    if let Some(variable) = endpoint.strip_prefix("unset:") {
+        anyhow::bail!("set {variable} to the instance's base URL");
+    }
+    // Its usage policy allows 1 request/s and no bulk use.
+    ensure!(
+        !endpoint.contains("nominatim.openstreetmap.org"),
+        "never run the evaluation against the public OpenStreetMap Nominatim server"
+    );
+    Ok(())
 }
 
 fn full_address(name: &str, lat: &Value, lon: &Value, details: Value) -> Result<Value> {
@@ -177,7 +203,7 @@ async fn fetch(
                 v.as_str().map_or_else(|| v.to_string(), String::from),
             )
         })
-        .chain(std::iter::once((provider.auth_parameter, token.to_owned())))
+        .chain((!token.is_empty()).then(|| (provider.auth_parameter, token.to_owned())))
         .collect();
     let response = client
         .get(request["endpoint"].as_str().context("missing endpoint")?)
@@ -302,6 +328,11 @@ pub async fn run(options: Options) -> Result<i32> {
         .filter(|c| options.only.as_ref().is_none_or(|re| re.is_match(&c.id)))
         .collect();
     ensure!(!cases.is_empty(), "no cases selected");
+    check_endpoint(
+        (provider.request)("")["endpoint"]
+            .as_str()
+            .unwrap_or_default(),
+    )?;
     let mut ids = HashSet::new();
     ensure!(
         cases.iter().all(|c| ids.insert(&c.id)),
@@ -355,17 +386,16 @@ pub async fn run(options: Options) -> Result<i32> {
                 provider.label
             );
         }
-        let token = std::env::var(provider.credential_env).with_context(|| {
-            format!(
+        let token = match std::env::var(provider.credential_env) {
+            _ if provider.auth_parameter.is_empty() => String::new(),
+            Ok(token) if !token.trim().is_empty() => token,
+            // Self-hosted Pelias needs no key; hosted ones answer 401 or 403, which stops the run.
+            _ if provider.name == "pelias" => String::new(),
+            _ => anyhow::bail!(
                 "set {} through your secret manager",
                 provider.credential_env
-            )
-        })?;
-        ensure!(
-            !token.trim().is_empty(),
-            "{} is empty",
-            provider.credential_env
-        );
+            ),
+        };
         Some((
             reqwest::Client::builder()
                 .retry(reqwest::retry::never())
@@ -491,18 +521,21 @@ mod tests {
     }
 
     #[test]
+    fn instance_endpoints_must_be_set_and_never_the_public_osm_server() {
+        assert!(check_endpoint("unset:NOMINATIM_URL").is_err());
+        assert!(check_endpoint("https://nominatim.openstreetmap.org/search").is_err());
+        assert!(check_endpoint("http://localhost:8080/search").is_ok());
+    }
+
+    #[test]
     fn providers_have_isolated_requests_without_credentials() {
         let mut keys = HashSet::new();
         for provider in &PROVIDERS {
             let request = (provider.request)("Exampletown");
             assert!(request.get(provider.auth_parameter).is_none());
             assert!(keys.insert(key(&request)));
-            assert!(
-                request["endpoint"]
-                    .as_str()
-                    .unwrap()
-                    .starts_with("https://")
-            );
+            let endpoint = request["endpoint"].as_str().unwrap();
+            assert!(endpoint.starts_with("https://") || endpoint.starts_with("unset:"));
         }
         assert!(named("unknown").is_err());
     }
