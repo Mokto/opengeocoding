@@ -85,14 +85,18 @@ fn base_url(variable: &str, default: Option<&str>) -> String {
     }
 }
 
+fn is_public_osm(endpoint: &str) -> bool {
+    endpoint.contains("nominatim.openstreetmap.org")
+}
+
 fn check_endpoint(endpoint: &str) -> Result<()> {
     if let Some(variable) = endpoint.strip_prefix("unset:") {
         anyhow::bail!("set {variable} to the instance's base URL");
     }
-    // Its usage policy allows 1 request/s and no bulk use.
+    // Its usage policy caps use at 1 request/s and discourages bulk use; run_interval slows it further.
     ensure!(
-        !endpoint.contains("nominatim.openstreetmap.org"),
-        "never run the evaluation against the public OpenStreetMap Nominatim server"
+        !is_public_osm(endpoint) || std::env::var("NOMINATIM_ALLOW_PUBLIC").is_ok_and(|v| v == "1"),
+        "the public OpenStreetMap Nominatim server needs NOMINATIM_ALLOW_PUBLIC=1 and its usage policy applies"
     );
     Ok(())
 }
@@ -398,12 +402,22 @@ pub async fn run(options: Options) -> Result<i32> {
         };
         Some((
             reqwest::Client::builder()
+                .user_agent("opengeocoding-eval/1.0 (+https://github.com/Mokto/opengeocoding)")
                 .retry(reqwest::retry::never())
                 .timeout(Duration::from_secs(30))
                 .redirect(reqwest::redirect::Policy::none())
                 .build()?,
             token,
         ))
+    };
+    let interval_ms = if is_public_osm(
+        (provider.request)("")["endpoint"]
+            .as_str()
+            .unwrap_or_default(),
+    ) {
+        provider.interval_ms.max(2000)
+    } else {
+        provider.interval_ms
     };
     let mut fetched = 0;
     let mut records = vec![];
@@ -416,7 +430,7 @@ pub async fn run(options: Options) -> Result<i32> {
             None => {
                 let (client, token) = client.as_ref().context("offline cache miss")?;
                 if fetched > 0 {
-                    tokio::time::sleep(Duration::from_millis(provider.interval_ms)).await;
+                    tokio::time::sleep(Duration::from_millis(interval_ms)).await;
                 }
                 let entry = fetch(provider, client, token, req, false).await?;
                 save_entry(&options.cache, &entry)?;
@@ -476,7 +490,7 @@ pub async fn run(options: Options) -> Result<i32> {
         "cache_sha256": sha256_files(&cache_files.into_keys().collect::<Vec<_>>())?,
         "scoring": {"confidence": false},
         "request_settings": (provider.request)(""), "fetched": fetched,
-        "storage_authorized": options.storage_authorized, "interval_ms": provider.interval_ms,
+        "storage_authorized": options.storage_authorized, "interval_ms": interval_ms,
         "excluded_contract_cases": excluded,
         "backend": {"label": provider.label, "status": {"software_version": provider.name, "data_updated": "unknown"}},
     });
@@ -524,6 +538,7 @@ mod tests {
     fn instance_endpoints_must_be_set_and_never_the_public_osm_server() {
         assert!(check_endpoint("unset:NOMINATIM_URL").is_err());
         assert!(check_endpoint("https://nominatim.openstreetmap.org/search").is_err());
+        assert!(is_public_osm("https://nominatim.openstreetmap.org/search"));
         assert!(check_endpoint("http://localhost:8080/search").is_ok());
     }
 
