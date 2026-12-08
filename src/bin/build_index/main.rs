@@ -2,6 +2,7 @@
 //! segment, address and, when present, place parquet), plus optional OSM extracts, OpenAddresses
 //! exports and GeoNames postcodes, without Nominatim. Only house numbers are spilled to disk.
 mod asiaq;
+mod cnefe;
 mod custom_names;
 mod denmark;
 mod digest;
@@ -31,7 +32,7 @@ use arrow_array::{
 use geo::{Assigner, KINDS, Poly, PolyFile, wkb_line, wkb_point, wkb_polygons};
 use hashbrown::HashTable;
 use opengeocoding::index::{
-    country::{au, kr, nc},
+    country::{au, br, kr, nc},
     reverse::{self, StreetSpill, street_edges},
     schema::{
         self, Bucket, Num, NumberSpill, TOWN_CITY, fold, fold_into, held_slot, pack, pc_norm,
@@ -62,7 +63,7 @@ use tantivy::doc;
 #[global_allocator]
 static ALLOC: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
-const USAGE: &str = "usage: build_index <overture-release-dir> <out-dir> [--openaddresses DIR [--openaddresses-any-licence]] [--osm DIR] [--osm-landmarks DIR] [--korea-shops ZIP] [--korea-lots TSV[.GZ]] [--asiaq-buildings TSV] [--denmark-localities JSON.GZ] [--us-municipalities JSON.GZ] [--us-cdps JSON.GZ] [--us-ranges DIR] [--iceland-addresses CSV --iceland-addresses-sha256 HASH] [--indonesia-hierarchy JSON.GZ] [--indonesia-admin-points JSON.GZ] [--geosadak-habitations PARQUET --geosadak-habitations-sha256 HASH] [--geonames-postal FILE]... [--geonames-places FILE [--geonames-admin1 FILE] [--geonames-small FILE]] [--bbox MINLON,MINLAT,MAXLON,MAXLAT]
+const USAGE: &str = "usage: build_index <overture-release-dir> <out-dir> [--openaddresses DIR [--openaddresses-any-licence]] [--osm DIR] [--osm-landmarks DIR] [--korea-shops ZIP] [--korea-lots TSV[.GZ]] [--asiaq-buildings TSV] [--denmark-localities JSON.GZ] [--us-municipalities JSON.GZ] [--us-cdps JSON.GZ] [--us-ranges DIR] [--iceland-addresses CSV --iceland-addresses-sha256 HASH] [--indonesia-hierarchy JSON.GZ] [--indonesia-admin-points JSON.GZ] [--geosadak-habitations PARQUET --geosadak-habitations-sha256 HASH] [--geonames-postal FILE]... [--geonames-places FILE [--geonames-admin1 FILE] [--geonames-small FILE]] [--brazil-cnefe-repairs TSV] [--bbox MINLON,MINLAT,MAXLON,MAXLAT]
        build_index job --store URL --index ID --builder-hash HASH --sources FILE --scratch DIR --models DIR [--models-version v1] [--sources-mirror URL]
        build_index fetch --store URL --sources FILE --scratch DIR [--sources-mirror URL]
        build_index pull --store URL --index ID --to DIR [--models DIR] [--models-version v1]
@@ -1489,6 +1490,7 @@ impl<'s, 'a> Sink<'s, 'a> {
             return;
         }
         let place_country = place.map(|p| self.shared.countries[p as usize]);
+        let number = number.filter(|n| c != *b"BR" || !br::unnumbered(n));
         let pc = nonempty(postcode);
         let house_postcode = nc::permits_house_postcode(c, place_country, pc);
         if let Some(pc) = pc {
@@ -1863,15 +1865,17 @@ fn mlit_area(b: &RecordBatch, row: usize, cc: [u8; 2]) -> Option<(&'static str, 
     ))
 }
 
-fn pass_addresses(dir: &Path, shared: &Shared) {
+fn pass_addresses(dir: &Path, shared: &Shared, cnefe: Option<&cnefe::Repairs>) -> u64 {
     let tasks = tasks(dir);
     let done = progress::Progress::items(
         "overture addresses".into(),
         tasks.len() as u64,
         "row groups",
     );
+    let total = AtomicU64::new(0);
     tasks.par_iter().for_each(|t| {
         let mut sink = Sink::new(shared);
+        let mut repaired = 0;
         for b in read(
             t,
             &[
@@ -1942,12 +1946,20 @@ fn pass_addresses(dir: &Path, shared: &Shared) {
                     None => city,
                 };
                 let cities: Vec<_> = city.into_iter().chain(town).collect();
+                let unit = unit.and_then(|v| text(v, i));
+                let fixed = if let Some(repairs) = cnefe
+                    && c == *b"BR"
+                    && unit.is_none_or(|u| u.trim().is_empty())
+                    && shared.assigner.within(x, y)
+                {
+                    repairs.number(&b, i, (x, y), text(&street, i), number, text(&postcode, i))
+                } else {
+                    None
+                };
+                repaired += u64::from(fixed.is_some());
+                let number = fixed.or(number);
                 let civic = number.and_then(float_civic);
-                let numbers = numbers_with_unit(
-                    c,
-                    civic.as_deref().or(number),
-                    unit.and_then(|v| text(v, i)),
-                );
+                let numbers = numbers_with_unit(c, civic.as_deref().or(number), unit);
                 sink.add(
                     Some(c),
                     x,
@@ -1963,7 +1975,11 @@ fn pass_addresses(dir: &Path, shared: &Shared) {
             }
         }
         done.add(1);
+        if repaired != 0 {
+            total.fetch_add(repaired, Relaxed);
+        }
     });
+    total.into_inner()
 }
 
 /// A Latvian address of the State Address Register as OpenAddresses' `lv/countrywide` gives
@@ -2314,6 +2330,14 @@ fn build(args: &[String]) {
     let geonames = opt("--geonames-postal");
     let (oa_dirs, osm_dirs) = (opt("--openaddresses"), opt("--osm"));
     let dir = Path::new(release);
+    let cnefe = args
+        .iter()
+        .position(|a| a == "--brazil-cnefe-repairs")
+        .map(|i| {
+            let path = Path::new(args.get(i + 1).expect("--brazil-cnefe-repairs needs a TSV"));
+            let repairs = cnefe::Repairs::read(path).expect("Brazil CNEFE repairs");
+            (repairs, store::sha256(path).expect("CNEFE repairs SHA-256"))
+        });
     let _ = std::fs::remove_dir_all(out);
     std::fs::create_dir_all(out).unwrap();
     let available = mem::available();
@@ -2494,7 +2518,21 @@ fn build(args: &[String]) {
     let (pending, lot_metadata) = korea_lots::read(source).expect("Korean licensing lots");
     *shared.korea_lots.lock().unwrap() = pending;
     progress::phase("Parse addresses");
-    pass_addresses(&dir.join("address"), &shared);
+    let repaired = pass_addresses(
+        &dir.join("address"),
+        &shared,
+        cnefe.as_ref().map(|(r, _)| r),
+    );
+    if let Some((_, sha256)) = cnefe {
+        std::fs::write(
+            Path::new(out).join("BRAZIL-CNEFE-NOTICE.txt"),
+            format!(
+                "{}\nRepair TSV SHA-256: {sha256}\nOverture rows corrected: {repaired}\n",
+                cnefe::CREDIT
+            ),
+        )
+        .unwrap();
+    }
     lap(&format!(
         "overture addresses ({} rows)",
         shared.rows.swap(0, Relaxed)

@@ -868,6 +868,11 @@ impl Index {
             && let [road, number, rest @ ..] = typed.parts.as_slice()
             && !road.split(' ').next().is_some_and(has_digit)
             && let Some(number) = comma_number(number)
+                .map(std::borrow::Cow::Borrowed)
+                .or_else(|| {
+                    cc.filter(|c| c.eq_ignore_ascii_case("br"))?;
+                    br::joined_suffix(number).map(std::borrow::Cow::Owned)
+                })
         {
             let mut parts = vec![format!("{road} {number}")];
             parts.extend_from_slice(rest);
