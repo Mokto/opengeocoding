@@ -180,9 +180,20 @@ pub const STREETS: &[Street] = &[
         cc: "BR",
         lon: -49.307,
         lat: -5.104,
-        numbers: &["55", "56", "57", "58"],
+        numbers: &["55", "56", "57", "58", "59"],
     },
 ];
+
+pub const FEATURES: &[Feature] = &[Feature {
+    lon: -49.3063,
+    lat: -5.104,
+    shape: Shape::Node,
+    tags: &[
+        ("addr:street", "Rua das Acácias"),
+        ("addr:housenumber", "59A"),
+        ("addr:postcode", "68580-011"),
+    ],
+}];
 
 pub fn sources<'a>(s: &'a Street, number: &str) -> impl Iterator<Item = [&'a str; 7]> {
     (s.name == "Rua das Acácias")
@@ -215,6 +226,7 @@ pub fn write_repairs(out: &std::path::Path) {
         ("56", "es", "68580011"),
         ("57", "pa", "68580012"),
         ("58", "pa", "68580011"),
+        ("59", "pa", "68580011"),
     ] {
         let (lon, lat) = house(road, number);
         use std::fmt::Write as _;
@@ -247,6 +259,17 @@ fn brazilian_repairs_replace_only_the_matching_statewide_number() {
         assert_eq!(found[0].kind, "address", "{query}");
         assert!(metres((found[0].x, found[0].y), house(road, "55")) < 5.0);
     }
+}
+
+#[test]
+fn a_repaired_suffix_does_not_move_an_explicit_house() {
+    let at = &FEATURES[0];
+    let found = index().reverse_search(at.lat, at.lon, 5.0, 1);
+    let (kind, result, _) = &found[0];
+    assert_eq!(
+        (*kind, result["address"]["house_number"].as_str()),
+        ("address", Some("59a"))
+    );
 }
 
 pub async fn check_repaired_houses(resolver: &opengeocoding::resolver::Resolver) {

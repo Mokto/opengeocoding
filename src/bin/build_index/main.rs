@@ -1357,8 +1357,7 @@ fn with_cell<'k>(key: &str, x: f64, y: f64, out: &'k mut String) -> &'k str {
     out
 }
 
-/// The source rank of Overture's places and Korea's shop register: a business's point gives way
-/// to an address source's copy of the same house.
+/// A business point or a repaired number gives way to an explicit address for the same house.
 const LAST_RANK: u8 = 3;
 
 /// Marks a number derived from a suffixed one ("47" of 47B). It ranks as `BARE_RANK`, after the
@@ -1452,6 +1451,20 @@ impl<'s, 'a> Sink<'s, 'a> {
         number: Option<&str>,
         postcode: Option<&str>,
         cities: &[(&str, &'static str)],
+    ) {
+        self.add_with_number_rank(cc, (x, y), street, number, postcode, cities, self.rank);
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn add_with_number_rank(
+        &mut self,
+        cc: Option<[u8; 2]>,
+        (x, y): (f64, f64),
+        street: Option<&str>,
+        number: Option<&str>,
+        postcode: Option<&str>,
+        cities: &[(&str, &'static str)],
+        number_rank: u8,
     ) {
         self.rows += 1;
         if self.rows >= SINK_ROWS {
@@ -1599,7 +1612,7 @@ impl<'s, 'a> Sink<'s, 'a> {
         {
             let (n, rank) = match n.strip_suffix(BARE) {
                 Some(bare) => (bare, BARE_RANK),
-                None => (n, self.rank),
+                None => (n, number_rank),
             };
             self.lower.clear();
             self.lower.push_str(&schema::number_key(n));
@@ -1960,10 +1973,9 @@ fn pass_addresses(dir: &Path, shared: &Shared, cnefe: Option<&cnefe::Repairs>) -
                 let number = fixed.or(number);
                 let civic = number.and_then(float_civic);
                 let numbers = numbers_with_unit(c, civic.as_deref().or(number), unit);
-                sink.add(
+                sink.add_with_number_rank(
                     Some(c),
-                    x,
-                    y,
+                    (x, y),
                     latvian
                         .as_ref()
                         .map(|(road, _)| road.as_str())
@@ -1971,6 +1983,11 @@ fn pass_addresses(dir: &Path, shared: &Shared, cnefe: Option<&cnefe::Repairs>) -
                     numbers.as_deref(),
                     text(&postcode, i),
                     &cities,
+                    if fixed.is_some() {
+                        LAST_RANK
+                    } else {
+                        sink.rank
+                    },
                 );
             }
         }

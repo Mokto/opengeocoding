@@ -1197,6 +1197,7 @@ pub fn write_osm(dir: &Path) {
         .iter()
         .chain(uy::FEATURES)
         .chain(au::FEATURES)
+        .chain(br::FEATURES)
         .chain(nc::FEATURES)
     {
         let t = tags(f);
