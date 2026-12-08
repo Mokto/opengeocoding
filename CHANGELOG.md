@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.16.0](https://github.com/Mokto/opengeocoding/compare/v1.15.4...v1.16.0) (2026-12-08)
+
+
+### Features
+
+* score Photon and Nominatim on all 27,710 cases; add Pelias adapter ([#629](https://github.com/Mokto/opengeocoding/issues/629)) ([486641e](https://github.com/Mokto/opengeocoding/commit/486641e2d4ac457d713cba104a0289d2f28de618))
+
+
+### Bug Fixes
+
+* **deps:** update serde_json, kube, parquet and zstd past their RustSEC advisories ([#636](https://github.com/Mokto/opengeocoding/issues/636)) ([929e883](https://github.com/Mokto/opengeocoding/commit/929e883c6441374413cb8a51f41272170fa5c640))
+* find Spanish houses under a street's other name or Catalonia's PJ for a passatge, and answer the street named as written for a query without a number ([#637](https://github.com/Mokto/opengeocoding/issues/637)) ([320a1a1](https://github.com/Mokto/opengeocoding/commit/320a1a11f471c158a285794df3ed1e1471ea89ab))
+* find Spanish houses written with articles or regional street types ([#630](https://github.com/Mokto/opengeocoding/issues/630)) ([9e2d525](https://github.com/Mokto/opengeocoding/commit/9e2d525628edc77ef8441e2c10e661de6f211b7a))
+* keep Brazilian sem número addresses off the house list and repair CNEFE suffixes in chart builds ([#631](https://github.com/Mokto/opengeocoding/issues/631)) ([c6a725c](https://github.com/Mokto/opengeocoding/commit/c6a725c6086a15c0abaf934c1fedb8b406ae9d8b))
+
 ## [1.15.4](https://github.com/Mokto/opengeocoding/compare/v1.15.3...v1.15.4) (2026-11-22)
 
 
