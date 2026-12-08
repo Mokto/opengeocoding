@@ -1,3 +1,13 @@
+/// CNEFE exports can put a site description in `SN (description)`, still *sem número*.
+pub fn unnumbered(number: &str) -> bool {
+    let number = number.trim();
+    let marker = number
+        .split_once(" (")
+        .filter(|(_, detail)| detail.ends_with(')') && !number.contains(';'))
+        .map_or(number, |(marker, _)| marker);
+    marker.eq_ignore_ascii_case("SN") || marker.eq_ignore_ascii_case("S/N")
+}
+
 /// A Brazilian CEP is written NNNNN-NNN; some sources keep the dot of its older form (45.160-000).
 pub(crate) fn undotted_cep(pc: String) -> String {
     let b = pc.as_bytes();
@@ -43,8 +53,29 @@ const UF: [&str; 27] = [
     "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO",
 ];
 
+pub fn state(uf: &str) -> bool {
+    UF.iter().any(|code| code.eq_ignore_ascii_case(uf))
+}
+
+pub fn cnefe_base(number: &str) -> bool {
+    (1..=5).contains(&number.len())
+        && !number.starts_with('0')
+        && number.bytes().all(|b| b.is_ascii_digit())
+}
+
+pub fn cnefe_suffix(modifier: &str) -> bool {
+    matches!(modifier.as_bytes(), [b'A'..=b'C'])
+}
+
+pub(crate) fn joined_suffix(part: &str) -> Option<String> {
+    let (base, suffix) = part.split_once(' ')?;
+    let suffix = suffix.trim_start();
+    (cnefe_base(base) && suffix.len() == 1 && suffix.as_bytes()[0].is_ascii_alphabetic())
+        .then(|| format!("{base}{suffix}"))
+}
+
 /// A CEP as written, NNNNN-NNN or its eight digits.
-pub(crate) fn cep(p: &str) -> bool {
+pub fn cep(p: &str) -> bool {
     let (b, digits) = (p.as_bytes(), |r: &[u8]| r.iter().all(u8::is_ascii_digit));
     match b.len() {
         8 => digits(b),

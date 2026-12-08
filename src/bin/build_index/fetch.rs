@@ -42,6 +42,8 @@ pub struct Sources {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iceland_addresses: Option<IcelandAddresses>,
     #[serde(default, skip_serializing_if = "is_false")]
+    pub brazil_cnefe: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
     pub geosadak_habitations: bool,
     /// Read the addresses Syke's Ryhti register names only in Swedish (see `ryhti`).
     #[serde(default, skip_serializing_if = "is_false")]
@@ -114,6 +116,7 @@ pub struct Fetched {
     /// The directory holding Korea's shop register, `shops.zip`, and its `source.json`.
     pub korea_shops: Option<PathBuf>,
     pub iceland_addresses: Option<PathBuf>,
+    pub brazil_cnefe: Option<PathBuf>,
     pub geosadak_habitations: Option<PathBuf>,
     /// An OpenAddresses-style directory of Ryhti's Swedish-only addresses (see `ryhti`).
     pub ryhti: Option<PathBuf>,
@@ -641,6 +644,7 @@ pub async fn fetch(store: &Store, src: &Sources, scratch: &Path) -> Result<Fetch
         anyhow::Ok((places, small))
     };
     let iceland_dir = scratch.join("iceland-addresses");
+    let cnefe_dir = scratch.join("brazil-cnefe");
     let geosadak_dir = scratch.join("geosadak");
     let korea_dir = scratch.join("korea-shops");
     let ryhti_dir = scratch.join("ryhti");
@@ -654,6 +658,7 @@ pub async fn fetch(store: &Store, src: &Sources, scratch: &Path) -> Result<Fetch
         (geonames_places, geonames_small),
         korea_shops,
         iceland_addresses,
+        brazil_cnefe,
         geosadak_habitations,
         ryhti,
         denue,
@@ -666,6 +671,7 @@ pub async fn fetch(store: &Store, src: &Sources, scratch: &Path) -> Result<Fetch
         geonames_places,
         korea_shops(store, src, &korea_dir),
         iceland_addresses(store, src, &iceland_dir),
+        brazil_cnefe(store, src, &cnefe_dir),
         geosadak_habitations(store, src, &geosadak_dir),
         ryhti(store, src, &ryhti_dir),
         denue(store, src, &denue_dir),
@@ -683,12 +689,56 @@ pub async fn fetch(store: &Store, src: &Sources, scratch: &Path) -> Result<Fetch
         geonames_small,
         korea_shops,
         iceland_addresses,
+        brazil_cnefe,
         geosadak_habitations,
         ryhti,
         denue,
         dgu,
         us_ranges,
     })
+}
+
+async fn brazil_cnefe(store: &Store, src: &Sources, dir: &Path) -> Result<Option<PathBuf>> {
+    use crate::cnefe::{URL, archives};
+    if !src.brazil_cnefe
+        || src
+            .bbox()
+            .is_some_and(|b| !intersects(b, -74.0, -34.0, -28.0, 6.0))
+    {
+        return Ok(None);
+    }
+    let client = client()?;
+    mirror(
+        store,
+        "sources/brazil-cnefe-2022",
+        dir,
+        2,
+        || async {
+            Ok(archives()
+                .map(|(f, sha)| (f.to_owned(), (f, sha)))
+                .collect())
+        },
+        move |(file, sha256), path: PathBuf| {
+            let client = client.clone();
+            Box::pin(async move {
+                let url = format!("{URL}/{file}");
+                ensure!(
+                    http_get(&client, &url, &path).await?,
+                    "CNEFE archive not found: {url}"
+                );
+                ensure!(
+                    store::sha256(&path)? == sha256,
+                    "{file}: CNEFE SHA-256 mismatch"
+                );
+                Ok(true)
+            })
+        },
+    )
+    .await?;
+    for (file, _) in archives() {
+        ensure!(dir.join(file).is_file(), "CNEFE mirror missing {file}");
+    }
+    Ok(Some(dir.to_path_buf()))
 }
 
 async fn geosadak_habitations(store: &Store, src: &Sources, dir: &Path) -> Result<Option<PathBuf>> {
@@ -2477,6 +2527,40 @@ mod tests {
             .await
             .unwrap_err();
         assert!(error.to_string().contains("SHA-256 mismatch"), "{error}");
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[tokio::test]
+    async fn cnefe_capture_skips_unneeded_builds_and_requires_all_states() {
+        let base = std::env::temp_dir().join(format!("cnefe-source-test-{}", std::process::id()));
+        let store = Store::open(&format!("file://{}", base.join("bucket").display())).unwrap();
+        let mut src: Sources =
+            serde_json::from_str(r#"{"overtureRelease":"r","snapshot":"s"}"#).unwrap();
+        let scratch = base.join("scratch");
+        assert!(
+            brazil_cnefe(&store, &src, &scratch)
+                .await
+                .unwrap()
+                .is_none()
+        );
+        src.brazil_cnefe = true;
+        src.bbox = vec![9.0, 50.0, 10.0, 51.0];
+        assert!(
+            brazil_cnefe(&store, &src, &scratch)
+                .await
+                .unwrap()
+                .is_none()
+        );
+        src.bbox.clear();
+        let seed = base.join("seed");
+        std::fs::create_dir_all(&seed).unwrap();
+        std::fs::write(seed.join("11_RO.zip"), "an incomplete mirror").unwrap();
+        store
+            .publish(&seed, "sources/brazil-cnefe-2022")
+            .await
+            .unwrap();
+        let error = brazil_cnefe(&store, &src, &scratch).await.unwrap_err();
+        assert_eq!(error.to_string(), "CNEFE mirror missing 12_AC.zip");
         std::fs::remove_dir_all(base).unwrap();
     }
 

@@ -31,6 +31,8 @@ fn dir() -> &'static PathBuf {
         let iceland_sha = world::is::write(&iceland);
         let licensing = root.join("korea-lots.tsv");
         world::kr::write_licensing(&licensing);
+        let cnefe = root.join("cnefe-repairs.tsv");
+        world::br::write_repairs(&cnefe);
         let danish = root.join("dk-localities.json.gz");
         world::dk::write_localities(&danish);
         let municipalities = root.join("us-municipalities.json.gz");
@@ -75,6 +77,8 @@ fn dir() -> &'static PathBuf {
             .arg(root.join("us-ranges"))
             .arg("--korea-lots")
             .arg(&licensing)
+            .arg("--brazil-cnefe-repairs")
+            .arg(&cnefe)
             .output()
             .unwrap();
         assert!(
@@ -1567,6 +1571,7 @@ async fn resolve_follows_the_authored_facts() {
     world::kr::check_licensing_search(&resolver).await;
     world::pf::check_search(&resolver).await;
     world::nc::check_search(&resolver).await;
+    world::br::check_repaired_houses(&resolver).await;
     world::ca::check_search(&resolver).await;
     world::us::check_search(&resolver).await;
     world::id::check_admin_search(&resolver).await;

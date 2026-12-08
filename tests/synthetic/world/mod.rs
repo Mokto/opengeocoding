@@ -74,7 +74,7 @@ mod aw;
 mod be;
 mod bf;
 mod bm;
-mod br;
+pub mod br;
 pub mod ca;
 mod cl;
 mod co;
@@ -869,11 +869,12 @@ pub fn write_release(dir: &Path) {
                 .map(|_| Box::new(StringBuilder::new()) as _)
                 .collect(),
         ));
-        for (row, (s, _)) in rows.iter().enumerate() {
+        for (row, (s, n)) in rows.iter().enumerate() {
             let id = format!("00000000-0000-0000-0000-{row:012x}");
             for fields in jp::sources(s)
                 .iter()
                 .map(|&(p, d, v)| [p, d, v, "", "", "", ""])
+                .chain(br::sources(s, n))
                 .chain(pl::source(s, &id))
             {
                 for (i, value) in fields.into_iter().enumerate() {
@@ -1196,6 +1197,7 @@ pub fn write_osm(dir: &Path) {
         .iter()
         .chain(uy::FEATURES)
         .chain(au::FEATURES)
+        .chain(br::FEATURES)
         .chain(nc::FEATURES)
     {
         let t = tags(f);

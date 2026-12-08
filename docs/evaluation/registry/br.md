@@ -85,6 +85,28 @@ The register names streets by type ("RUA", "ESTRADA", "SITIO", "POVOADO") rather
 
 **Index ancestry.** All 89,887,635 Brazilian addresses in Overture release 2026-09-23.1 come from OpenAddresses' `br/<state>/statewide` sources, AddressForAll's processing of this register; OpenAddresses also has municipal registers for twelve cities, and Brazil's OpenStreetMap extract is read too. Selection is independent of the index, but a pass measures fidelity to the register, not independent real-world accuracy.
 
+## Import quality
+
+In Overture `2026-11-18.0`, the `br/es/statewide` layer carries 132,457 Espírito Santo records with a number like `SN (FRENTE …)`. `SN` means *sem número*; the text in parentheses describes the site, not its civic number. The builder keeps the street and CEP but does not publish these records as houses.
+
+Numbered records have a separate upstream problem: the [Espírito Santo export used by OpenAddresses](https://github.com/openaddresses/openaddresses/blob/master/sources/br/es/statewide.json) can drop the CNEFE modifier. Comparing level 1–2 points by street, CEP and float32 coordinates found 14,967 distinct one-letter-modified number/point records exported only as the bare number, with no bare-number census record at that same point. These are source records, not a count of lost houses. Overture also carries both `10` and `10` with modifier `2` from Rua Durval Vieira as `10` with no unit, at points about 350 m apart. Numeric modifiers are not covered by the letter-suffix repair below.
+
+### Repair the statewide exports
+
+The Helm build Job enables this repair by default (`index.sources.brazilCnefe: true`). It fetches and verifies the 27 pinned 2022 CNEFE ZIPs above once and mirrors them in the installer's store. Builds outside Brazil skip the download. Serving pods never fetch these sources. The repair selects positive street numbers with an `A`, `B` or `C` modifier (the [IBGE numbering example](https://biblioteca.ibge.gov.br/visualizacao/livros/liv101639.pdf)) and a level 1–2 point. Another CNEFE record at the same float32 point, with the same state, street, CEP and base number but a blank or different modifier, prevents a repair. Matching by point is necessary: two houses on the same street can truthfully carry `55` and `55A`.
+
+For an offline build, pass `--brazil-cnefe-zips DIR` with one or more of the pinned archives, using their original filenames. To inspect or prepare a TSV instead, run `tests/registry/cnefe-repairs.sql` on the **unaggregated** CSV:
+
+```sh
+unzip -p 32_ES.zip '*.csv' > 32_ES.csv
+duckdb -cmd "SET VARIABLE cnefe_csv = '32_ES.csv'; SET VARIABLE cnefe_repairs = 'cnefe-repairs.tsv';" -f "$REPO/tests/registry/cnefe-repairs.sql"
+"$REPO/target/release/build_index" overture/ out/ --brazil-cnefe-repairs cnefe-repairs.tsv
+```
+
+Prepare one TSV per state and concatenate them with a single header if building several states. The repair replaces an existing number only when its street, CEP, base number and float32 coordinates match and Overture attributes the number exclusively to that state's OpenAddresses statewide layer. Rows that already have a suffix, have a unit, cite another source for the number or do not match exactly are untouched. It does not add a bare-number alias or a second house. If another address source on the same indexed street already gives the full number, that explicit address keeps its point. The built index credits IBGE and records the archive or TSV hashes and the matched Overture row count in `BRAZIL-CNEFE-NOTICE.txt`. The repair does not change the upstream export.
+
+A comparison on four small Espírito Santo windows of Overture `2026-11-18.0` restored 112 of 12,477 Overture rows. SearchAddress, SuggestAddress and ReverseGeocode each went from 0/6 to 6/6 on the three letter-suffix training locations, including both query spellings. SuggestAddress joins a spaced suffix in its own comma-delimited number field only when the country is Brazil. The two original plain-number Jaguaré queries remained near misses; the unrelated numeric-modifier collision is not repaired. A separate comparison on the existing world index found no changed answers across the 346 Brazil registry queries with the autocomplete change alone. Neither comparison measures the national effect of rebuilding with the repairs.
+
 ## Local baseline
 
 On a local world index from builder `ce9fa3d2362ead46` (Overture 2026-09-23.1, OpenAddresses and OSM), the corpus run alone:

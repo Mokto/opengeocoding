@@ -160,7 +160,160 @@ pub const STREETS: &[Street] = &[
         lat: -5.102,
         numbers: &["1370"],
     },
+    Street {
+        class: "residential",
+        length: 0.0006,
+        name: "Rua das Pedras",
+        postcode: "68580-010",
+        city: "Pedralva",
+        cc: "BR",
+        lon: -49.306,
+        lat: -5.103,
+        numbers: &["SN (FRENTE DA PRAÇA)", "s/n", "9A"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0007,
+        name: "Rua das Acácias",
+        postcode: "68580-011",
+        city: "Pedralva",
+        cc: "BR",
+        lon: -49.307,
+        lat: -5.104,
+        numbers: &["55", "56", "57", "58", "59"],
+    },
 ];
+
+pub const FEATURES: &[Feature] = &[Feature {
+    lon: -49.3063,
+    lat: -5.104,
+    shape: Shape::Node,
+    tags: &[
+        ("addr:street", "Rua das Acácias"),
+        ("addr:housenumber", "59A"),
+        ("addr:postcode", "68580-011"),
+    ],
+}];
+
+pub fn sources<'a>(s: &'a Street, number: &str) -> impl Iterator<Item = [&'a str; 7]> {
+    (s.name == "Rua das Acácias")
+        .then_some([
+            "open_addresses",
+            "br/pa/statewide",
+            "",
+            "/number",
+            "",
+            "",
+            "",
+        ])
+        .into_iter()
+        .chain((s.name == "Rua das Acácias" && number == "58").then_some([
+            "openstreetmap",
+            "openstreetmap",
+            "",
+            "/number",
+            "",
+            "",
+            "",
+        ]))
+}
+
+pub fn write_repairs(out: &std::path::Path) {
+    let road = street("Rua das Acácias");
+    let mut tsv = String::from("uf\tstreet\tcep\tbase\tlon\tlat\tsuffix\n");
+    for (number, state, postcode) in [
+        ("55", "pa", "68580011"),
+        ("56", "es", "68580011"),
+        ("57", "pa", "68580012"),
+        ("58", "pa", "68580011"),
+        ("59", "pa", "68580011"),
+    ] {
+        let (lon, lat) = house(road, number);
+        use std::fmt::Write as _;
+        writeln!(
+            tsv,
+            "{state}\t{}\t{postcode}\t{number}\t{lon}\t{lat}\tA",
+            road.name
+        )
+        .unwrap();
+    }
+    std::fs::write(out, tsv).unwrap();
+}
+
+#[test]
+fn brazilian_repairs_replace_only_the_matching_statewide_number() {
+    let road = street("Rua das Acácias");
+    for (base, expected) in [("55", "55a"), ("56", "56"), ("57", "57"), ("58", "58")] {
+        let (lon, lat) = house(road, base);
+        let found = index().reverse_search(lat, lon, 8.0, 4);
+        let numbers: Vec<_> = found
+            .iter()
+            .filter(|(kind, _, _)| *kind == "address")
+            .map(|(_, result, _)| result["address"]["house_number"].as_str().unwrap())
+            .collect();
+        assert_eq!(numbers, [expected]);
+    }
+    for number in ["55A", "55 A"] {
+        let query = format!("Rua das Acácias, {number}, Pedralva - PA, Brazil");
+        let found = index().suggest(&query, 5, None, None, false);
+        assert_eq!(found[0].kind, "address", "{query}");
+        assert!(metres((found[0].x, found[0].y), house(road, "55")) < 5.0);
+    }
+}
+
+#[test]
+fn a_repaired_suffix_does_not_move_an_explicit_house() {
+    let at = &FEATURES[0];
+    let found = index().reverse_search(at.lat, at.lon, 5.0, 1);
+    let (kind, result, _) = &found[0];
+    assert_eq!(
+        (*kind, result["address"]["house_number"].as_str()),
+        ("address", Some("59a"))
+    );
+}
+
+pub async fn check_repaired_houses(resolver: &opengeocoding::resolver::Resolver) {
+    let road = street("Rua das Acácias");
+    for number in ["55A", "55 A"] {
+        let query = format!("Rua das Acácias, {number}, Pedralva - PA, Brazil");
+        let got = resolver.resolve(&query).await.unwrap();
+        assert!(got.good_match, "{query}: {got:?}");
+        let details = got.address_details.as_option().unwrap();
+        assert_eq!(details.house_number, "55a", "{query}");
+        let at = got.geo_coordinates.as_option().unwrap();
+        assert!(metres((at.lon as f64, at.lat as f64), house(road, "55")) < 5.0);
+    }
+    let got = resolver
+        .resolve("Rua das Acácias, 55, Pedralva - PA, Brazil")
+        .await
+        .unwrap();
+    assert!(!got.good_match, "{got:?}");
+}
+
+#[test]
+fn unnumbered_brazilian_addresses_keep_the_street_and_cep_without_a_house() {
+    let road = street("Rua das Pedras");
+    for (number, expected) in [
+        ("SN (FRENTE DA PRAÇA)", ("street", None)),
+        ("s/n", ("street", None)),
+        ("9A", ("address", Some("9a"))),
+    ] {
+        let (lon, lat) = house(road, number);
+        let found = index().reverse_search(lat, lon, 5.0, 1);
+        let (kind, result, _) = &found[0];
+        let address = &result["address"];
+        assert_eq!(
+            (*kind, address["house_number"].as_str()),
+            expected,
+            "{number}"
+        );
+        assert_eq!(address["road"], road.name);
+        assert_eq!(
+            address["postcode"].as_str().unwrap().replace('-', ""),
+            "68580010"
+        );
+    }
+}
 
 #[test]
 fn brazilian_houses_are_suggested_past_the_bairro_and_the_state_and_after_a_numbered_road() {

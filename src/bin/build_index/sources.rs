@@ -370,13 +370,27 @@ fn oa_postcode(cc: [u8; 2], pc: &str) -> Cow<'_, str> {
     }
 }
 
-/// One entry of a zip file. Stored and deflated entries only, without ZIP64, as GeoNames and
-/// data.go.kr publish them.
+/// One stored or deflated entry. Entry sizes can use ZIP64 (CNEFE São Paulo does); central
+/// directory and local header offsets must still fit in 32 bits.
 pub struct ZipEntry {
     pub name: Vec<u8>,
     method: u16,
     offset: u64,
     size: u64,
+}
+
+fn zip64_compressed_size(mut extra: &[u8], skip: usize) -> Option<u64> {
+    while let [tag_low, tag_high, len_low, len_high, rest @ ..] = extra {
+        let (payload, tail) =
+            rest.split_at_checked(u16::from_le_bytes([*len_low, *len_high]).into())?;
+        if [*tag_low, *tag_high] == [1, 0] {
+            return Some(u64::from_le_bytes(
+                payload.get(skip..skip + 8)?.try_into().ok()?,
+            ));
+        }
+        extra = tail;
+    }
+    None
 }
 
 pub fn zip_entries(zip: &Path) -> std::io::Result<Vec<ZipEntry>> {
@@ -417,16 +431,26 @@ pub fn zip_entries(zip: &Path) -> std::io::Result<Vec<ZipEntry>> {
         if i + 46 + nlen + elen + clen > cd.len() || u16_at(&cd, i + 8) & 1 != 0 {
             return Err(Error::other("truncated or encrypted zip entry"));
         }
-        let e = ZipEntry {
+        let (mut size, offset) = (u32_at(&cd, i + 20), u32_at(&cd, i + 42));
+        if size == 0xffff_ffff {
+            let start = i + 46 + nlen;
+            let skip = if u32_at(&cd, i + 24) == 0xffff_ffff {
+                8
+            } else {
+                0
+            };
+            size = zip64_compressed_size(&cd[start..start + elen], skip)
+                .ok_or_else(|| Error::other("missing ZIP64 compressed size"))?;
+        }
+        if offset == 0xffff_ffff || offset + 30 > cd_offset || size > cd_offset - offset - 30 {
+            return Err(Error::other("invalid or oversized zip entry"));
+        }
+        entries.push(ZipEntry {
             name: cd[i + 46..i + 46 + nlen].to_vec(),
             method: u16_at(&cd, i + 10) as u16,
-            offset: u32_at(&cd, i + 42),
-            size: u32_at(&cd, i + 20),
-        };
-        if e.size == 0xffff_ffff || e.offset == 0xffff_ffff || e.offset + 30 > cd_offset {
-            return Err(Error::other("invalid or ZIP64 entry"));
-        }
-        entries.push(e);
+            offset,
+            size,
+        });
         i += 46 + nlen + elen + clen;
     }
     if i != cd.len() || entries.len() as u64 != u16_at(&tail, end + 10) {
@@ -1400,6 +1424,23 @@ pub fn osm(dir: &Path, shared: &Shared, first: u32) -> (usize, Vec<Landmark>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn zip64_entry_sizes_follow_the_zip32_sentinels() {
+        let sizes = [
+            1, 0, 16, 0, 0x61, 0x06, 0x47, 0xe4, 0, 0, 0, 0, 0x2c, 0x3e, 0x7e, 0x40, 0, 0, 0, 0,
+        ];
+        assert_eq!(zip64_compressed_size(&sizes, 8), Some(1_082_015_276));
+        assert_eq!(zip64_compressed_size(&sizes[..19], 8), None);
+        assert_eq!(
+            zip64_compressed_size(&[2, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0),
+            None
+        );
+        assert_eq!(
+            zip64_compressed_size(&[1, 0, 8, 0, 1, 2, 3, 0, 0, 0, 0, 0], 0),
+            Some(0x030201)
+        );
+    }
 
     #[test]
     fn licences() {

@@ -55,6 +55,15 @@ fn docker_dependency_stubs_cover_shared_builder_inputs() {
     }
 }
 
+#[test]
+fn chart_enables_brazil_cnefe() {
+    assert!(
+        include_str!("../manifests/values.yaml")
+            .lines()
+            .any(|line| line == "    brazilCnefe: true")
+    );
+}
+
 /// The index reads DENUE's establishments up to the month the Mexico corpus starts sampling them.
 #[test]
 fn chart_reads_denue_only_before_the_corpus_sample() {
