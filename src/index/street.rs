@@ -906,7 +906,9 @@ impl Index {
                     by_name.retain(|&a| copies(a).into_iter().any(|h| from_suburb(h) < 150));
                 }
                 // then those whose name adds only a type or an article to the words written
-                // (Madrid's "CALLE GRAN VIA" for "Gran Vía", not "AV GRAN VIA DEL SURESTE")
+                // (Madrid's "CALLE GRAN VIA" for "Gran Vía", not "AV GRAN VIA DEL SURESTE"); the
+                // house number some mappers put in the name is written ("Paseo de la Soledad, 169")
+                let written = format!("{road} {n}");
                 let longer = |a: &DocAddress| {
                     use tantivy::schema::Value as _;
                     exact.is_none()
@@ -914,7 +916,7 @@ impl Index {
                         && self.document(*a).is_ok_and(|doc| {
                             !doc.get_all(self.f.name)
                                 .filter_map(|v| v.as_str())
-                                .any(|name| crate::matching::extra_name_words(road, name) == 0)
+                                .any(|name| crate::matching::extra_name_words(&written, name) == 0)
                         })
                 };
                 if by_name.len() > 1 {
