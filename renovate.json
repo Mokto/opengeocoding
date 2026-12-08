@@ -5,6 +5,7 @@
   "schedule": ["before 6am on monday"],
   "minimumReleaseAge": "7 days",
   "gitIgnoredAuthors": ["opengeocoding-notices-bot@users.noreply.github.com"],
+  "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": { "schedule": ["at any time"], "minimumReleaseAge": null },
   "packageRules": [
     {
