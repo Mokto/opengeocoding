@@ -123,6 +123,12 @@ pub fn job(args: Vec<String>) -> Result<()> {
             sources.iceland_addresses.as_ref().unwrap().sha256.clone(),
         ]);
     }
+    if let Some(dir) = &got.brazil_cnefe {
+        build.extend([
+            "--brazil-cnefe-zips".into(),
+            dir.to_string_lossy().into_owned(),
+        ]);
+    }
     if let Some(path) = &got.geosadak_habitations {
         build.extend([
             "--geosadak-habitations".into(),
@@ -279,6 +285,11 @@ fn attribution(sources: &Sources, out: &Path, korea_shops: Option<&Path>) -> Res
         text += "GeoNames postal codes: CC BY 4.0, https://www.geonames.org/\n";
     }
     text += "GeoNames populated places: CC BY 4.0, https://www.geonames.org/\n";
+    if out.join("BRAZIL-CNEFE-NOTICE.txt").is_file() {
+        text += crate::cnefe::CREDIT;
+        text +=
+            " See BRAZIL-CNEFE-NOTICE.txt for source checksums and the number of rows corrected.\n";
+    }
     if sources.geosadak_habitations && out.join("geosadak-source.json").is_file() {
         text += crate::geosadak::NOTICE;
     }

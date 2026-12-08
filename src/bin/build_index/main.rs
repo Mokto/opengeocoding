@@ -63,7 +63,7 @@ use tantivy::doc;
 #[global_allocator]
 static ALLOC: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
-const USAGE: &str = "usage: build_index <overture-release-dir> <out-dir> [--openaddresses DIR [--openaddresses-any-licence]] [--osm DIR] [--osm-landmarks DIR] [--korea-shops ZIP] [--korea-lots TSV[.GZ]] [--asiaq-buildings TSV] [--denmark-localities JSON.GZ] [--us-municipalities JSON.GZ] [--us-cdps JSON.GZ] [--us-ranges DIR] [--iceland-addresses CSV --iceland-addresses-sha256 HASH] [--indonesia-hierarchy JSON.GZ] [--indonesia-admin-points JSON.GZ] [--geosadak-habitations PARQUET --geosadak-habitations-sha256 HASH] [--geonames-postal FILE]... [--geonames-places FILE [--geonames-admin1 FILE] [--geonames-small FILE]] [--brazil-cnefe-repairs TSV] [--bbox MINLON,MINLAT,MAXLON,MAXLAT]
+const USAGE: &str = "usage: build_index <overture-release-dir> <out-dir> [--openaddresses DIR [--openaddresses-any-licence]] [--osm DIR] [--osm-landmarks DIR] [--korea-shops ZIP] [--korea-lots TSV[.GZ]] [--asiaq-buildings TSV] [--denmark-localities JSON.GZ] [--us-municipalities JSON.GZ] [--us-cdps JSON.GZ] [--us-ranges DIR] [--iceland-addresses CSV --iceland-addresses-sha256 HASH] [--indonesia-hierarchy JSON.GZ] [--indonesia-admin-points JSON.GZ] [--geosadak-habitations PARQUET --geosadak-habitations-sha256 HASH] [--geonames-postal FILE]... [--geonames-places FILE [--geonames-admin1 FILE] [--geonames-small FILE]] [--brazil-cnefe-repairs TSV | --brazil-cnefe-zips DIR] [--bbox MINLON,MINLAT,MAXLON,MAXLAT]
        build_index job --store URL --index ID --builder-hash HASH --sources FILE --scratch DIR --models DIR [--models-version v1] [--sources-mirror URL]
        build_index fetch --store URL --sources FILE --scratch DIR [--sources-mirror URL]
        build_index pull --store URL --index ID --to DIR [--models DIR] [--models-version v1]
@@ -2330,14 +2330,31 @@ fn build(args: &[String]) {
     let geonames = opt("--geonames-postal");
     let (oa_dirs, osm_dirs) = (opt("--openaddresses"), opt("--osm"));
     let dir = Path::new(release);
-    let cnefe = args
-        .iter()
-        .position(|a| a == "--brazil-cnefe-repairs")
-        .map(|i| {
-            let path = Path::new(args.get(i + 1).expect("--brazil-cnefe-repairs needs a TSV"));
-            let repairs = cnefe::Repairs::read(path).expect("Brazil CNEFE repairs");
-            (repairs, store::sha256(path).expect("CNEFE repairs SHA-256"))
-        });
+    let cnefe_path = |flag: &str| {
+        args.iter().position(|a| a == flag).map(|i| {
+            Path::new(
+                args.get(i + 1)
+                    .unwrap_or_else(|| panic!("{flag} needs a path")),
+            )
+        })
+    };
+    let cnefe = match (
+        cnefe_path("--brazil-cnefe-repairs"),
+        cnefe_path("--brazil-cnefe-zips"),
+    ) {
+        (None, None) => None,
+        (None, Some(dir)) => {
+            Some(cnefe::Repairs::read_archives(dir).expect("Brazil CNEFE archives"))
+        }
+        (Some(path), None) => Some((
+            cnefe::Repairs::read(path).expect("Brazil CNEFE repairs"),
+            format!(
+                "Repair TSV SHA-256: {}\n",
+                store::sha256(path).expect("CNEFE repairs SHA-256")
+            ),
+        )),
+        (Some(_), Some(_)) => panic!("use only one CNEFE repairs input"),
+    };
     let _ = std::fs::remove_dir_all(out);
     std::fs::create_dir_all(out).unwrap();
     let available = mem::available();
@@ -2523,11 +2540,11 @@ fn build(args: &[String]) {
         &shared,
         cnefe.as_ref().map(|(r, _)| r),
     );
-    if let Some((_, sha256)) = cnefe {
+    if let Some((_, capture)) = cnefe {
         std::fs::write(
             Path::new(out).join("BRAZIL-CNEFE-NOTICE.txt"),
             format!(
-                "{}\nRepair TSV SHA-256: {sha256}\nOverture rows corrected: {repaired}\n",
+                "{}\n{capture}Overture rows corrected: {repaired}\n",
                 cnefe::CREDIT
             ),
         )
