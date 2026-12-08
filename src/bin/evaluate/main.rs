@@ -58,7 +58,7 @@ fn usage() -> String {
 run         --out DIR [--suite smoke|gold|addresses] [--corpus FILE] [--compare SNAPSHOT_OR_RUN]
             [--fail-on-drift] [--index DIR] [--rpc URL] [--only REGEX] [--max-rps 20] [--budget 20000] (limits default to none with the local service)
             [--no-direct] [--resume] [--backend-label TEXT] [--repeat 3] [--speed-cases 2000] [--workers 16]
-provider    mapbox|google|here|tomtom|geoapify|opencage|locationiq|geocodio|arcgis|mapsco --out DIR [--cache DIR] [--corpus FILE] [--only REGEX] [--compare RUN_DIR]
+provider    mapbox|google|here|tomtom|geoapify|opencage|locationiq|geocodio|arcgis|mapsco|nominatim|photon|pelias --out DIR [--cache DIR] [--corpus FILE] [--only REGEX] [--compare RUN_DIR]
             [--fetch --budget N] [--storage-authorized] (offline by default; fetching may be billed)
             --reverse [...]: reverse geocoding at each case's expected point (provider opengeocoding --rpc URL for a local service)
             --aggregate-only --fetch --budget N [--resume] (no --cache; retains only aggregates)

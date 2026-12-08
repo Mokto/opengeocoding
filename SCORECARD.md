@@ -2,7 +2,81 @@
 
 **Diagnostic measurements, not an unbiased production-accuracy estimate.** This is a vendor-run evaluation on this repository's gold corpus. Cases overlap the local index's source data; variants of one location are not independent samples. Do not read these tables as a general accuracy ranking.
 
-The newest measurement is the OpenGeocoding 1.13.0 comparison below. The 4,183-query tables after it are an earlier, separate measurement; do not compare percentages across tables. Earlier comparisons, of OpenGeocoding 1.7.0 on 29,013 queries, 1.5.0 on 24,350, 1.0.1 on 18,129 and 0.18.0 on 11,671 matched queries, are in this file's history ([1.7.0](https://github.com/Mokto/opengeocoding/blob/fb6517a401820182ea879548dc0c39231326de90/SCORECARD.md), [1.5.0](https://github.com/Mokto/opengeocoding/blob/e1fb39ac6c13e22be80bc0749b88270c9641425c/SCORECARD.md), [1.0.1](https://github.com/Mokto/opengeocoding/blob/4b49315f1bf21fcd4b72275ed34639ae3fa7280b/SCORECARD.md), [0.18.0](https://github.com/Mokto/opengeocoding/blob/290f5226acb14a990d1094771c504399b530f8e9/SCORECARD.md)).
+The newest measurement is Photon and Nominatim on the full corpus directly below, an addition scored against the OpenGeocoding 1.13.0 answers of the comparison after it. That 1.13.0 comparison is the newest full one. The 4,183-query tables after it are an earlier, separate measurement; do not compare percentages across tables. Earlier comparisons, of OpenGeocoding 1.7.0 on 29,013 queries, 1.5.0 on 24,350, 1.0.1 on 18,129 and 0.18.0 on 11,671 matched queries, are in this file's history ([1.7.0](https://github.com/Mokto/opengeocoding/blob/fb6517a401820182ea879548dc0c39231326de90/SCORECARD.md), [1.5.0](https://github.com/Mokto/opengeocoding/blob/e1fb39ac6c13e22be80bc0749b88270c9641425c/SCORECARD.md), [1.0.1](https://github.com/Mokto/opengeocoding/blob/4b49315f1bf21fcd4b72275ed34639ae3fa7280b/SCORECARD.md), [0.18.0](https://github.com/Mokto/opengeocoding/blob/290f5226acb14a990d1094771c504399b530f8e9/SCORECARD.md)).
+
+## Photon and Nominatim on the full corpus (1 to 8 December 2026)
+
+Nominatim and Photon are the engines most OpenStreetMap users run. Both were queried through their free public instances, with no local deployment, on **all 27,710 forward cases**: the corpus of the 1.13.0 comparison below, Korean school cases left out as there, and the OpenStreetMap global-address panel not in it. Every case was sent with the query alone: no country filter, no location bias, English, first result only. Pelias is not measured; it has no keyless public instance (see [Providers not measured](#providers-not-measured)). The OpenGeocoding column is the 1.13.0 run of the next section, re-scored by the same evaluator code (25,153 passes on these cases, equal to its saved results).
+
+| Population | Cases | OpenGeocoding 1.13.0 | Photon | Nominatim |
+|---|---:|---:|---:|---:|
+| All cases | 27,710 | 25,153 (90.8%) | 14,338 (51.7%) | 12,882 (46.5%) |
+| US/Canada | 2,051 | 2,009 (97.9%) | 574 (28.0%) | 770 (37.5%) |
+
+Paired against OpenGeocoding 1.13.0, identical queries, same scoring:
+
+| Engine | Population | Both pass | Only OpenGeocoding | Only the engine | Neither | Sign-test p |
+|---|---|---:|---:|---:|---:|---:|
+| Photon | All cases | 13,676 | 11,477 | 662 | 1,895 | <1e-300 |
+| Photon | US/Canada | 566 | 1,443 | 8 | 34 | <1e-300 |
+| Nominatim | All cases | 12,390 | 12,763 | 492 | 2,065 | <1e-300 |
+| Nominatim | US/Canada | 760 | 1,249 | 10 | 32 | <1e-300 |
+
+The US/Canada population is the 2,051 cases of the US and Canadian registries plus the Canadian houses added in this round (the 1,947 of the next section plus 104). The held-out split is not reported for these runs.
+
+**By kind of case** (only-engine columns count cases the engine passes and OpenGeocoding does not):
+
+| Kind | Cases | OpenGeocoding 1.13.0 | Photon | Nominatim | Only Photon | Only Nominatim |
+|---|---:|---:|---:|---:|---:|---:|
+| Address registries (house or street level) | 20,200 | 19,720 | 9,668 | 8,899 | 77 | 80 |
+| Wikidata towns, cities, villages and districts | 6,521 | 4,518 | 4,173 | 3,654 | 573 | 407 |
+| GLEIF company addresses, town level | 976 | 902 | 493 | 320 | 12 | 5 |
+| Constructed cases | 13 | 13 | 4 | 9 | 0 | 0 |
+
+**By country** (countries with 300 or more cases; all 273 country groups are in [osm-engines-by-country.tsv](docs/evaluation/osm-engines-by-country.tsv), and all cohorts in [osm-engines-by-cohort.tsv](docs/evaluation/osm-engines-by-cohort.tsv), each with its sign-test p-value):
+
+| Country | Cases | OpenGeocoding 1.13.0 | Photon | Nominatim | Only Photon | Only Nominatim |
+|---|---:|---:|---:|---:|---:|---:|
+| Denmark | 1,924 | 1,918 | 1,900 | 1,269 | 5 | 4 |
+| Spain | 1,809 | 1,764 | 195 | 154 | 5 | 8 |
+| Indonesia | 1,394 | 1,017 | 770 | 449 | 113 | 49 |
+| United States | 1,353 | 1,328 | 485 | 696 | 8 | 10 |
+| Norway | 1,292 | 1,288 | 1,251 | 1,066 | 4 | 1 |
+| Netherlands | 1,278 | 1,259 | 1,233 | 1,108 | 18 | 4 |
+| France | 1,028 | 1,016 | 473 | 414 | 4 | 5 |
+| Switzerland | 1,003 | 997 | 875 | 769 | 3 | 3 |
+| Taiwan | 976 | 956 | 4 | 3 | 0 | 0 |
+| Poland | 940 | 939 | 672 | 744 | 1 | 1 |
+| Japan | 902 | 887 | 16 | 15 | 1 | 2 |
+| Colombia | 591 | 585 | 28 | 17 | 1 | 0 |
+| Canada | 477 | 467 | 69 | 63 | 0 | 0 |
+| New Zealand | 473 | 469 | 455 | 411 | 0 | 1 |
+| Belgium | 412 | 408 | 349 | 295 | 3 | 1 |
+| Singapore | 374 | 370 | 83 | 85 | 3 | 4 |
+| Iceland | 352 | 344 | 205 | 101 | 1 | 1 |
+| Mexico | 347 | 119 | 25 | 23 | 2 | 1 |
+| Brazil | 333 | 325 | 16 | 14 | 0 | 0 |
+
+- **Both engines are far behind on addresses.** They come close to OpenGeocoding only where OpenStreetMap evidently carries the house numbers: Photon passes 99% of Denmark's cases, 97% of Norway's and 96% of the Netherlands' and New Zealand's; Nominatim passes 66% of Denmark's (212 of 434 `dk_floor` cases), 83% of Norway's and 87% of the Netherlands'. In Spain, Taiwan, Japan, Colombia, Brazil and Canada they pass fewer than 15% of cases (Canada: 69 and 63 of 477). In the US/Canada population Photon passes 28.0% and Nominatim 37.5%; the failures mostly answer the street or nothing.
+- **Where an engine beats OpenGeocoding.** It happens, mostly on places rather than addresses.
+  - Wikidata places: Photon passes 573 cases we fail and Nominatim 407, against the 918 and 1,271 that we pass and they do not. In the 3,240-case `town` cohort Photon passes 1,997 and we 1,892 (Nominatim 1,836); in the 600-case Indonesian `district` cohort Photon passes 455 and we 421 (Nominatim 256).
+  - Small island states and territories (100-ish cases each): Grenada 71 (Photon) and 58 (Nominatim) against our 41; Kiribati 58 and 59 against 41; Samoa 79 and 75 against 67; Saint Lucia 79 and 84 against 68; Micronesia 27 (Photon) against 16; Eritrea, Niger, Chad and Togo by smaller margins. The gap is significant (sign test, p < 0.05) for Photon in Grenada, Kiribati, Samoa, Eritrea, Micronesia and the Faroe Islands, and for Nominatim in Grenada, Kiribati, Samoa, Saint Lucia, Chad and the Faroe Islands; the other rows are within chance.
+  - Faroese house numbers with a letter (`fo_letter`, 20 cases): both engines pass all 20, OpenGeocoding none (it answers the street). This is a gap in OpenGeocoding's Faroese data, not noise.
+  - Czech and Serbian house-number forms: Nominatim passes 117 of 119 `cz_orientation_only` cases against our 113, all 58 `cz_dual_letter` against 54, and 117 of 120 `rs_plain` against 112.
+  - In no country with 300 or more cases does either engine pass more cases than OpenGeocoding.
+- **Errors, not answers.** Photon returned a first result our adapter cannot credit at any address level (a river, island, park or boundary, "type other") for 414 cases, which count as failures; if all were passes Photon would have 14,752 (53.2%). Photon answered HTTP 400 for 2 empty queries and refused 1 query (a URL as the query) with an HTTP 403 page; each counts as a failure. Nominatim returned 1 HTTP 400 and 1 unscored first result.
+
+| Artifact | Photon | Nominatim |
+|---|---|---|
+| Instance | public `photon.komoot.io`, version 1.3.0 (`69293f73`) | public `nominatim.openstreetmap.org`, version 5.3.0 (database 5.3.99-5) |
+| Data | import of 21 November 2026 for the first 2,359 cases, collected on 1 December; the instance's `/status` read 29 November on 8 December, so it was re-imported during the run and the rest are a mix of the two imports (we did not record which) | the continuously updated planet; `/status` data time was 2 December 23:15 UTC after the first 2,359 cases and 8 December 12:42 UTC after the last |
+| Collection | 1 December 05:48 to 8 December 05:11 UTC, one request per second or slower, one request at a time, no retries; 27,710 requests, 27,707 HTTP 200 | 2 December 21:43 to 8 December 12:43 UTC, one request every 2 seconds, one at a time, no retries; 27,710 requests, 27,709 HTTP 200 |
+| Request | `GET /api`, `q`, `lang=en`, `limit=1` | `GET /search`, `q`, `format=geocodejson`, `addressdetails=1`, `accept-language=en`, `limit=1`, `extratags=0`, `namedetails=0` |
+| Other settings | none: no filter, bias or layer; we did not run the instance, so its server settings are the operator's | none |
+
+The corpus file's SHA-256 is `fe3b8191e6554b942a659fb9e0cae8903a92ec75ddcd376926c920d15bf20bd0`. Both runs used the evaluator built from this branch with the Photon `403` handling and the `EVAL_MIN_INTERVAL_MS` override (SHA-256 `584c7eea81c5d781b04a29f2f1da9dcc529f8c0f0e3af4736d2e0409e7f2e30b`); an earlier build ran the first 2,359 cases of each engine, with the same request and scoring. The runs were stopped and resumed from the cache several times (Photon: a 30-second request timeout; Nominatim: two local network errors, "address not available"); a request that failed locally was sent again after the restart, with no other retries. The public servers' answers can change from day to day, so a repeat will not match to the case.
+
+OpenStreetMap, the engines' data, is also an input to OpenGeocoding's index, and the corpus's registries are inputs to OpenGeocoding. These are the same caveats as for the other providers. Read the tables as pass rates on this repository's cases, not as production accuracy of either engine, and do not compare their percentages with those of the other tables.
 
 ## OpenGeocoding 1.13.0 against cached provider responses (15 November 2026)
 
@@ -170,6 +244,8 @@ A missing result is not a failed geographic test and receives no score.
 | TomTom | Collected; not published while evaluation and publication rights are reviewed |
 | Esri ArcGIS | No collection; the Location Platform agreement requires prior written permission for benchmarking and publication |
 | LocationIQ | Collected; not published while retention and publication terms are reviewed |
+| Nominatim | Measured on the full corpus above, through the public instance at 2 seconds per request. geocode.maps.co serves Nominatim and is in the tables below |
+| Pelias | Adapter written, not run: no keyless hosted instance; needs a Geocode Earth or Stadia Maps key, or an instance of our own |
 
 ## What a pass means
 

@@ -22,7 +22,7 @@ fn request(query: &str) -> Value {
     json!({"endpoint": "https://geocode.maps.co/search", "q": query, "format": "geocodejson", "addressdetails": 1, "accept-language": "en", "limit": 1, "extratags": 0, "namedetails": 0})
 }
 
-fn normalize(response: &Value) -> Result<Value> {
+pub(super) fn normalize(response: &Value) -> Result<Value> {
     let features = response["features"]
         .as_array()
         .context("missing maps.co features array")?;
