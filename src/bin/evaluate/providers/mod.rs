@@ -226,6 +226,9 @@ async fn fetch(
     );
     let response: Value = if aggregate_only && query_error {
         Value::Null
+    } else if query_error {
+        // Photon's nginx rejects some queries (a URL in `q`) with an HTML 403 page.
+        response.json().await.unwrap_or(Value::Null)
     } else {
         response
             .json()
@@ -410,15 +413,17 @@ pub async fn run(options: Options) -> Result<i32> {
             token,
         ))
     };
-    let interval_ms = if is_public_osm(
+    let mut interval_ms = std::env::var("EVAL_MIN_INTERVAL_MS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .map_or(provider.interval_ms, |v: u64| provider.interval_ms.max(v));
+    if is_public_osm(
         (provider.request)("")["endpoint"]
             .as_str()
             .unwrap_or_default(),
     ) {
-        provider.interval_ms.max(2000)
-    } else {
-        provider.interval_ms
-    };
+        interval_ms = interval_ms.max(2000);
+    }
     let mut fetched = 0;
     let mut records = vec![];
     let mut cache_files = BTreeMap::new();

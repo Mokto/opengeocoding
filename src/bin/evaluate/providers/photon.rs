@@ -8,7 +8,7 @@ pub const PROVIDER: Provider = Provider {
     label: "Photon",
     credential_env: "",
     auth_parameter: "",
-    query_error_statuses: &[400],
+    query_error_statuses: &[400, 403],
     not_found_status: None,
     interval_ms: 1000,
     storage_terms: None,
