@@ -318,6 +318,37 @@ pub const STREETS: &[Street] = &[
         lon: 50.03100,
         ..REGISTRY_STREET
     },
+    // The map's street, as people write it, without the register's houses.
+    Street {
+        name: "Calle del Pozo",
+        numbers: &[],
+        length: 0.001,
+        lon: 50.050,
+        lat: -19.955,
+        ..REGISTRY_STREET
+    },
+    Street {
+        name: "CALLE POZO",
+        numbers: &["7"],
+        lon: 50.050,
+        lat: -19.9551,
+        ..REGISTRY_STREET
+    },
+    // Three streets with "Gran Vía" in their name; only the first is the Gran Vía.
+    Street {
+        name: "CALLE GRAN VIA",
+        numbers: &["28"],
+        lon: 50.052,
+        lat: -19.955,
+        ..REGISTRY_STREET
+    },
+    Street {
+        name: "AV GRAN VIA DEL SURESTE",
+        numbers: &["28", "29", "30"],
+        lon: 49.985,
+        lat: -19.955,
+        ..REGISTRY_STREET
+    },
 ];
 
 pub fn cases() -> Vec<Case> {
@@ -389,6 +420,15 @@ pub fn cases() -> Vec<Case> {
         case(
             "Calle Mayor 3, Pinedo, Villaseca, Burgos, Spain",
             mayor("09128"),
+        ),
+        // the register's spelling holds the house, though the query does not name Spain
+        case("Calle del Pozo 7, Villaseca", at_house("CALLE POZO", "7")),
+        // the street named as written, not one whose name only contains it; and a street with
+        // more to its name is no good match
+        case("Gran Vía 28, Villaseca", at_house("CALLE GRAN VIA", "28")),
+        case(
+            "Gran Vía 30, Villaseca",
+            Want::At(house(street("AV GRAN VIA DEL SURESTE"), "30"), 25.0, false),
         ),
     ]
 }

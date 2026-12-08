@@ -136,6 +136,29 @@ pub const STREETS: &[Street] = &[
         lat: 45.003,
         numbers: &["1"],
     },
+    // a mapper wrote the house number into the street's name; the avenue holds a 169 too
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Paseo de la Soledad, 169",
+        postcode: "26000",
+        city: "Piedras Negras",
+        cc: "MX",
+        lon: -45.006,
+        lat: 45.0,
+        numbers: &["169"],
+    },
+    Street {
+        class: "primary",
+        length: 0.003,
+        name: "Avenida Paseo de la Soledad",
+        postcode: "26000",
+        city: "Piedras Negras",
+        cc: "MX",
+        lon: -45.012,
+        lat: 45.0,
+        numbers: &["169"],
+    },
 ];
 
 pub fn cases() -> Vec<Case> {
@@ -152,6 +175,11 @@ pub fn cases() -> Vec<Case> {
         case(
             "CALLE MATAMOROS 11, COLONIA ZONA CENTRO, 26000 Piedras Negras, Piedras Negras, Coahuila, Mexico",
             at_house("Calle Matamoros", "11"),
+        ),
+        // the house number in a street's name is the one written, not a word of its own
+        case(
+            "169 Paseo de la Soledad, 169, 26000, Mexico",
+            at_house("Paseo de la Soledad, 169", "169"),
         ),
         // the house is on the road the directory names without its type
         case(

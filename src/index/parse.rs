@@ -720,6 +720,8 @@ impl Parser {
             cn_tw::number_from_cjk_road(&mut parsed);
             cz_sk::czech_number_marks(&mut parsed);
             de::numbered_street(q, &mut parsed);
+            // "s/n" ("sin número"): an address without a number, not a number to look up
+            parsed.retain(|(k, v)| k != "house_number" || !crate::matching::no_house_number(v));
             parsed.into_iter().collect()
         };
         if self.capacity > 0 {

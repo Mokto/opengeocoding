@@ -890,6 +890,136 @@ fn road_key(road: &str) -> String {
     words.join(" ")
 }
 
+/// Articles and prepositions a street's name is written with or without ("Calle de Serrano" is
+/// the register's "CALLE SERRANO", "Carrer d'en Grassot" its "CL GRASSOT").
+const NAME_PARTICLES: &[&str] = &[
+    "a", "al", "d", "da", "das", "de", "dei", "del", "della", "dels", "den", "der", "des", "di",
+    "do", "dos", "du", "el", "els", "en", "het", "i", "l", "la", "las", "le", "les", "lo", "los",
+    "n", "na", "of", "ses", "the", "van", "von", "y",
+];
+
+/// Whether `text` has no word of a script written without spaces between words (Thai, Burmese,
+/// Khmer, Korean, Chinese, Japanese), whose words these rules cannot tell apart.
+pub(crate) fn spaced(text: &str) -> bool {
+    !text.chars().any(|c| {
+        matches!(c as u32, 0x0e00..=0x0eff | 0x1000..=0x109f | 0x1100..=0x11ff | 0x1780..=0x17ff
+            | 0x3040..=0x30ff | 0x3130..=0x318f | 0x3400..=0x4dbf | 0x4e00..=0x9fff
+            | 0xac00..=0xd7af | 0xf900..=0xfaff)
+    })
+}
+
+/// A street name's words as the index reads them, an elided article apart ("d'Aragó").
+fn name_words(name: &str) -> Vec<String> {
+    fold(&name.replace(['\'', '\u{2019}'], " "))
+        .split(' ')
+        .filter(|w| !w.is_empty())
+        .map(String::from)
+        .collect()
+}
+
+/// A word that tells a street apart: a number, or a word of three letters or more that is not a
+/// type, a direction, a title or an article, which writers add and drop. A register's two-letter
+/// codes ("AC" in Bogotá, "CR" for a county road) are types too.
+pub(crate) fn significant(word: &str) -> bool {
+    word.bytes().any(|b| b.is_ascii_digit())
+        || (word.chars().count() > 2
+            && !NAME_PARTICLES.contains(&word)
+            && !is_canonical(word)
+            && canon(word).is_none())
+}
+
+/// How many significant words of `found`, a street's name, `typed` lacks: "Gran Vía" lacks
+/// "Sureste" of "AV GRAN VIA DEL SURESTE", not "Calle" of "CALLE GRAN VIA". A word typed one
+/// letter off, abbreviated ("Jr" for "Junior") or run together with others ("Hauptstr",
+/// "BlueCedar") is there.
+pub(crate) fn extra_name_words(typed: &str, found: &str) -> usize {
+    // "A. Lauteri", "R. de Rivoli", "J F Kennedy": an initial, not the "s" of "s/n" or the "A"
+    // of "A Coruña"
+    let initials: Vec<char> = typed
+        .split(|c: char| !c.is_alphanumeric() && c != '.')
+        .filter_map(|w| {
+            let mut letters = w.chars();
+            let (first, rest) = (letters.next()?, letters.as_str());
+            let letter = first.to_lowercase().to_string();
+            let initial = first.is_alphabetic()
+                && (rest == "."
+                    || (rest.is_empty()
+                        && !is_canonical(&letter)
+                        && !NAME_PARTICLES.contains(&letter.as_str())));
+            initial
+                .then(|| fold(&first.to_string()).chars().next())
+                .flatten()
+        })
+        .collect();
+    let typed = name_words(typed);
+    // "jr" for "junior": the letters in order, from the first
+    let shortens = |short: &str, long: &str| {
+        let mut rest = long.chars();
+        short.len() < long.len()
+            && short.chars().next() == long.chars().next()
+            && short.chars().all(|c| rest.any(|l| l == c))
+    };
+    let words = name_words(found);
+    (0..words.len())
+        .filter(|&i| {
+            let w = words[i].as_str();
+            significant(w)
+                && !initials.iter().any(|&c| w.starts_with(c))
+                && !typed.iter().any(|t| {
+                    t == w
+                        || crate::index::misspelt_word(t, w)
+                        || (t.len() > 1 && t.chars().all(char::is_alphabetic) && shortens(t, w))
+                        // a run of the name's words, this one among them
+                        || (0..=i).any(|from| {
+                            (i..words.len()).any(|to| {
+                                to > from && words[from..=to].concat() == *t
+                                    || to == from && t.starts_with(w)
+                            })
+                        })
+                })
+        })
+        .count()
+}
+
+/// Whether `query`, whose parse names the street `road`, names the street `found` an answer gives,
+/// not some of its words only: "Gran Vía 28, Madrid" is not "AV GRAN VIA DEL SURESTE 28". Judged
+/// only when one of the street's names (several can be joined in one, "Calle Ercilla / Ercilla
+/// kalea", "ESTRADA VICINAL 4 (ou ESTRADA VICINAL 8)") holds every significant word of `road`, a
+/// name among them: a street found by another
+/// of its names, a register's code or an expansion ("IL-84" for "State Route 84") is not this
+/// case.
+pub fn road_named_by(query: &str, road: &str, found: &str) -> bool {
+    if !spaced(found) || !spaced(query) {
+        return true;
+    }
+    let typed: Vec<String> = name_words(road)
+        .into_iter()
+        .filter(|w| significant(w))
+        .collect();
+    let holding: Vec<&str> = found
+        .split(['/', '(', ';'])
+        .flat_map(|n| n.split(" - "))
+        .filter(|name| {
+            let words = name_words(name);
+            typed.iter().all(|t| words.contains(t))
+        })
+        .collect();
+    // a number alone ("IL-84", "Calle 5") is held by every route and alias of that number
+    !typed.iter().any(|w| w.chars().any(char::is_alphabetic))
+        || holding.is_empty()
+        || holding
+            .iter()
+            .any(|name| extra_name_words(query, name) == 0)
+}
+
+/// "s/n" ("sin número", "sem número"): the address has no house number.
+pub fn no_house_number(number: &str) -> bool {
+    matches!(
+        number.trim().to_lowercase().as_str(),
+        "s/n" | "s / n" | "s-n" | "s.n."
+    )
+}
+
 /// The stated house, road and postcode all equal the candidate's. A town the input names
 /// wrongly or not at all (a trailing "IDX", a merged municipality's old village) can't outweigh
 /// that.
