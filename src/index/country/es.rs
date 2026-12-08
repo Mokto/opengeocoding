@@ -120,6 +120,83 @@ pub(crate) fn registry_road(road: &str) -> Option<String> {
         .then(|| words.join(" "))
 }
 
+/// The street types the register writes in Spanish for a Basque or Galician one: "Sabino Arana
+/// etorbidea" is its "AVENIDA SABINO ARANA", "Praza do Obradoiro" its "PLAZA OBRADOIRO".
+const REGISTRY_TYPES: &[(&str, &str)] = &[
+    ("etorbidea", "avenida"),
+    ("hiribidea", "avenida"),
+    ("kalea", "calle"),
+    ("praza", "plaza"),
+    ("travesa", "travesia"),
+];
+
+/// [`registry_road`], also without the Catalan articles elided before a vowel ("d'", "l'", "n'")
+/// or the personal ones ("en", "na"), and with the register's Spanish type for a Basque or
+/// Galician one: "Carrer d'en Grassot" is its "carrer grassot", "Sabino Arana etorbidea" its
+/// "avenida sabino arana".
+fn registry_spelling(road: &str) -> Option<String> {
+    let normal = crate::matching::normalize_place(&road.replace(['\'', '\u{2019}'], " "));
+    let words: Vec<&str> = normal
+        .split(' ')
+        .filter(|w| !matches!(*w, "d" | "l" | "n" | "en" | "na"))
+        .map(|w| {
+            REGISTRY_TYPES
+                .iter()
+                .find(|(local, _)| *local == w)
+                .map_or(w, |&(_, registry)| registry)
+        })
+        .collect();
+    let regional = words.join(" ");
+    registry_road(&regional).or_else(|| {
+        (words
+            .iter()
+            .any(|w| canon::canon(w).is_none() && !canon::is_canonical(w))
+            && regional != crate::matching::normalize_place(road))
+        .then_some(regional)
+    })
+}
+
+/// `query` with its street in the register's spelling ([`registry_spelling`]), that street, and
+/// the house number that has to confirm it: "Calle de Serrano 41, Madrid" is "calle serrano 41,
+/// Madrid", "Carrer de Mallorca, 401, 08013 Barcelona" is "carrer mallorca, 401, 08013
+/// Barcelona".
+pub(crate) fn registry_query(query: &str) -> Option<(String, String, String)> {
+    let (head, rest) = query.split_once(',').unwrap_or((query, ""));
+    let number = |w: &str| {
+        w.starts_with(|c: char| c.is_ascii_digit()) && w.bytes().all(|b| b.is_ascii_alphanumeric())
+    };
+    let words: Vec<&str> = head.split_whitespace().collect();
+    let next = rest.split(',').next().unwrap_or("").trim();
+    let (road, number, at) = match words.as_slice() {
+        [n, road @ ..] if !road.is_empty() && number(n) => (road.join(" "), *n, Some(0)),
+        [road @ .., n] if !road.is_empty() && number(n) => (road.join(" "), *n, Some(1)),
+        // a house number after a comma, not the postcode a comma also precedes ("Calle Mayor,
+        // 28001 Madrid")
+        _ if number(next) && next.bytes().filter(u8::is_ascii_digit).count() <= 4 => {
+            (head.to_owned(), next, None)
+        }
+        _ => return None,
+    };
+    if road.chars().any(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let road = registry_spelling(&road)?;
+    let written = match at {
+        Some(0) => format!("{number} {road}"),
+        Some(_) => format!("{road} {number}"),
+        None => road.clone(),
+    };
+    Some((
+        if rest.is_empty() {
+            written
+        } else {
+            format!("{written},{rest}")
+        },
+        road,
+        number.to_owned(),
+    ))
+}
+
 pub(crate) fn registry_address(text: &str) -> Option<String> {
     let words: Vec<&str> = text.split_whitespace().collect();
     if words.len() < 2 {
@@ -290,6 +367,70 @@ mod tests {
         );
         for road in ["Camí", "Camino", "Camí de ses", "CM de ses"] {
             assert_eq!(registry_road(road), None, "{road}");
+        }
+    }
+
+    #[test]
+    fn registry_spellings_drop_elided_articles_and_use_the_registers_types() {
+        for (road, registry) in [
+            ("Carrer d'Aragó", "carrer arago"),
+            ("Carrer d\u{2019}en Grassot", "carrer grassot"),
+            ("Avinguda de l'Estatut", "avinguda estatut"),
+            ("Ercilla kalea", "calle ercilla"),
+            ("Sabino Arana etorbidea", "avenida sabino arana"),
+            ("Gasteiz hiribidea", "avenida gasteiz"),
+            ("Praza do Obradoiro", "plaza obradoiro"),
+            ("Rúa do Franco", "rua franco"),
+            ("Travesa do Franco", "travesia franco"),
+        ] {
+            assert_eq!(registry_spelling(road).as_deref(), Some(registry), "{road}");
+        }
+        for road in ["Gran Vía", "Calle Mayor", "Carrer d'", "Rúa"] {
+            assert_eq!(registry_spelling(road), None, "{road}");
+        }
+    }
+
+    #[test]
+    fn registry_queries_keep_the_qualifiers_and_name_the_number() {
+        for (query, written, number) in [
+            (
+                "Calle de Serrano 41, Madrid",
+                "calle serrano 41, Madrid",
+                "41",
+            ),
+            (
+                "Carrer de Mallorca, 401, 08013 Barcelona",
+                "carrer mallorca, 401, 08013 Barcelona",
+                "401",
+            ),
+            ("40 Avenida de Galicia", "40 avenida galicia", "40"),
+            (
+                "Sabino Arana etorbidea 20B, Bilbao",
+                "avenida sabino arana 20B, Bilbao",
+                "20B",
+            ),
+        ] {
+            let (got, road, n) = registry_query(query).unwrap();
+            assert_eq!((got.as_str(), n.as_str()), (written, number), "{query}");
+            assert!(!road.contains(number) && written.contains(&road), "{query}");
+        }
+        for (query, written) in [
+            (
+                "Carrer d'en Grassot 3, Barcelona",
+                "carrer grassot 3, Barcelona",
+            ),
+            ("Ercilla kalea 20, Bilbao", "calle ercilla 20, Bilbao"),
+        ] {
+            assert_eq!(registry_query(query).unwrap().0, written, "{query}");
+        }
+        for query in [
+            "Gran Vía 28, Madrid",
+            "Calle de Serrano, Madrid",
+            "Calle de Serrano, 28001, Madrid",
+            "Calle de Serrano, 28001 Madrid",
+            "Calle 11 de Mayo 2, Madrid",
+        ] {
+            assert_eq!(registry_query(query), None, "{query}");
         }
     }
 

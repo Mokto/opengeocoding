@@ -109,11 +109,14 @@ fn load(path: &Path) -> Result<BTreeMap<String, Address>> {
         let number = s("locator_designator_addressNumber")?;
         let extension = s("locator_designator_addressNumberExtension")?;
         let provider = s("dataProvider")?;
+        // "S-N" (sin número): the street's address without a number, never sampled
+        let unnumbered = number == "S-N" && extension.is_empty();
         if [street, municipality, province, provider]
             .iter()
             .any(|s| s.is_empty())
-            || !number.parse::<u32>().is_ok_and(|n| n > 0)
-            || !number.bytes().all(|b| b.is_ascii_digit())
+            || !(unnumbered
+                || number.parse::<u32>().is_ok_and(|n| n > 0)
+                    && number.bytes().all(|b| b.is_ascii_digit()))
             || !extension.bytes().all(|b| b.is_ascii_alphabetic())
             || provider == "IGR-Redes de Transporte"
         {
@@ -133,7 +136,9 @@ fn load(path: &Path) -> Result<BTreeMap<String, Address>> {
             "CartoCiudad non-Spanish point"
         );
         let number = format!("{number}{extension}");
-        let category = if !extension.is_empty() {
+        let category = if unnumbered {
+            "unnumbered"
+        } else if !extension.is_empty() {
             "suffix"
         } else if !area.is_empty() && area != municipality {
             "area"
@@ -185,14 +190,20 @@ fn load(path: &Path) -> Result<BTreeMap<String, Address>> {
     eprintln!(
         "CartoCiudad: {} captured rows; {} eligible address groups; {conflicts} conflicting-point groups excluded",
         features.len(),
-        addresses.len()
+        addresses
+            .values()
+            .filter(|a: &&Address| a.category != "unnumbered")
+            .count()
     );
     Ok(addresses)
 }
 
 pub fn sample(path: &Path, seed: &str) -> Result<Vec<Value>> {
     let mut pools = BTreeMap::<_, Vec<Address>>::new();
-    for address in load(path)?.into_values() {
+    for address in load(path)?
+        .into_values()
+        .filter(|a| a.category != "unnumbered")
+    {
         pools
             .entry((address.province.clone(), address.category))
             .or_default()
@@ -240,7 +251,7 @@ fn prepare(path: &Path, refs: &BTreeSet<String>) -> Result<BTreeMap<String, Entr
         provenance.insert("feature_id".into(), json!(a.registry_id));
         provenance.insert("properties".into(), a.properties.clone());
         provenance.insert("location_key".into(), json!("SHA256(province, municipality, address area, street, complete house number), NUL separated"));
-        Ok((id.clone(), Entry { point: Point::Wgs84(a.point), components: indexmap::IndexMap::from([("house_number", a.number.clone())]), radius_floor_km: 0.15, provenance, number_aliases: None, places: super::places(a.area.split('/').chain(a.municipality.split('/'))) }))
+        Ok((id.clone(), Entry { point: Point::Wgs84(a.point), components: if a.category == "unnumbered" { indexmap::IndexMap::new() } else { indexmap::IndexMap::from([("house_number", a.number.clone())]) }, radius_floor_km: 0.15, provenance, number_aliases: None, places: super::places(a.area.split('/').chain(a.municipality.split('/'))) }))
     }).collect()
 }
 
@@ -285,6 +296,17 @@ mod tests {
         data["features"][0]["properties"]["locator_designator_addressNumber"] = json!("-997");
         std::fs::write(&path, serde_json::to_vec(&data).unwrap()).unwrap();
         assert!(sample(&path, "test").is_err());
+        // an "S-N" address is never sampled, but a curated seed can name it: a street, no house
+        data["features"][0]["properties"]["locator_designator_addressNumber"] = json!("S-N");
+        data["features"][0]["properties"]["locator_designator_addressNumberExtension"] =
+            json!(null);
+        std::fs::write(&path, serde_json::to_vec(&data).unwrap()).unwrap();
+        assert!(sample(&path, "test").is_err());
+        let id = sha256_hex(
+            "Araba/Álava\0Example/Adibide\0Example/Adibide\0CALLE EJEMPLO\0S-N".as_bytes(),
+        );
+        let entries = prepare(&path, &BTreeSet::from([id])).unwrap();
+        assert!(entries.values().next().unwrap().components.is_empty());
         std::fs::remove_file(path).unwrap();
     }
 }

@@ -76,6 +76,79 @@ impl Index {
         .then_some(Hit::Place(id))
     }
 
+    /// Whether `towns` (a town of that name) has another street than `found` named `road` but for
+    /// a type, an article or a direction, 1 to 30 km from (`lon`, `lat`) in `cc`: when Madrid has
+    /// a "Gran Vía", its "Gran Vía del Sureste" is not the one "Gran Vía" names. Never when the
+    /// street found also bears a name `road` writes (Tashkent's "Amir Temur shoh ko'chasi" is
+    /// also "Amir Timur Avenue"). A street nearer than 1 km is taken for another source's piece of
+    /// the one found (Singapore's "Serangoon Central" beside its "Serangoon Central, Isetan-Nex
+    /// Mall"), and so is a piece that also bears the name found.
+    pub fn named_street_near(
+        &self,
+        road: &str,
+        found: &str,
+        towns: &[&str],
+        cc: &str,
+        lon: f64,
+        lat: f64,
+    ) -> bool {
+        use tantivy::schema::Value as _;
+        let cl: Vec<_> = fold(road)
+            .split(' ')
+            .filter(|w| crate::matching::significant(w))
+            .map(|w| must(term(self.f.names, w)))
+            .collect();
+        let towns: Vec<u64> = towns
+            .iter()
+            .filter(|t| !t.trim().is_empty())
+            .map(|t| name_key(t))
+            .collect();
+        if cl.is_empty() || towns.is_empty() {
+            return false;
+        }
+        let found = fold(found);
+        let streets: Vec<(f64, Vec<String>, u32)> = self
+            .top_of(Kind::Street, Some(cc), cl, 200)
+            .into_iter()
+            .filter_map(|a| {
+                let (x, y) = (self.fast_f64(a, "x"), self.fast_f64(a, "y"));
+                let km = ((x - lon) * lat.to_radians().cos()).hypot(y - lat) * 111.0;
+                let doc = self.document(a).ok()?;
+                let names = doc
+                    .get_all(self.f.name)
+                    .filter_map(|v| v.as_str())
+                    .map(String::from)
+                    .collect();
+                (km < 30.0).then_some((km, names, self.fast(a, "place") as u32))
+            })
+            .collect();
+        let written = |names: &[String]| {
+            names
+                .iter()
+                .any(|name| crate::matching::extra_name_words(road, name) == 0)
+        };
+        let bears_found = |names: &[String]| names.iter().any(|name| fold(name) == found);
+        if streets
+            .iter()
+            .any(|(km, names, _)| *km < 1.0 && bears_found(names) && written(names))
+        {
+            return false;
+        }
+        let in_town = |place: u32| {
+            place != NONE
+                && self.chain(place).iter().any(|&p| {
+                    let p = &self.places[p as usize];
+                    matches!(
+                        p.subtype.as_ref(),
+                        "locality" | "localadmin" | "borough" | "macrohood" | "neighborhood"
+                    ) && towns.iter().any(|&t| p.named(t))
+                })
+        };
+        streets.iter().any(|(km, names, place)| {
+            *km >= 1.0 && !bears_found(names) && written(names) && in_town(*place)
+        })
+    }
+
     pub(super) fn streets(
         &self,
         road: &str,
@@ -832,6 +905,18 @@ impl Index {
                 {
                     by_name.retain(|&a| copies(a).into_iter().any(|h| from_suburb(h) < 150));
                 }
+                // then those whose name adds only a type or an article to the words written
+                // (Madrid's "CALLE GRAN VIA" for "Gran Vía", not "AV GRAN VIA DEL SURESTE")
+                let longer = |a: &DocAddress| {
+                    use tantivy::schema::Value as _;
+                    exact.is_none()
+                        && crate::matching::spaced(road)
+                        && self.document(*a).is_ok_and(|doc| {
+                            !doc.get_all(self.f.name)
+                                .filter_map(|v| v.as_str())
+                                .any(|name| crate::matching::extra_name_words(road, name) == 0)
+                        })
+                };
                 if by_name.len() > 1 {
                     let wanted = postcode.map(pc_norm).filter(|p| !p.is_empty());
                     by_name.sort_by_cached_key(|&a| {
@@ -839,6 +924,7 @@ impl Index {
                             !with_postcode.contains(&a),
                             !in_named(&a),
                             !as_written(&a),
+                            longer(&a),
                             near_suburb.and(lookup(a, n)).map_or(0, from_suburb),
                             wanted.is_none()
                                 || lookup(a, n)

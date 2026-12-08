@@ -125,6 +125,139 @@ fn taiwanese_number_roles_are_not_road_typos() {
 }
 
 #[test]
+fn a_street_with_words_the_query_lacks_is_not_the_one_named() {
+    for (query, road, found, named) in [
+        // a type, an article, a title or a direction added or dropped
+        ("Gran Vía 28, Madrid", "gran vía", "CALLE GRAN VIA", true),
+        (
+            "Calle de Serrano 41, Madrid",
+            "calle de serrano",
+            "CALLE SERRANO",
+            true,
+        ),
+        (
+            "Avenida de la Constitución 21, Sevilla",
+            "avenida de la constitución",
+            "AVENIDA CONSTITUCION (DE LA)",
+            true,
+        ),
+        (
+            "Carrer d'en Grassot 1, Barcelona",
+            "carrer d'en grassot",
+            "CL GRASSOT",
+            true,
+        ),
+        (
+            "100 Main St, Springfield",
+            "main st",
+            "North Main Street",
+            true,
+        ),
+        (
+            "Rue Leclerc 5, Paris",
+            "rue leclerc",
+            "Rue du Général Leclerc",
+            true,
+        ),
+        // one of a bilingual street's names, a typo, an abbreviation, words run together
+        (
+            "Ercilla kalea 20, Bilbao",
+            "ercilla kalea",
+            "Calle Ercilla / Ercilla kalea",
+            true,
+        ),
+        (
+            "1 Martin Luther King Jr Blvd",
+            "martin luther king jr blvd",
+            "Martin Luther King Junior Boulevard",
+            true,
+        ),
+        (
+            "4328 BlueCedar Lane",
+            "bluecedar lane",
+            "Blue Cedar Lane",
+            true,
+        ),
+        (
+            "ESTRADA VICINAL 4, 251, Corumbá - MS, Brazil",
+            "estrada vicinal 4",
+            "ESTRADA VICINAL 4 (ou ESTRADA VICINAL 8)",
+            true,
+        ),
+        (
+            "2 R. de Rivoli, 75001 Paris",
+            "r. de rivoli",
+            "Rue de Rivoli",
+            true,
+        ),
+        (
+            "A. Lauteri tn 7c, Kivilinn",
+            "a. lauteri tn",
+            "Ants Lauteri tänav",
+            true,
+        ),
+        ("Rúa Real 20, A Coruña", "rúa real", "RUA REAL ALTA", false),
+        ("Gran Vía 28, Madrid", "gran vía", "Gran Via Sureste", false),
+        // found by an expansion, a register's code or another language's name: not judged
+        ("23-17 IL-84, Bayport, IL", "il-84", "State Route 84", true),
+        (
+            "Avenida Calle 43 S # 86B-18, Bogotá",
+            "avenida calle 43 s",
+            "AC 43 S",
+            true,
+        ),
+        (
+            "Red Square 1, Moscow",
+            "red square",
+            "Красная площадь",
+            true,
+        ),
+        ("中山北路 5", "中山北路", "中山北路一段", true),
+        // a longer name that holds the one written
+        (
+            "Gran Vía 28, Madrid",
+            "gran vía",
+            "AV GRAN VIA DEL SURESTE",
+            false,
+        ),
+        (
+            "Calle de Serrano 9, Madrid",
+            "calle de serrano",
+            "CALLE SERRANO ANGUITA",
+            false,
+        ),
+        (
+            "Main St 5, Springfield",
+            "main st",
+            "Main Street Extension",
+            false,
+        ),
+        (
+            "Gran Vía s/n, Madrid",
+            "gran vía",
+            "AV GRAN VIA DEL SURESTE",
+            false,
+        ),
+    ] {
+        assert_eq!(
+            road_named_by(query, road, found),
+            named,
+            "{query} / {found}"
+        );
+    }
+}
+
+#[test]
+fn sin_numero_is_no_house_number() {
+    for number in ["s/n", "S/N", "s / n", "S-N", "s.n."] {
+        assert!(no_house_number(number), "{number}");
+    }
+    for number in ["5", "sn5", "n", "s"] {
+        assert!(!no_house_number(number), "{number}");
+    }
+}
+
+#[test]
 fn polish_ulica_is_the_same_road_with_or_without_it() {
     let details = AddressDetails {
         country_code: "pl".into(),
