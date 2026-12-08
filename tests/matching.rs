@@ -238,6 +238,13 @@ fn a_street_with_words_the_query_lacks_is_not_the_one_named() {
             "AV GRAN VIA DEL SURESTE",
             false,
         ),
+        // a word written as the name's own is no abbreviation of another of its words
+        (
+            "rue Bani Maskin, Souissi, Rabat",
+            "rue bani",
+            "Rue Bani Ritoune",
+            false,
+        ),
     ] {
         assert_eq!(
             road_named_by(query, road, found),

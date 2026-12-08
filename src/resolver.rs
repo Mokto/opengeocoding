@@ -263,25 +263,46 @@ impl Resolver {
                     METRICS.tiers.with_label_values(&["us_listed_house"]).inc();
                 }
                 // a longer street's name that holds the one written, where the town has a street
-                // of that name: "Gran Vía 28" in Madrid is not "AV GRAN VIA DEL SURESTE 28"
+                // of that name: "Gran Vía 28" in Madrid is not "AV GRAN VIA DEL SURESTE 28", and
+                // "Gran Vía, Madrid" is Madrid's "CALLE GRAN VIA"
                 if found.good_match
                     && let Some(d) = found.address_details.as_option()
                     && let Some(at) = found.geo_coordinates.as_option()
                     && !d.road.is_empty()
                 {
-                    let road = core
-                        .parse(&query)?
-                        .map(|a| part(&a, "road").to_owned())
+                    let parsed = core.parse(&query)?;
+                    let road = parsed
+                        .as_ref()
+                        .map(|a| part(a, "road").to_owned())
                         .unwrap_or_default();
-                    found.good_match = road_named_by(&query, &road, &d.road)
-                        || !core.index.named_street_near(
+                    if !road_named_by(&query, &road, &d.road)
+                        && let Some((name, town)) = core.index.named_street_near(
                             &road,
                             &d.road,
                             &[&d.city, &d.town, &d.village, &d.municipality],
                             &d.country_code,
                             at.lon as f64,
                             at.lat as f64,
-                        );
+                        )
+                    {
+                        found.good_match = false;
+                        let numbered = parsed
+                            .as_ref()
+                            .is_some_and(|a| !part(a, "house_number").is_empty());
+                        if !numbered && d.house_number.is_empty() {
+                            let alt =
+                                core.resolve_written(&format!("{name}, {town}, {}", d.country))?;
+                            if alt.good_match
+                                && alt.address_details.as_option().is_some_and(|a| {
+                                    a.country_code == d.country_code
+                                        && crate::index::schema::fold(&a.road)
+                                            == crate::index::schema::fold(&name)
+                                })
+                            {
+                                found = alt;
+                            }
+                        }
+                    }
                 }
                 name_district_city(&core.index, &mut found);
                 Ok(found)
@@ -1890,42 +1911,62 @@ impl Core {
         }
         // The register spells a Spanish street without its articles ("CALLE SERRANO" for "Calle
         // de Serrano"), and most houses come from it. A Spanish street or town found without the
-        // house may hold it under that spelling, whether or not the query names Spain; it has to
-        // be that street's house in the town stated, with the postcode stated or near the first
-        // answer.
+        // house may hold it under that spelling, or under the register's spelling of another
+        // name the street found bears (Valencia's "Carrer de Colom" is also "Calle de Colón"),
+        // whether or not the query names Spain; it has to be that street's house in the town
+        // stated, with the postcode stated or near the first answer.
         if let Some(first) = found
             .address_details
             .as_option()
             .filter(|d| d.country_code == "es")
-            && let Some((written, road, number)) = es::registry_query(query)
         {
+            let mut names = vec![None];
+            if let Some(at) = found.geo_coordinates.as_option()
+                && !first.road.is_empty()
+            {
+                names.extend(
+                    self.index
+                        .street_names(&first.road, "es", at.lon as f64, at.lat as f64)
+                        .into_iter()
+                        .map(Some),
+                );
+            }
             let zip = self
                 .parse(query)?
                 .map(|a| normalize_postcode(part(&a, "postcode")))
                 .unwrap_or_default();
-            let alt = self.resolve_written(&written)?;
-            let near = match (
-                found.geo_coordinates.as_option(),
-                alt.geo_coordinates.as_option(),
-            ) {
-                (Some(a), Some(b)) => km_between(a.lat, a.lon, b.lat, b.lon) <= 10.,
-                _ => false,
-            };
-            if alt.good_match
-                && same_house_number(&alt, &number)
-                && alt.address_details.as_option().is_some_and(|d| {
-                    d.country_code == first.country_code
-                        // that street, not another one the words also name ("ALTA DEL MAR; SAN
-                        // JAIME" for "D'ALTA MAR")
-                        && roads_agree(&road, es::registry_road(&d.road).as_deref().unwrap_or(&d.road))
-                        && if zip.is_empty() {
-                            near
-                        } else {
-                            normalize_postcode(&d.postcode) == zip
-                        }
-                })
-            {
-                return Ok(alt);
+            for name in names {
+                let Some((written, road, number)) = es::registry_query(query, name.as_deref())
+                else {
+                    continue;
+                };
+                let alt = self.resolve_written(&written)?;
+                let near = match (
+                    found.geo_coordinates.as_option(),
+                    alt.geo_coordinates.as_option(),
+                ) {
+                    (Some(a), Some(b)) => km_between(a.lat, a.lon, b.lat, b.lon) <= 10.,
+                    _ => false,
+                };
+                if alt.good_match
+                    && same_house_number(&alt, &number)
+                    && alt.address_details.as_option().is_some_and(|d| {
+                        d.country_code == first.country_code
+                            // that street, not another one the words also name ("ALTA DEL MAR;
+                            // SAN JAIME" for "D'ALTA MAR")
+                            && roads_agree(
+                                &road,
+                                es::registry_road(&d.road).as_deref().unwrap_or(&d.road),
+                            )
+                            && if zip.is_empty() {
+                                near
+                            } else {
+                                normalize_postcode(&d.postcode) == zip
+                            }
+                    })
+                {
+                    return Ok(alt);
+                }
             }
         }
         if let Some((variants, number, zip)) = without_street_type(query) {

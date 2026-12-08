@@ -121,13 +121,15 @@ pub(crate) fn registry_road(road: &str) -> Option<String> {
 }
 
 /// The street types the register writes in Spanish for a Basque or Galician one: "Sabino Arana
-/// etorbidea" is its "AVENIDA SABINO ARANA", "Praza do Obradoiro" its "PLAZA OBRADOIRO".
+/// etorbidea" is its "AVENIDA SABINO ARANA", "Praza do Obradoiro" its "PLAZA OBRADOIRO". Catalonia's
+/// abbreviates a passatge: "Passatge de Permanyer" is its "PJ PERMANYER".
 const REGISTRY_TYPES: &[(&str, &str)] = &[
     ("etorbidea", "avenida"),
     ("hiribidea", "avenida"),
     ("kalea", "calle"),
     ("praza", "plaza"),
     ("travesa", "travesia"),
+    ("passatge", "pj"),
 ];
 
 /// [`registry_road`], also without the Catalan articles elided before a vowel ("d'", "l'", "n'")
@@ -156,11 +158,11 @@ fn registry_spelling(road: &str) -> Option<String> {
     })
 }
 
-/// `query` with its street in the register's spelling ([`registry_spelling`]), that street, and
-/// the house number that has to confirm it: "Calle de Serrano 41, Madrid" is "calle serrano 41,
-/// Madrid", "Carrer de Mallorca, 401, 08013 Barcelona" is "carrer mallorca, 401, 08013
-/// Barcelona".
-pub(crate) fn registry_query(query: &str) -> Option<(String, String, String)> {
+/// `query` with its street (or `name`, another name of that street) in the register's spelling
+/// ([`registry_spelling`]), that street, and the house number that has to confirm it: "Calle de
+/// Serrano 41, Madrid" is "calle serrano 41, Madrid", "Carrer de Mallorca, 401, 08013 Barcelona"
+/// is "carrer mallorca, 401, 08013 Barcelona".
+pub(crate) fn registry_query(query: &str, name: Option<&str>) -> Option<(String, String, String)> {
     let (head, rest) = query.split_once(',').unwrap_or((query, ""));
     let number = |w: &str| {
         w.starts_with(|c: char| c.is_ascii_digit()) && w.bytes().all(|b| b.is_ascii_alphanumeric())
@@ -180,7 +182,12 @@ pub(crate) fn registry_query(query: &str) -> Option<(String, String, String)> {
     if road.chars().any(|c| c.is_ascii_digit()) {
         return None;
     }
-    let road = registry_spelling(&road)?;
+    let road = match name {
+        Some(name) => {
+            registry_spelling(name).unwrap_or_else(|| crate::matching::normalize_place(name))
+        }
+        None => registry_spelling(&road)?,
+    };
     let written = match at {
         Some(0) => format!("{number} {road}"),
         Some(_) => format!("{road} {number}"),
@@ -410,7 +417,7 @@ mod tests {
                 "20B",
             ),
         ] {
-            let (got, road, n) = registry_query(query).unwrap();
+            let (got, road, n) = registry_query(query, None).unwrap();
             assert_eq!((got.as_str(), n.as_str()), (written, number), "{query}");
             assert!(!road.contains(number) && written.contains(&road), "{query}");
         }
@@ -420,8 +427,31 @@ mod tests {
                 "carrer grassot 3, Barcelona",
             ),
             ("Ercilla kalea 20, Bilbao", "calle ercilla 20, Bilbao"),
+            (
+                "Passatge de Permanyer 10, Barcelona",
+                "pj permanyer 10, Barcelona",
+            ),
         ] {
-            assert_eq!(registry_query(query).unwrap().0, written, "{query}");
+            assert_eq!(registry_query(query, None).unwrap().0, written, "{query}");
+        }
+        // under the street's other name: Valencia's "Carrer de Colom" is the register's "CALLE COLÓN"
+        for (query, name, written) in [
+            (
+                "Carrer de Colom 20, València",
+                "Calle de Colón",
+                "calle colon 20, València",
+            ),
+            (
+                "Rúa Real, 20, A Coruña",
+                "Calle Real",
+                "calle real, 20, A Coruña",
+            ),
+        ] {
+            assert_eq!(
+                registry_query(query, Some(name)).unwrap().0,
+                written,
+                "{query}"
+            );
         }
         for query in [
             "Gran Vía 28, Madrid",
@@ -430,7 +460,7 @@ mod tests {
             "Calle de Serrano, 28001 Madrid",
             "Calle 11 de Mayo 2, Madrid",
         ] {
-            assert_eq!(registry_query(query), None, "{query}");
+            assert_eq!(registry_query(query, None), None, "{query}");
         }
     }
 

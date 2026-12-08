@@ -76,9 +76,48 @@ impl Index {
         .then_some(Hit::Place(id))
     }
 
-    /// Whether `towns` (a town of that name) has another street than `found` named `road` but for
-    /// a type, an article or a direction, 1 to 30 km from (`lon`, `lat`) in `cc`: when Madrid has
-    /// a "Gran Vía", its "Gran Vía del Sureste" is not the one "Gran Vía" names. Never when the
+    /// The other names of the street named `road` within 300 m of (`lon`, `lat`) in `cc`:
+    /// Valencia's "Carrer de Colom" is also "Calle de Colón".
+    pub fn street_names(&self, road: &str, cc: &str, lon: f64, lat: f64) -> Vec<String> {
+        use tantivy::schema::Value as _;
+        let want = fold(road);
+        let cl: Vec<_> = want
+            .split(' ')
+            .filter(|w| !w.is_empty())
+            .map(|w| must(term(self.f.names, w)))
+            .collect();
+        if cl.is_empty() {
+            return vec![];
+        }
+        let mut names = vec![];
+        // ponytail: the 2000 most important streets of the name; a commoner one can miss
+        for a in self.top_of(Kind::Street, Some(cc), cl, 2000) {
+            let (x, y) = (self.fast_f64(a, "x"), self.fast_f64(a, "y"));
+            if ((x - lon) * lat.to_radians().cos()).hypot(y - lat) * 111.0 > 0.3 {
+                continue;
+            }
+            let Ok(doc) = self.document(a) else { continue };
+            let all: Vec<&str> = doc
+                .get_all(self.f.name)
+                .filter_map(|v| v.as_str())
+                .collect();
+            if all.iter().any(|n| fold(n) == want) {
+                names.extend(
+                    all.into_iter()
+                        .filter(|n| fold(n) != want)
+                        .map(String::from),
+                );
+            }
+        }
+        names.sort();
+        names.dedup();
+        names
+    }
+
+    /// The name and town of another street than `found` named `road` but for a type, an article
+    /// or a direction, in `towns` (a town of that name) 1 to 30 km from (`lon`, `lat`) in `cc`:
+    /// when Madrid has a "Gran Vía", its "Gran Vía del Sureste" is not the one "Gran Vía" names.
+    /// None when the
     /// street found also bears a name `road` writes (Tashkent's "Amir Temur shoh ko'chasi" is
     /// also "Amir Timur Avenue"). A street nearer than 1 km is taken for another source's piece of
     /// the one found (Singapore's "Serangoon Central" beside its "Serangoon Central, Isetan-Nex
@@ -91,20 +130,20 @@ impl Index {
         cc: &str,
         lon: f64,
         lat: f64,
-    ) -> bool {
+    ) -> Option<(String, String)> {
         use tantivy::schema::Value as _;
         let cl: Vec<_> = fold(road)
             .split(' ')
             .filter(|w| crate::matching::significant(w))
             .map(|w| must(term(self.f.names, w)))
             .collect();
-        let towns: Vec<u64> = towns
+        let towns: Vec<(u64, &str)> = towns
             .iter()
             .filter(|t| !t.trim().is_empty())
-            .map(|t| name_key(t))
+            .map(|t| (name_key(t), *t))
             .collect();
         if cl.is_empty() || towns.is_empty() {
-            return false;
+            return None;
         }
         let found = fold(found);
         let streets: Vec<(f64, Vec<String>, u32)> = self
@@ -125,27 +164,35 @@ impl Index {
         let written = |names: &[String]| {
             names
                 .iter()
-                .any(|name| crate::matching::extra_name_words(road, name) == 0)
+                .find(|name| crate::matching::extra_name_words(road, name) == 0)
+                .cloned()
         };
         let bears_found = |names: &[String]| names.iter().any(|name| fold(name) == found);
         if streets
             .iter()
-            .any(|(km, names, _)| *km < 1.0 && bears_found(names) && written(names))
+            .any(|(km, names, _)| *km < 1.0 && bears_found(names) && written(names).is_some())
         {
-            return false;
+            return None;
         }
         let in_town = |place: u32| {
-            place != NONE
-                && self.chain(place).iter().any(|&p| {
-                    let p = &self.places[p as usize];
-                    matches!(
-                        p.subtype.as_ref(),
-                        "locality" | "localadmin" | "borough" | "macrohood" | "neighborhood"
-                    ) && towns.iter().any(|&t| p.named(t))
-                })
+            if place == NONE {
+                return None;
+            }
+            self.chain(place).into_iter().find_map(|p| {
+                let p = &self.places[p as usize];
+                matches!(
+                    p.subtype.as_ref(),
+                    "locality" | "localadmin" | "borough" | "macrohood" | "neighborhood"
+                )
+                .then(|| towns.iter().find(|&&(t, _)| p.named(t)))
+                .flatten()
+                .map(|&(_, town)| town.to_owned())
+            })
         };
-        streets.iter().any(|(km, names, place)| {
-            *km >= 1.0 && !bears_found(names) && written(names) && in_town(*place)
+        streets.iter().find_map(|(km, names, place)| {
+            (*km >= 1.0 && !bears_found(names))
+                .then(|| written(names).zip(in_town(*place)))
+                .flatten()
         })
     }
 
