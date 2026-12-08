@@ -7,10 +7,13 @@
 Each case names one CartoCiudad address by the register's own fields (municipality, street as
 the register spells it, number) and the queries a person would type for it: the street's
 articles and prepositions ("Calle de Serrano"), the type in Catalan, Basque or Galician
-("Carrer", "kalea", "etorbidea", "Rúa", "Praza"), no country, a comma before the number, "s/n".
+("Carrer", "Passatge", "kalea", "etorbidea", "Rúa", "Praza"), no country, a comma before the
+number, "s/n", no number.
 The script looks each address up in the official OGC API by those fields and keeps the
 feature, which `build-gold` then reads every expectation from; nothing comes from a geocoder.
-A street's "s/n" address (number "S-N") expects the street, within 500 m of that point.
+A street's "s/n" address (number "S-N") expects the street, within 500 m of that point; a case
+with a sixth field, the query without a number, expects the street within that many km of the
+house.
 """
 import hashlib
 import json
@@ -23,15 +26,19 @@ import urllib.request
 URL = "https://api-features.idee.es/collections/address/items"
 FIELDS = open(__file__.replace("es-forms.py", "export-cartociudad-addresses.py")).read().split('FIELDS = "')[1].split('"')[0]
 
-# (municipality, street as the register spells it, number, queries, cohort)
+# (municipality, street as the register spells it, number, queries, cohort[, street km])
 CASES = [
     ("Madrid", "CALLE SERRANO", "41", ["Calle de Serrano 41, Madrid", "Calle de Serrano 41, 28001 Madrid", "Calle de Serrano, 41, 28001 Madrid"], "es_forms_particle"),
     ("Madrid", "CALLE MAYOR", "10", ["Calle Mayor 10, Madrid"], "es_forms_plain"),
     ("Madrid", "CALLE GRAN VIA", "28", ["Gran Vía 28, Madrid"], "es_forms_untyped"),
+    ("Madrid", "CALLE GRAN VIA", "28", ["Gran Vía, Madrid"], "es_forms_untyped", 1.0),
     ("Barcelona", "CALLE MALLORCA", "401", ["Carrer de Mallorca 401, Barcelona", "Carrer de Mallorca, 401, 08013 Barcelona"], "es_forms_catalan"),
     ("Barcelona", "TRAVESSERA GRACIA", "50", ["Travessera de Gràcia 50, Barcelona"], "es_forms_catalan"),
     ("Barcelona", "PASEO GRACIA", "50", ["Passeig de Gràcia 50, Barcelona"], "es_forms_catalan"),
     ("Barcelona", "CALLE D'ARAGO", "255", ["Carrer d'Aragó 255, Barcelona"], "es_forms_catalan"),
+    ("Barcelona", "PASEO PERMANYER", "10", ["Passatge de Permanyer 10, Barcelona"], "es_forms_catalan"),
+    ("Barcelona", "PASEO BATLLO", "5", ["Passatge de Batlló 5, Barcelona"], "es_forms_catalan"),
+    ("Barcelona", "PASEO CONCEPCIO", "7", ["Passatge de la Concepció 7, Barcelona"], "es_forms_catalan"),
     ("Sevilla", "AVENIDA CONSTITUCION", "21", ["Avenida de la Constitución 21, Sevilla", "Avenida de la Constitución 21, 41004 Sevilla, España"], "es_forms_particle"),
     ("València", "CALLE COLÓN", "20", ["Calle de Colón 20, Valencia", "Carrer de Colom 20, València"], "es_forms_valencian"),
     ("Bilbao", "KALEA ERCILLA", "20", ["Ercilla kalea 20, Bilbao", "Calle de Ercilla 20, Bilbao"], "es_forms_basque"),
@@ -81,7 +88,7 @@ def fetch(municipality, street, number):
 def main():
     seeds, out = sys.argv[1:3]
     features, lines = {}, []
-    for municipality, street, number, queries, cohort in CASES:
+    for municipality, street, number, queries, cohort, *street_km in CASES:
         rows = [f for f in fetch(municipality, street, number) if not (f["properties"]["locator_designator_addressNumberExtension"] or "").strip()]
         refs = {location(f) for f in rows}
         if len(refs) != 1:
@@ -94,8 +101,10 @@ def main():
             seed = {"kind": "address", "source": "cartociudad-features-json", "ref": ref, "cohort": cohort, "queries": [query], "label": label, "tags": ["registry-sample", "es", p["component_AdminUnitName_3"], "written_form"]}
             if number == "S-N":
                 seed.update(level="street", radius_km=0.5)
+            if street_km:
+                seed.update(level="street", radius_km=street_km[0])
             lines.append(seed)
-    capture = {"geometry_crs": "OGC:CRS84", "postal_codes": "excluded", "retrieval": f"OGC API features filtered by municipality, street and number for {len(CASES)} curated addresses, {time.strftime('%Y-%m-%d')}", "selection": "curated: addresses written with articles, regional street types, no country or s/n; not a sample"}
+    capture = {"geometry_crs": "OGC:CRS84", "postal_codes": "excluded", "retrieval": f"OGC API features filtered by municipality, street and number for {len({c[:3] for c in CASES})} curated addresses, {time.strftime('%Y-%m-%d')}", "selection": "curated: addresses written with articles, regional street types, no country or s/n; not a sample"}
     value = {"type": "FeatureCollection", "capture": capture, "sources": [{"url": URL}], "features": sorted(features.values(), key=lambda f: f["id"])}
     open(out, "wb").write((json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
     open(seeds, "w").write("".join(json.dumps(line, ensure_ascii=False, sort_keys=True) + "\n" for line in lines))

@@ -966,9 +966,15 @@ pub(crate) fn extra_name_words(typed: &str, found: &str) -> usize {
             significant(w)
                 && !initials.iter().any(|&c| w.starts_with(c))
                 && !typed.iter().any(|t| {
+                    // a word written as one of the name's is not also a typo or an abbreviation
+                    // of another: "rue" is "Rue Bani Ritoune"'s "Rue", not its "Ritoune"
+                    let fuzzy = !words.contains(t);
                     t == w
-                        || crate::index::misspelt_word(t, w)
-                        || (t.len() > 1 && t.chars().all(char::is_alphabetic) && shortens(t, w))
+                        || (fuzzy && crate::index::misspelt_word(t, w))
+                        || (fuzzy
+                            && t.len() > 1
+                            && t.chars().all(char::is_alphabetic)
+                            && shortens(t, w))
                         // a run of the name's words, this one among them
                         || (0..=i).any(|from| {
                             (i..words.len()).any(|to| {
