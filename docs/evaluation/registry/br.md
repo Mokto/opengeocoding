@@ -127,7 +127,7 @@ Overall 302/316 pass; 6 are too coarse and 8 near misses, with no critical resul
 - **Merged numbers (2, index data, fixed since):** Overture has RUA NOSSA SENHORA DO ROSARIO 1593 in Fazenda Rio Grande only as `1593 (ou 1601)`, so both forms answered the street, 151 m away, until the builder read both numbers.
 - **Brasília (1, matching):** "EDF QNM 19 CONJUNTO G, 45, Brasília - DF" answers Brasília though the raw search's first candidate is the house; the `full` form, which names CEILANDIA, passes.
 
-### Brazil-only index, builder `4cd6dc11780a18a0`
+### Brazil-only index, builder `e5a40c6c95cfe6cb`
 
 A Brazil-bounded index from Overture `2026-11-18.0`, Geofabrik's Brazil extract of 2026-12-09, the 27 CNEFE archives and GeoNames' Brazilian postcodes, built once with the earlier builder and once with this one, scored the 437 Brazilian cases of the gold suite (this corpus, OpenStreetMap address nodes, places and landmarks). SearchAddress went from 410 to 415, SuggestAddress from 411 to 430 and ReverseGeocode from 385 to 387, with no case newly failing:
 
