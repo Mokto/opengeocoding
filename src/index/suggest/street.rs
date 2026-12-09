@@ -871,7 +871,13 @@ impl Index {
                 .map(std::borrow::Cow::Borrowed)
                 .or_else(|| {
                     cc.filter(|c| c.eq_ignore_ascii_case("br"))?;
-                    br::joined_suffix(number).map(std::borrow::Cow::Owned)
+                    // a rural CNEFE number counts metres along its road ("RIO ACARA, 21906")
+                    br::joined_suffix(number)
+                        .map(std::borrow::Cow::Owned)
+                        .or_else(|| {
+                            let n = number.trim();
+                            br::cnefe_base(n).then_some(std::borrow::Cow::Borrowed(n))
+                        })
                 })
         {
             let mut parts = vec![format!("{road} {number}")];
@@ -941,6 +947,31 @@ impl Index {
             let truncated = TRUNCATED_STREETS.get();
             TRUNCATED_STREETS.set(previous || truncated);
             if !truncated && found.len() == 1 {
+                return found;
+            }
+        }
+        // "Rua Santa Maria 02, Bairro Santa Maria, Godofredo Viana": a bairro the places do not
+        // hold between the street and its municipality or CEP, which still hold the house
+        if !out.iter().any(|s| s.kind == "address")
+            && cc.is_some_and(|c| c.eq_ignore_ascii_case("br"))
+            && let [road, bairro, rest @ ..] = typed.parts.as_slice()
+            && !has_digit(bairro)
+            && rest.iter().any(|p| {
+                br::cep(p.trim())
+                    || self
+                        .scope(&[br::municipality(p.clone())], false, cc, None, false)
+                        .iter()
+                        .any(|&id| {
+                            matches!(
+                                &*self.places[id as usize].subtype,
+                                "locality" | "localadmin" | "county"
+                            )
+                        })
+            })
+        {
+            let parts = [road.clone()].into_iter().chain(rest.to_vec()).collect();
+            let found = self.retry_streets(parts, typed.open, cc, focus, want, chain);
+            if found.iter().any(|s| s.kind == "address") {
                 return found;
             }
         }

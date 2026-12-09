@@ -1,12 +1,15 @@
 use super::*;
+use crate::index::country::br;
 
 impl Index {
-    /// This house carries no postcode, or the one it carries is `pc`. Other houses on the same
+    /// This house carries no postcode, or the one it carries is `pc` (in Brazil, one of its CEP's
+    /// area). Other houses on the same
     /// street may carry postcodes; those do not contradict this house ("6 Rue de Colmar-Berg,
     /// Mertzig, 9169" sits on a street that also serves other codes).
     pub(super) fn house_accepts_postcode(&self, s: &Suggestion, pc: &str) -> bool {
         self.own_postcode(s).is_some_and(|own| {
             super::super::postcode::postcode_not_contradicted(Some(&own), Some(pc))
+                || (s.country_code == "br" && br::same_cep_area(&own, pc))
         })
     }
 

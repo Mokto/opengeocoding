@@ -1,4 +1,5 @@
 use super::*;
+use crate::index::country::br_pt;
 
 /// Parsed address components, shared between callers and the cache.
 pub type Parsed = Arc<[(String, String)]>;
@@ -484,6 +485,19 @@ impl Parser {
                 if found
                     .iter()
                     .any(|(k, v)| k == "house_number" && v.rsplit(' ').next() == Some(&number))
+                {
+                    whole = found;
+                    swapped = Some(turned);
+                }
+            }
+            if swapped.is_none()
+                && kosovo.is_none()
+                && let Some((turned, number)) = br_pt::number_last(q, &whole)
+            {
+                let found = libpostal(&turned)?;
+                if found
+                    .iter()
+                    .any(|(k, v)| k == "house_number" && *v == number)
                 {
                     whole = found;
                     swapped = Some(turned);

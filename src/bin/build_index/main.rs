@@ -1503,7 +1503,11 @@ impl<'s, 'a> Sink<'s, 'a> {
             return;
         }
         let place_country = place.map(|p| self.shared.countries[p as usize]);
-        let number = number.filter(|n| c != *b"BR" || !br::unnumbered(n));
+        let either = number.filter(|_| c == *b"BR").and_then(br::either_number);
+        let number = either
+            .as_deref()
+            .or(number)
+            .filter(|n| c != *b"BR" || !br::unnumbered(n));
         let pc = nonempty(postcode);
         let house_postcode = nc::permits_house_postcode(c, place_country, pc);
         if let Some(pc) = pc {
