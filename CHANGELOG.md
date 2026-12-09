@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.16.1](https://github.com/Mokto/opengeocoding/compare/v1.16.0...v1.16.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* find Faroese houses written with a letter suffix (27C) ([#638](https://github.com/Mokto/opengeocoding/issues/638)) ([4828040](https://github.com/Mokto/opengeocoding/commit/4828040bba28222d5d82a3605648ccd938fcfd66))
+* prefer the stated US state's own place over alternate-name matches ([#639](https://github.com/Mokto/opengeocoding/issues/639)) ([04a061e](https://github.com/Mokto/opengeocoding/commit/04a061e6c286d0918893d3859846f053d97edf3a))
+
 ## [1.16.0](https://github.com/Mokto/opengeocoding/compare/v1.15.4...v1.16.0) (2026-12-08)
 
 
