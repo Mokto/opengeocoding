@@ -1783,10 +1783,9 @@ fn numbers_with_unit<'a>(
     }
     // CartoCiudad's extension (47 B, 12 BIS) is Overture's unit: part of the house number, as
     // an address writes it ("47B"). The bare 47 stands for the building only where the source
-    // has no house 47 of its own (`BARE`). Iceland's register (Staðfangaskrá) does the same
-    // with its one letter (22 with "A" is 22A); its other suffixes ("lóð", "spennistöð 1") are
-    // in the unit too and stay out of the number.
-    if (cc == *b"ES" || cc == *b"IS" && unit.is_some_and(|u| u.trim().len() == 1))
+    // has no house 47 of its own (`BARE`). The Icelandic and Faroese registers put one-letter
+    // house suffixes in the unit too; other units stay out of the number.
+    if (cc == *b"ES" || matches!(&cc, b"IS" | b"FO") && unit.is_some_and(|u| u.trim().len() == 1))
         && let Some(ext) = unit.map(str::trim)
         && !ext.is_empty()
         && ext.bytes().all(|b| b.is_ascii_alphabetic())
@@ -3169,6 +3168,8 @@ mod tests {
             (*b"IS", Some("8"), Some("b"), Some("8b;8\u{1}")),
             (*b"IS", Some("8"), Some("lóð"), Some("8")),
             (*b"IS", Some("8"), Some("spennistöð 1"), Some("8")),
+            (*b"FO", Some("27"), Some(" C "), Some("27C;27\u{1}")),
+            (*b"FO", Some("27"), Some("AB"), Some("27")),
             (*b"TW", Some("１０"), Some("之２６號"), Some("１０之２６")),
             (*b"TW", Some("261號"), Some(" 之2 "), Some("261之2")),
             (
