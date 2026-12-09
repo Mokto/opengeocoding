@@ -1177,10 +1177,7 @@ pub const PLACES: &[Place] = &[
         (-83.0, 32.0),
         "us-ga",
         "Arbor",
-        &[
-            ("en", "Arbor"),
-            ("official_name", "Arbor-Delta County Unified Government")
-        ]
+        &[("en", "Arbor")]
     ),
     place!(
         "us-ga-lakeview",
@@ -1585,7 +1582,14 @@ pub fn cases() -> Vec<Case> {
         case("Arbor, GA", town("us-ga-arbor", true)),
         case("Arbor, Georgia", town("us-ga-arbor", true)),
         case("Arbor, Georgia, United States", town("us-ga-arbor", true)),
-        case("Arbor-Delta County, Georgia", town("us-ga-arbor", true)),
+        named("Arbor-Delta County, Georgia", "us", "", &["US-GA"], false),
+        named(
+            "Arbor-Delta County, Georgia, United States",
+            "us",
+            "",
+            &["US-GA"],
+            false,
+        ),
         named(
             "Unknownville, Georgia, United States",
             "us",
