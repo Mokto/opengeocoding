@@ -119,12 +119,31 @@ pub(super) fn iso_by_item<'a>(reference: &'a Value, list: &str) -> HashMap<&'a s
         .collect()
 }
 
+/// ISO 3166-2 code by country and primary name, from `iso3166_2_lvl6_names` in
+/// `data/reference.json`: subdivisions below a region whose Overture counties carry no Wikidata
+/// item (British counties, unitary authorities and boroughs).
+pub(super) fn iso_by_name(reference: &Value) -> HashMap<(&str, &str), &str> {
+    reference["iso3166_2_lvl6_names"]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .flat_map(|(code, names)| {
+            let cc = code.split('-').next().unwrap_or("");
+            let names = names.as_array().into_iter().flatten();
+            names
+                .filter_map(Value::as_str)
+                .map(move |name| ((cc, name), code.as_str()))
+        })
+        .collect()
+}
+
 /// Reads `places.tsv` on all cores (about 5 million lines for the world), hashing each place's
 /// names as it goes, and the places whose Wikidata item (the last column) has an ISO 3166-2
-/// code in `iso`, by place number.
+/// code in `iso`, or the counties `named` codes by country and primary name, by place number.
 pub(super) fn load_places(
     path: &Path,
     iso: &HashMap<&str, &str>,
+    named: &HashMap<(&str, &str), &str>,
 ) -> Result<(Vec<Place>, OwnCodes, history::History)> {
     use rayon::prelude::*;
     let text = fs::read_to_string(path).with_context(|| path.display().to_string())?;
@@ -146,7 +165,13 @@ pub(super) fn load_places(
         .par_iter()
         .enumerate()
         .filter_map(|(i, l)| {
-            let code = iso.get(l.split('\t').nth(15)?)?;
+            let c: Vec<&str> = l.split('\t').collect();
+            let code = iso.get(c.get(15)?).or_else(|| {
+                if c[0] != "county" {
+                    return None;
+                }
+                named.get(&(*c.get(2)?, *c.get(13)?))
+            })?;
             Some((i as u32, code.to_string()))
         })
         .collect();
