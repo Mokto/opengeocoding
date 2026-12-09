@@ -1,0 +1,946 @@
+{"kind": "place", "cohort": "commune", "qid": "Q5056303", "queries": ["Comuna Fântânele, județul Arad"], "radius_km": 7.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5056303", "queries": ["com. Fântânele, jud. Arad"], "radius_km": 7.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5056303", "queries": ["Comuna Fantanele, judetul Arad"], "radius_km": 7.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5056303", "queries": ["Fantanele, Arad County, Romania"], "radius_km": 7.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425471", "queries": ["Comuna Căteasca, județul Argeș"], "radius_km": 10.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425471", "queries": ["com. Căteasca, jud. Argeş"], "radius_km": 10.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425471", "queries": ["Comuna Cateasca, judetul Arges"], "radius_km": 10.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425471", "queries": ["Cateasca, Arges County, Romania"], "radius_km": 10.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1194316", "queries": ["Comuna Abram, județul Bihor"], "radius_km": 9.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1194316", "queries": ["com. Abram, jud. Bihor"], "radius_km": 9.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1194316", "queries": ["Comuna Abram, judetul Bihor"], "radius_km": 9.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1194316", "queries": ["Abram, Bihor County, Romania"], "radius_km": 9.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425633", "queries": ["Comuna Criștioru de Jos, județul Bihor"], "radius_km": 11.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425633", "queries": ["com. Criştioru de Jos, jud. Bihor"], "radius_km": 11.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425633", "queries": ["Comuna Cristioru de Jos, judetul Bihor"], "radius_km": 11.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425633", "queries": ["Cristioru de Jos, Bihor County, Romania"], "radius_km": 11.6, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16467089", "queries": ["Comuna Sânnicolau Român, județul Bihor"], "radius_km": 9.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16467089", "queries": ["com. Sânnicolau Român, jud. Bihor"], "radius_km": 9.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16467089", "queries": ["Comuna Sannicolau Roman, judetul Bihor"], "radius_km": 9.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16467089", "queries": ["Sannicolau Roman, Bihor County, Romania"], "radius_km": 9.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12148988", "queries": ["Comuna Roșiori, județul Bihor"], "radius_km": 7.8, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12148988", "queries": ["com. Roşiori, jud. Bihor"], "radius_km": 7.8, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12148988", "queries": ["Comuna Rosiori, judetul Bihor"], "radius_km": 7.8, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12148988", "queries": ["Rosiori, Bihor County, Romania"], "radius_km": 7.8, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425830", "queries": ["Comuna Cristinești, județul Botoșani"], "radius_km": 8.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425830", "queries": ["com. Cristineşti, jud. Botoşani"], "radius_km": 8.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425830", "queries": ["Comuna Cristinesti, judetul Botosani"], "radius_km": 8.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16425830", "queries": ["Cristinesti, Botosani County, Romania"], "radius_km": 8.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091890", "queries": ["Comuna Tudora, județul Botoșani"], "radius_km": 9.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091890", "queries": ["com. Tudora, jud. Botoşani"], "radius_km": 9.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091890", "queries": ["Comuna Tudora, judetul Botosani"], "radius_km": 9.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091890", "queries": ["Tudora, Botosani County, Romania"], "radius_km": 9.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724725", "queries": ["Comuna Dimăcheni, județul Botoșani"], "radius_km": 6.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724725", "queries": ["com. Dimăcheni, jud. Botoşani"], "radius_km": 6.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724725", "queries": ["Comuna Dimacheni, judetul Botosani"], "radius_km": 6.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724725", "queries": ["Dimacheni, Botosani County, Romania"], "radius_km": 6.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1070967", "queries": ["Comuna Sânpetru, județul Brașov"], "radius_km": 6.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1070967", "queries": ["com. Sânpetru, jud. Braşov"], "radius_km": 6.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1070967", "queries": ["Comuna Sanpetru, judetul Brasov"], "radius_km": 6.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1070967", "queries": ["Sanpetru, Brasov County, Romania"], "radius_km": 6.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q8272922", "queries": ["Comuna Victoria, județul Brăila"], "radius_km": 9.8, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q8272922", "queries": ["com. Victoria, jud. Brăila"], "radius_km": 9.8, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q8272922", "queries": ["Comuna Victoria, judetul Braila"], "radius_km": 9.8, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q8272922", "queries": ["Victoria, Braila County, Romania"], "radius_km": 9.8, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q996895", "queries": ["Comuna Merei, județul Buzău"], "radius_km": 11.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q996895", "queries": ["com. Merei, jud. Buzău"], "radius_km": 11.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q996895", "queries": ["Comuna Merei, judetul Buzau"], "radius_km": 11.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q996895", "queries": ["Merei, Buzau County, Romania"], "radius_km": 11.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537574", "queries": ["Comuna Movila Banului, județul Buzău"], "radius_km": 9.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537574", "queries": ["com. Movila Banului, jud. Buzău"], "radius_km": 9.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537574", "queries": ["Comuna Movila Banului, judetul Buzau"], "radius_km": 9.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537574", "queries": ["Movila Banului, Buzau County, Romania"], "radius_km": 9.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2538625", "queries": ["Comuna Pănătău, județul Buzău"], "radius_km": 8.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2538625", "queries": ["com. Pănătău, jud. Buzău"], "radius_km": 8.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2538625", "queries": ["Comuna Panatau, judetul Buzau"], "radius_km": 8.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2538625", "queries": ["Panatau, Buzau County, Romania"], "radius_km": 8.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716637", "queries": ["Comuna Râmnicelu, județul Buzău"], "radius_km": 7.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716637", "queries": ["com. Râmnicelu, jud. Buzău"], "radius_km": 7.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716637", "queries": ["Comuna Ramnicelu, judetul Buzau"], "radius_km": 7.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716637", "queries": ["Ramnicelu, Buzau County, Romania"], "radius_km": 7.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716782", "queries": ["Comuna Siriu, județul Buzău"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716782", "queries": ["com. Siriu, jud. Buzău"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716782", "queries": ["Comuna Siriu, judetul Buzau"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2716782", "queries": ["Siriu, Buzau County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426000", "queries": ["Comuna Cornea, județul Caraș-Severin"], "radius_km": 7.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426000", "queries": ["com. Cornea, jud. Caraş-Severin"], "radius_km": 7.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426000", "queries": ["Comuna Cornea, judetul Caras-Severin"], "radius_km": 7.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426000", "queries": ["Cornea, Caras-Severin County, Romania"], "radius_km": 7.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724985", "queries": ["Comuna Naidăș, județul Caraș-Severin"], "radius_km": 9.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724985", "queries": ["com. Naidăş, jud. Caraş-Severin"], "radius_km": 9.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724985", "queries": ["Comuna Naidas, judetul Caras-Severin"], "radius_km": 9.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724985", "queries": ["Naidas, Caras-Severin County, Romania"], "radius_km": 9.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426242", "queries": ["Comuna Sic, județul Cluj"], "radius_km": 8.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426242", "queries": ["com. Sic, jud. Cluj"], "radius_km": 8.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426242", "queries": ["Comuna Sic, judetul Cluj"], "radius_km": 8.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426242", "queries": ["Sic, Cluj County, Romania"], "radius_km": 8.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16439527", "queries": ["Comuna Aita Mare, județul Covasna"], "radius_km": 9.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16439527", "queries": ["com. Aita Mare, jud. Covasna"], "radius_km": 9.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16439527", "queries": ["Comuna Aita Mare, judetul Covasna"], "radius_km": 9.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16439527", "queries": ["Aita Mare, Covasna County, Romania"], "radius_km": 9.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426308", "queries": ["Comuna Dobârlău, județul Covasna"], "radius_km": 8.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426308", "queries": ["com. Dobârlău, jud. Covasna"], "radius_km": 8.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426308", "queries": ["Comuna Dobarlau, judetul Covasna"], "radius_km": 8.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426308", "queries": ["Dobarlau, Covasna County, Romania"], "radius_km": 8.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q968375", "queries": ["Comuna Potlogi, județul Dâmbovița"], "radius_km": 8.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q968375", "queries": ["com. Potlogi, jud. Dâmboviţa"], "radius_km": 8.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q968375", "queries": ["Comuna Potlogi, judetul Dambovita"], "radius_km": 8.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q968375", "queries": ["Potlogi, Dambovita County, Romania"], "radius_km": 8.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725015", "queries": ["Comuna Ostroveni, județul Dolj"], "radius_km": 10.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725015", "queries": ["com. Ostroveni, jud. Dolj"], "radius_km": 10.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725015", "queries": ["Comuna Ostroveni, judetul Dolj"], "radius_km": 10.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725015", "queries": ["Ostroveni, Dolj County, Romania"], "radius_km": 10.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426532", "queries": ["Comuna Teslui, județul Dolj"], "radius_km": 9.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426532", "queries": ["com. Teslui, jud. Dolj"], "radius_km": 9.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426532", "queries": ["Comuna Teslui, judetul Dolj"], "radius_km": 9.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426532", "queries": ["Teslui, Dolj County, Romania"], "radius_km": 9.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725384", "queries": ["Comuna Bălășești, județul Galați"], "radius_km": 8.8, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725384", "queries": ["com. Bălăşeşti, jud. Galaţi"], "radius_km": 8.8, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725384", "queries": ["Comuna Balasesti, judetul Galati"], "radius_km": 8.8, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725384", "queries": ["Balasesti, Galati County, Romania"], "radius_km": 8.8, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725414", "queries": ["Comuna Smârdan, județul Galați"], "radius_km": 13.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725414", "queries": ["com. Smârdan, jud. Galaţi"], "radius_km": 13.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725414", "queries": ["Comuna Smardan, judetul Galati"], "radius_km": 13.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3725414", "queries": ["Smardan, Galati County, Romania"], "radius_km": 13.6, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426615", "queries": ["Comuna Bărbătești, județul Gorj"], "radius_km": 6.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426615", "queries": ["com. Bărbăteşti, jud. Gorj"], "radius_km": 6.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426615", "queries": ["Comuna Barbatesti, judetul Gorj"], "radius_km": 6.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426615", "queries": ["Barbatesti, Gorj County, Romania"], "radius_km": 6.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5052812", "queries": ["Comuna Dârjiu, județul Harghita"], "radius_km": 7.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5052812", "queries": ["com. Dârjiu, jud. Harghita"], "radius_km": 7.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5052812", "queries": ["Comuna Darjiu, judetul Harghita"], "radius_km": 7.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5052812", "queries": ["Darjiu, Harghita County, Romania"], "radius_km": 7.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426709", "queries": ["Comuna Secuieni, județul Harghita"], "radius_km": 7.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426709", "queries": ["com. Secuieni, jud. Harghita"], "radius_km": 7.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426709", "queries": ["Comuna Secuieni, judetul Harghita"], "radius_km": 7.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426709", "queries": ["Secuieni, Harghita County, Romania"], "radius_km": 7.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426690", "queries": ["Comuna Cozmeni, județul Harghita"], "radius_km": 9.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426690", "queries": ["com. Cozmeni, jud. Harghita"], "radius_km": 9.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426690", "queries": ["Comuna Cozmeni, judetul Harghita"], "radius_km": 9.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426690", "queries": ["Cozmeni, Harghita County, Romania"], "radius_km": 9.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q804494", "queries": ["Comuna Blăjeni, județul Hunedoara"], "radius_km": 10.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q804494", "queries": ["com. Blăjeni, jud. Hunedoara"], "radius_km": 10.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q804494", "queries": ["Comuna Blajeni, judetul Hunedoara"], "radius_km": 10.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q804494", "queries": ["Blajeni, Hunedoara County, Romania"], "radius_km": 10.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1084732", "queries": ["Comuna Răchitova, județul Hunedoara"], "radius_km": 9.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1084732", "queries": ["com. Răchitova, jud. Hunedoara"], "radius_km": 9.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1084732", "queries": ["Comuna Rachitova, judetul Hunedoara"], "radius_km": 9.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1084732", "queries": ["Rachitova, Hunedoara County, Romania"], "radius_km": 9.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1866812", "queries": ["Comuna Borcea, județul Călărași"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1866812", "queries": ["com. Borcea, jud. Călăraşi"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1866812", "queries": ["Comuna Borcea, judetul Calarasi"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1866812", "queries": ["Borcea, Calarasi County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081813", "queries": ["Comuna Bălțați, județul Iași"], "radius_km": 7.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081813", "queries": ["com. Bălţaţi, jud. Iaşi"], "radius_km": 7.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081813", "queries": ["Comuna Baltati, judetul Iasi"], "radius_km": 7.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081813", "queries": ["Baltati, Iasi County, Romania"], "radius_km": 7.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2718359", "queries": ["Comuna Ciocârlia, județul Ialomița"], "radius_km": 4.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2718359", "queries": ["com. Ciocârlia, jud. Ialomiţa"], "radius_km": 4.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2718359", "queries": ["Comuna Ciocarlia, judetul Ialomita"], "radius_km": 4.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2718359", "queries": ["Ciocarlia, Ialomita County, Romania"], "radius_km": 4.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537581", "queries": ["Comuna Nana, județul Călărași"], "radius_km": 9.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537581", "queries": ["com. Nana, jud. Călăraşi"], "radius_km": 9.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537581", "queries": ["Comuna Nana, judetul Calarasi"], "radius_km": 9.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2537581", "queries": ["Nana, Calarasi County, Romania"], "radius_km": 9.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5116912", "queries": ["Comuna Oinacu, județul Giurgiu"], "radius_km": 7.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5116912", "queries": ["com. Oinacu, jud. Giurgiu"], "radius_km": 7.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5116912", "queries": ["Comuna Oinacu, judetul Giurgiu"], "radius_km": 7.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5116912", "queries": ["Oinacu, Giurgiu County, Romania"], "radius_km": 7.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5117126", "queries": ["Comuna Putineiu, județul Giurgiu"], "radius_km": 10.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5117126", "queries": ["com. Putineiu, jud. Giurgiu"], "radius_km": 10.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5117126", "queries": ["Comuna Putineiu, judetul Giurgiu"], "radius_km": 10.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5117126", "queries": ["Putineiu, Giurgiu County, Romania"], "radius_km": 10.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3791199", "queries": ["Comuna Stoenești, județul Giurgiu"], "radius_km": 7.8, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3791199", "queries": ["com. Stoeneşti, jud. Giurgiu"], "radius_km": 7.8, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3791199", "queries": ["Comuna Stoenesti, judetul Giurgiu"], "radius_km": 7.8, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426885", "queries": ["Comuna Oarța de Jos, județul Maramureș"], "radius_km": 6.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426885", "queries": ["com. Oarţa de Jos, jud. Maramureş"], "radius_km": 6.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426885", "queries": ["Comuna Oarta de Jos, judetul Maramures"], "radius_km": 6.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426885", "queries": ["Oarta de Jos, Maramures County, Romania"], "radius_km": 6.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724833", "queries": ["Comuna Gârla Mare, județul Mehedinți"], "radius_km": 9.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724833", "queries": ["com. Gârla Mare, jud. Mehedinţi"], "radius_km": 9.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724833", "queries": ["Comuna Garla Mare, judetul Mehedinti"], "radius_km": 9.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724833", "queries": ["Garla Mare, Mehedinti County, Romania"], "radius_km": 9.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5057505", "queries": ["Comuna Aluniș, județul Mureș"], "radius_km": 7.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5057505", "queries": ["com. Aluniş, jud. Mureş"], "radius_km": 7.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5057505", "queries": ["Comuna Alunis, judetul Mures"], "radius_km": 7.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5057505", "queries": ["Alunis, Mures County, Romania"], "radius_km": 7.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5059428", "queries": ["Comuna Răstolița, județul Mureș"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5059428", "queries": ["com. Răstoliţa, jud. Mureş"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5059428", "queries": ["Comuna Rastolita, judetul Mures"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5059428", "queries": ["Rastolita, Mures County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5066437", "queries": ["Comuna Tupilați, județul Neamț"], "radius_km": 6.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5066437", "queries": ["com. Tupilaţi, jud. Neamţ"], "radius_km": 6.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5066437", "queries": ["Comuna Tupilati, judetul Neamt"], "radius_km": 6.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5066437", "queries": ["Tupilati, Neamt County, Romania"], "radius_km": 6.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2292674", "queries": ["Comuna Bărăști, județul Olt"], "radius_km": 8.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2292674", "queries": ["com. Bărăşti, jud. Olt"], "radius_km": 8.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2292674", "queries": ["Comuna Barasti, judetul Olt"], "radius_km": 8.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091761", "queries": ["Comuna Cilieni, județul Olt"], "radius_km": 8.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091761", "queries": ["com. Cilieni, jud. Olt"], "radius_km": 8.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091761", "queries": ["Comuna Cilieni, judetul Olt"], "radius_km": 8.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091761", "queries": ["Cilieni, Olt County, Romania"], "radius_km": 8.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427187", "queries": ["Comuna Văleni, județul Olt"], "radius_km": 9.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427187", "queries": ["com. Văleni, jud. Olt"], "radius_km": 9.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427187", "queries": ["Comuna Valeni, judetul Olt"], "radius_km": 9.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427194", "queries": ["Comuna Aluniș, județul Prahova"], "radius_km": 5.8, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427194", "queries": ["com. Aluniş, jud. Prahova"], "radius_km": 5.8, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427194", "queries": ["Comuna Alunis, judetul Prahova"], "radius_km": 5.8, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427194", "queries": ["Alunis, Prahova County, Romania"], "radius_km": 5.8, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q520593", "queries": ["Comuna Măgurele, județul Prahova"], "radius_km": 5.8, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q520593", "queries": ["com. Măgurele, jud. Prahova"], "radius_km": 5.8, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q520593", "queries": ["Comuna Magurele, judetul Prahova"], "radius_km": 5.8, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q520593", "queries": ["Magurele, Prahova County, Romania"], "radius_km": 5.8, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2605761", "queries": ["Comuna Telega, județul Prahova"], "radius_km": 7.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2605761", "queries": ["com. Telega, jud. Prahova"], "radius_km": 7.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2605761", "queries": ["Comuna Telega, judetul Prahova"], "radius_km": 7.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2605761", "queries": ["Telega, Prahova County, Romania"], "radius_km": 7.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5055628", "queries": ["Comuna Orașu Nou, județul Satu Mare"], "radius_km": 9.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5055628", "queries": ["com. Oraşu Nou, jud. Satu Mare"], "radius_km": 9.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5055628", "queries": ["Comuna Orasu Nou, judetul Satu Mare"], "radius_km": 9.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5055628", "queries": ["Orasu Nou, Satu Mare County, Romania"], "radius_km": 9.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5054734", "queries": ["Comuna Pir, județul Satu Mare"], "radius_km": 7.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5054734", "queries": ["com. Pir, jud. Satu Mare"], "radius_km": 7.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5054734", "queries": ["Comuna Pir, judetul Satu Mare"], "radius_km": 7.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5054734", "queries": ["Pir, Satu Mare County, Romania"], "radius_km": 7.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427325", "queries": ["Comuna Dragu, județul Sălaj"], "radius_km": 10.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427325", "queries": ["com. Dragu, jud. Sălaj"], "radius_km": 10.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427325", "queries": ["Comuna Dragu, judetul Salaj"], "radius_km": 10.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427325", "queries": ["Dragu, Salaj County, Romania"], "radius_km": 10.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427361", "queries": ["Comuna Marca, județul Sălaj"], "radius_km": 7.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427361", "queries": ["com. Marca, jud. Sălaj"], "radius_km": 7.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427361", "queries": ["Comuna Marca, judetul Salaj"], "radius_km": 7.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427361", "queries": ["Marca, Salaj County, Romania"], "radius_km": 7.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5064883", "queries": ["Comuna Micăsasa, județul Sibiu"], "radius_km": 9.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5064883", "queries": ["com. Micăsasa, jud. Sibiu"], "radius_km": 9.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5064883", "queries": ["Comuna Micasasa, judetul Sibiu"], "radius_km": 9.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5064883", "queries": ["Micasasa, Sibiu County, Romania"], "radius_km": 9.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427525", "queries": ["Comuna Ipotești, județul Suceava"], "radius_km": 5.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427525", "queries": ["com. Ipoteşti, jud. Suceava"], "radius_km": 5.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427525", "queries": ["Comuna Ipotesti, judetul Suceava"], "radius_km": 5.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427525", "queries": ["Ipotesti, Suceava County, Romania"], "radius_km": 5.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427566", "queries": ["Comuna Șcheia, județul Suceava"], "radius_km": 8.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427566", "queries": ["com. Şcheia, jud. Suceava"], "radius_km": 8.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427566", "queries": ["Comuna Scheia, judetul Suceava"], "radius_km": 8.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427566", "queries": ["Scheia, Suceava County, Romania"], "radius_km": 8.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427542", "queries": ["Comuna Pătrăuți, județul Suceava"], "radius_km": 7.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427542", "queries": ["com. Pătrăuţi, jud. Suceava"], "radius_km": 7.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427542", "queries": ["Comuna Patrauti, judetul Suceava"], "radius_km": 7.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427542", "queries": ["Patrauti, Suceava County, Romania"], "radius_km": 7.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427591", "queries": ["Comuna Volovăț, județul Suceava"], "radius_km": 5.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427591", "queries": ["com. Volovăţ, jud. Suceava"], "radius_km": 5.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427591", "queries": ["Comuna Volovat, judetul Suceava"], "radius_km": 5.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427591", "queries": ["Volovat, Suceava County, Romania"], "radius_km": 5.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427674", "queries": ["Comuna Scrioaștea, județul Teleorman"], "radius_km": 8.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427674", "queries": ["com. Scrioaştea, jud. Teleorman"], "radius_km": 8.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427674", "queries": ["Comuna Scrioastea, judetul Teleorman"], "radius_km": 8.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427674", "queries": ["Scrioastea, Teleorman County, Romania"], "radius_km": 8.6, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725147", "queries": ["Comuna Stejaru, județul Teleorman"], "radius_km": 8.8, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725147", "queries": ["com. Stejaru, jud. Teleorman"], "radius_km": 8.8, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725147", "queries": ["Comuna Stejaru, judetul Teleorman"], "radius_km": 8.8, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427707", "queries": ["Comuna Viișoara, județul Teleorman"], "radius_km": 7.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427707", "queries": ["com. Viişoara, jud. Teleorman"], "radius_km": 7.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427707", "queries": ["Comuna Viisoara, judetul Teleorman"], "radius_km": 7.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427707", "queries": ["Viisoara, Teleorman County, Romania"], "radius_km": 7.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427621", "queries": ["Comuna Dracea, județul Teleorman"], "radius_km": 7.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427621", "queries": ["com. Dracea, jud. Teleorman"], "radius_km": 7.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427621", "queries": ["Comuna Dracea, judetul Teleorman"], "radius_km": 7.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427621", "queries": ["Dracea, Teleorman County, Romania"], "radius_km": 7.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q946757", "queries": ["Comuna Cenad, județul Timiș"], "radius_km": 10.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q946757", "queries": ["com. Cenad, jud. Timiş"], "radius_km": 10.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q946757", "queries": ["Comuna Cenad, judetul Timis"], "radius_km": 10.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q946757", "queries": ["Cenad, Timis County, Romania"], "radius_km": 10.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724983", "queries": ["Comuna Mănăștiur, județul Timiș"], "radius_km": 7.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724983", "queries": ["com. Mănăştiur, jud. Timiş"], "radius_km": 7.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724983", "queries": ["Comuna Manastiur, judetul Timis"], "radius_km": 7.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724983", "queries": ["Manastiur, Timis County, Romania"], "radius_km": 7.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724955", "queries": ["Comuna Moșnița Nouă, județul Timiș"], "radius_km": 9.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724955", "queries": ["com. Moşniţa Nouă, jud. Timiş"], "radius_km": 9.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724955", "queries": ["Comuna Mosnita Noua, judetul Timis"], "radius_km": 9.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724955", "queries": ["Mosnita Noua, Timis County, Romania"], "radius_km": 9.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12162254", "queries": ["Comuna Traian Vuia, județul Timiș"], "radius_km": 9.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12162254", "queries": ["com. Traian Vuia, jud. Timiş"], "radius_km": 9.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12162254", "queries": ["Comuna Traian Vuia, judetul Timis"], "radius_km": 9.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12162254", "queries": ["Traian Vuia, Timis County, Romania"], "radius_km": 9.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725025", "queries": ["Comuna Parța, județul Timiș"], "radius_km": 8.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725025", "queries": ["com. Parţa, jud. Timiş"], "radius_km": 8.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725025", "queries": ["Comuna Parta, judetul Timis"], "radius_km": 8.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725025", "queries": ["Parta, Timis County, Romania"], "radius_km": 8.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725213", "queries": ["Comuna Tomnatic, județul Timiș"], "radius_km": 7.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725213", "queries": ["com. Tomnatic, jud. Timiş"], "radius_km": 7.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725213", "queries": ["Comuna Tomnatic, judetul Timis"], "radius_km": 7.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12725213", "queries": ["Tomnatic, Timis County, Romania"], "radius_km": 7.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427779", "queries": ["Comuna Horia, județul Tulcea"], "radius_km": 7.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427779", "queries": ["com. Horia, jud. Tulcea"], "radius_km": 7.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427779", "queries": ["Comuna Horia, judetul Tulcea"], "radius_km": 7.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427779", "queries": ["Horia, Tulcea County, Romania"], "radius_km": 7.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091598", "queries": ["Comuna Văcăreni, județul Tulcea"], "radius_km": 8.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091598", "queries": ["com. Văcăreni, jud. Tulcea"], "radius_km": 8.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091598", "queries": ["Comuna Vacareni, judetul Tulcea"], "radius_km": 8.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q5091598", "queries": ["Vacareni, Tulcea County, Romania"], "radius_km": 8.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1402839", "queries": ["Comuna Bogdănești, județul Vaslui"], "radius_km": 9.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1402839", "queries": ["com. Bogdăneşti, jud. Vaslui"], "radius_km": 9.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q1402839", "queries": ["Comuna Bogdanesti, judetul Vaslui"], "radius_km": 9.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724835", "queries": ["Comuna Găgești, județul Vaslui"], "radius_km": 9.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724835", "queries": ["com. Găgeşti, jud. Vaslui"], "radius_km": 9.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724835", "queries": ["Comuna Gagesti, judetul Vaslui"], "radius_km": 9.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12724835", "queries": ["Gagesti, Vaslui County, Romania"], "radius_km": 9.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427842", "queries": ["Comuna Pungești, județul Vaslui"], "radius_km": 9.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427842", "queries": ["com. Pungeşti, jud. Vaslui"], "radius_km": 9.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427842", "queries": ["Comuna Pungesti, judetul Vaslui"], "radius_km": 9.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427842", "queries": ["Pungesti, Vaslui County, Romania"], "radius_km": 9.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081956", "queries": ["Comuna Bărbătești, județul Vâlcea"], "radius_km": 7.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081956", "queries": ["com. Bărbăteşti, jud. Vâlcea"], "radius_km": 7.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081956", "queries": ["Comuna Barbatesti, judetul Valcea"], "radius_km": 7.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q12081956", "queries": ["Barbatesti, Valcea County, Romania"], "radius_km": 7.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3915592", "queries": ["Comuna Bunești, județul Vâlcea"], "radius_km": 5.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3915592", "queries": ["com. Buneşti, jud. Vâlcea"], "radius_km": 5.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3915592", "queries": ["Comuna Bunesti, judetul Valcea"], "radius_km": 5.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q3915592", "queries": ["Bunesti, Valcea County, Romania"], "radius_km": 5.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q770195", "queries": ["Comuna Lungești, județul Vâlcea"], "radius_km": 8.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q770195", "queries": ["com. Lungeşti, jud. Vâlcea"], "radius_km": 8.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q770195", "queries": ["Comuna Lungesti, judetul Valcea"], "radius_km": 8.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q770195", "queries": ["Lungesti, Valcea County, Romania"], "radius_km": 8.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427937", "queries": ["Comuna Voineasa, județul Vâlcea"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427937", "queries": ["com. Voineasa, jud. Vâlcea"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427937", "queries": ["Comuna Voineasa, judetul Valcea"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16427937", "queries": ["Voineasa, Valcea County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2722300", "queries": ["Comuna Vidra, județul Vrancea"], "radius_km": 12.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2722300", "queries": ["com. Vidra, jud. Vrancea"], "radius_km": 12.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2722300", "queries": ["Comuna Vidra, judetul Vrancea"], "radius_km": 12.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q2722300", "queries": ["Vidra, Vrancea County, Romania"], "radius_km": 12.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426089", "queries": ["Comuna Crivăț, județul Călărași"], "radius_km": 5.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426089", "queries": ["com. Crivăţ, jud. Călăraşi"], "radius_km": 5.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426089", "queries": ["Comuna Crivat, judetul Calarasi"], "radius_km": 5.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "commune", "qid": "Q16426089", "queries": ["Crivat, Calarasi County, Romania"], "radius_km": 5.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q775799", "queries": ["Orașul Baia de Arieș, județul Alba"], "radius_km": 10.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q775799", "queries": ["oraş Baia de Arieş, jud. Alba"], "radius_km": 10.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q775799", "queries": ["Orasul Baia de Aries, judetul Alba"], "radius_km": 10.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q775799", "queries": ["Baia de Aries, Alba County, Romania"], "radius_km": 10.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q850982", "queries": ["Orașul Curtici, județul Arad"], "radius_km": 9.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q850982", "queries": ["oraş Curtici, jud. Arad"], "radius_km": 9.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q850982", "queries": ["Orasul Curtici, judetul Arad"], "radius_km": 9.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q850982", "queries": ["Curtici, Arad County, Romania"], "radius_km": 9.6, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q187938", "queries": ["Municipiul Pitești, județul Argeș"], "radius_km": 7.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q187938", "queries": ["mun. Piteşti, jud. Argeş"], "radius_km": 7.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q187938", "queries": ["Municipiul Pitesti, judetul Arges"], "radius_km": 7.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q187938", "queries": ["Pitesti, Arges County, Romania"], "radius_km": 7.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q850992", "queries": ["Orașul Costești, județul Argeș"], "radius_km": 11.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q850992", "queries": ["oraş Costeşti, jud. Argeş"], "radius_km": 11.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q850992", "queries": ["Orasul Costesti, judetul Arges"], "radius_km": 11.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q756590", "queries": ["Orașul Comănești, județul Bacău"], "radius_km": 9.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q756590", "queries": ["oraş Comăneşti, jud. Bacău"], "radius_km": 9.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q756590", "queries": ["Orasul Comanesti, judetul Bacau"], "radius_km": 9.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q756590", "queries": ["Comanesti, Bacau County, Romania"], "radius_km": 9.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q556266", "queries": ["Orașul Târgu Ocna, județul Bacău"], "radius_km": 7.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q556266", "queries": ["oraş Târgu Ocna, jud. Bacău"], "radius_km": 7.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q556266", "queries": ["Orasul Targu Ocna, judetul Bacau"], "radius_km": 7.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q556266", "queries": ["Targu Ocna, Bacau County, Romania"], "radius_km": 7.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q423371", "queries": ["Orașul Ștei, județul Bihor"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q423371", "queries": ["oraş Ştei, jud. Bihor"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q423371", "queries": ["Orasul Stei, judetul Bihor"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q423371", "queries": ["Stei, Bihor County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q794200", "queries": ["Orașul Beclean, județul Bistrița-Năsăud"], "radius_km": 8.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q794200", "queries": ["oraş Beclean, jud. Bistriţa-Năsăud"], "radius_km": 8.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q794200", "queries": ["Orasul Beclean, judetul Bistrita-Nasaud"], "radius_km": 8.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q794200", "queries": ["Beclean, Bistrita-Nasaud County, Romania"], "radius_km": 8.6, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q247807", "queries": ["Orașul Săveni, județul Botoșani"], "radius_km": 8.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q247807", "queries": ["oraş Săveni, jud. Botoşani"], "radius_km": 8.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q247807", "queries": ["Orasul Saveni, judetul Botosani"], "radius_km": 8.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q247807", "queries": ["Saveni, Botosani County, Romania"], "radius_km": 8.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q899551", "queries": ["Orașul Ianca, județul Brăila"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q899551", "queries": ["oraş Ianca, jud. Brăila"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q899551", "queries": ["Orasul Ianca, judetul Braila"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q899551", "queries": ["Ianca, Braila County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q617624", "queries": ["Municipiul Râmnicu Sărat, județul Buzău"], "radius_km": 8.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q617624", "queries": ["mun. Râmnicu Sărat, jud. Buzău"], "radius_km": 8.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q617624", "queries": ["Municipiul Ramnicu Sarat, judetul Buzau"], "radius_km": 8.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q617624", "queries": ["Ramnicu Sarat, Buzau County, Romania"], "radius_km": 8.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q610341", "queries": ["Orașul Pogoanele, județul Buzău"], "radius_km": 12.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q610341", "queries": ["oraş Pogoanele, jud. Buzău"], "radius_km": 12.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q610341", "queries": ["Orasul Pogoanele, judetul Buzau"], "radius_km": 12.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q610341", "queries": ["Pogoanele, Buzau County, Romania"], "radius_km": 12.6, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q458422", "queries": ["Municipiul Câmpia Turzii, județul Cluj"], "radius_km": 5.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q458422", "queries": ["mun. Câmpia Turzii, jud. Cluj"], "radius_km": 5.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q458422", "queries": ["Municipiul Campia Turzii, judetul Cluj"], "radius_km": 5.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q458422", "queries": ["Campia Turzii, Cluj County, Romania"], "radius_km": 5.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q652856", "queries": ["Municipiul Calafat, județul Dolj"], "radius_km": 13.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q652856", "queries": ["mun. Calafat, jud. Dolj"], "radius_km": 13.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q652856", "queries": ["Municipiul Calafat, judetul Dolj"], "radius_km": 13.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q652856", "queries": ["Calafat, Dolj County, Romania"], "radius_km": 13.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q170996", "queries": ["Municipiul Galați, județul Galați"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q170996", "queries": ["mun. Galaţi, jud. Galaţi"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q170996", "queries": ["Municipiul Galati, judetul Galati"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q170996", "queries": ["Galati, Galati County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q202357", "queries": ["Municipiul Târgu Jiu, județul Gorj"], "radius_km": 11.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q202357", "queries": ["mun. Târgu Jiu, jud. Gorj"], "radius_km": 11.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q202357", "queries": ["Municipiul Targu Jiu, judetul Gorj"], "radius_km": 11.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q202357", "queries": ["Targu Jiu, Gorj County, Romania"], "radius_km": 11.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q584531", "queries": ["Orașul Bumbești-Jiu, județul Gorj"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q584531", "queries": ["oraş Bumbeşti-Jiu, jud. Gorj"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q584531", "queries": ["Orasul Bumbesti-Jiu, judetul Gorj"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q584531", "queries": ["Bumbesti-Jiu, Gorj County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q390156", "queries": ["Orașul Petrila, județul Hunedoara"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q390156", "queries": ["oraş Petrila, jud. Hunedoara"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q390156", "queries": ["Orasul Petrila, judetul Hunedoara"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q390156", "queries": ["Petrila, Hunedoara County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q548575", "queries": ["Orașul Aninoasa, județul Hunedoara"], "radius_km": 6.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q548575", "queries": ["oraş Aninoasa, jud. Hunedoara"], "radius_km": 6.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q548575", "queries": ["Orasul Aninoasa, judetul Hunedoara"], "radius_km": 6.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q548575", "queries": ["Aninoasa, Hunedoara County, Romania"], "radius_km": 6.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q841511", "queries": ["Municipiul Brad, județul Hunedoara"], "radius_km": 10.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q841511", "queries": ["mun. Brad, jud. Hunedoara"], "radius_km": 10.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q841511", "queries": ["Municipiul Brad, judetul Hunedoara"], "radius_km": 10.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q841511", "queries": ["Brad, Hunedoara County, Romania"], "radius_km": 10.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q423441", "queries": ["Orașul Țăndărei, județul Ialomița"], "radius_km": 12.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q423441", "queries": ["oraş Ţăndărei, jud. Ialomiţa"], "radius_km": 12.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q423441", "queries": ["Orasul Tandarei, judetul Ialomita"], "radius_km": 12.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q423441", "queries": ["Tandarei, Ialomita County, Romania"], "radius_km": 12.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q217131", "queries": ["Orașul Buftea, județul Ilfov"], "radius_km": 8.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q217131", "queries": ["oraş Buftea, jud. Ilfov"], "radius_km": 8.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q217131", "queries": ["Orasul Buftea, judetul Ilfov"], "radius_km": 8.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q217131", "queries": ["Buftea, Ilfov County, Romania"], "radius_km": 8.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q923254", "queries": ["Orașul Fundulea, județul Călărași"], "radius_km": 11.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q923254", "queries": ["oraş Fundulea, jud. Călăraşi"], "radius_km": 11.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q923254", "queries": ["Orasul Fundulea, judetul Calarasi"], "radius_km": 11.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q923254", "queries": ["Fundulea, Calarasi County, Romania"], "radius_km": 11.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q334874", "queries": ["Municipiul Sighetu Marmației, județul Maramureș"], "radius_km": 13.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q334874", "queries": ["mun. Sighetu Marmaţiei, jud. Maramureş"], "radius_km": 13.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q334874", "queries": ["Municipiul Sighetu Marmatiei, judetul Maramures"], "radius_km": 13.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q334874", "queries": ["Sighetu Marmatiei, Maramures County, Romania"], "radius_km": 13.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q275895", "queries": ["Orașul Șomcuta Mare, județul Maramureș"], "radius_km": 12.3, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q275895", "queries": ["oraş Şomcuta Mare, jud. Maramureş"], "radius_km": 12.3, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q275895", "queries": ["Orasul Somcuta Mare, judetul Maramures"], "radius_km": 12.3, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q275895", "queries": ["Somcuta Mare, Maramures County, Romania"], "radius_km": 12.3, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q193890", "queries": ["Municipiul Drobeta-Turnu Severin, județul Mehedinți"], "radius_km": 8.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q193890", "queries": ["mun. Drobeta-Turnu Severin, jud. Mehedinţi"], "radius_km": 8.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q193890", "queries": ["Municipiul Drobeta-Turnu Severin, judetul Mehedinti"], "radius_km": 8.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q193890", "queries": ["Drobeta-Turnu Severin, Mehedinti County, Romania"], "radius_km": 8.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q778516", "queries": ["Orașul Baia de Aramă, județul Mehedinți"], "radius_km": 10.5, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q778516", "queries": ["oraş Baia de Aramă, jud. Mehedinţi"], "radius_km": 10.5, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q778516", "queries": ["Orasul Baia de Arama, judetul Mehedinti"], "radius_km": 10.5, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q778516", "queries": ["Baia de Arama, Mehedinti County, Romania"], "radius_km": 10.5, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q373707", "queries": ["Orașul Luduș, județul Mureș"], "radius_km": 9.1, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q373707", "queries": ["oraş Luduş, jud. Mureş"], "radius_km": 9.1, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q373707", "queries": ["Orasul Ludus, judetul Mures"], "radius_km": 9.1, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q373707", "queries": ["Ludus, Mures County, Romania"], "radius_km": 9.1, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q225100", "queries": ["Orașul Bicaz, județul Neamț"], "radius_km": 13.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q225100", "queries": ["oraş Bicaz, jud. Neamţ"], "radius_km": 13.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q225100", "queries": ["Orasul Bicaz, judetul Neamt"], "radius_km": 13.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q225100", "queries": ["Bicaz, Neamt County, Romania"], "radius_km": 13.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q754721", "queries": ["Orașul Corabia, județul Olt"], "radius_km": 12.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q754721", "queries": ["oraş Corabia, jud. Olt"], "radius_km": 12.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q754721", "queries": ["Orasul Corabia, judetul Olt"], "radius_km": 12.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q754721", "queries": ["Corabia, Olt County, Romania"], "radius_km": 12.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q591285", "queries": ["Orașul Piatra-Olt, județul Olt"], "radius_km": 9.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q591285", "queries": ["oraş Piatra-Olt, jud. Olt"], "radius_km": 9.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q591285", "queries": ["Orasul Piatra-Olt, judetul Olt"], "radius_km": 9.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q591285", "queries": ["Piatra-Olt, Olt County, Romania"], "radius_km": 9.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q571769", "queries": ["Orașul Boldești-Scăeni, județul Prahova"], "radius_km": 6.7, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q571769", "queries": ["oraş Boldeşti-Scăeni, jud. Prahova"], "radius_km": 6.7, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q571769", "queries": ["Orasul Boldesti-Scaeni, judetul Prahova"], "radius_km": 6.7, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q571769", "queries": ["Boldesti-Scaeni, Prahova County, Romania"], "radius_km": 6.7, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q374465", "queries": ["Municipiul Mediaș, județul Sibiu"], "radius_km": 8.9, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q374465", "queries": ["mun. Mediaş, jud. Sibiu"], "radius_km": 8.9, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q374465", "queries": ["Municipiul Medias, judetul Sibiu"], "radius_km": 8.9, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q374465", "queries": ["Medias, Sibiu County, Romania"], "radius_km": 8.9, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q521108", "queries": ["Orașul Dumbrăveni, județul Sibiu"], "radius_km": 8.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q521108", "queries": ["oraş Dumbrăveni, jud. Sibiu"], "radius_km": 8.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q521108", "queries": ["Orasul Dumbraveni, judetul Sibiu"], "radius_km": 8.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q521108", "queries": ["Dumbraveni, Sibiu County, Romania"], "radius_km": 8.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q275810", "queries": ["Orașul Cajvana, județul Suceava"], "radius_km": 5.6, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q275810", "queries": ["oraş Cajvana, jud. Suceava"], "radius_km": 5.6, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q275810", "queries": ["Orasul Cajvana, judetul Suceava"], "radius_km": 5.6, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q275810", "queries": ["Cajvana, Suceava County, Romania"], "radius_km": 5.6, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q203929", "queries": ["Orașul Zimnicea, județul Teleorman"], "radius_km": 13.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q203929", "queries": ["oraş Zimnicea, jud. Teleorman"], "radius_km": 13.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q203929", "queries": ["Orasul Zimnicea, judetul Teleorman"], "radius_km": 13.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q203929", "queries": ["Zimnicea, Teleorman County, Romania"], "radius_km": 13.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q258981", "queries": ["Municipiul Lugoj, județul Timiș"], "radius_km": 11.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q258981", "queries": ["mun. Lugoj, jud. Timiş"], "radius_km": 11.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q258981", "queries": ["Municipiul Lugoj, judetul Timis"], "radius_km": 11.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q258981", "queries": ["Lugoj, Timis County, Romania"], "radius_km": 11.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q11585", "queries": ["Municipiul Tulcea, județul Tulcea"], "radius_km": 15.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q11585", "queries": ["mun. Tulcea, jud. Tulcea"], "radius_km": 15.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q11585", "queries": ["Municipiul Tulcea, judetul Tulcea"], "radius_km": 15.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q11585", "queries": ["Tulcea, Tulcea County, Romania"], "radius_km": 15.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q899454", "queries": ["Orașul Panciu, județul Vrancea"], "radius_km": 8.2, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q899454", "queries": ["oraş Panciu, jud. Vrancea"], "radius_km": 8.2, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q899454", "queries": ["Orasul Panciu, judetul Vrancea"], "radius_km": 8.2, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q899454", "queries": ["Panciu, Vrancea County, Romania"], "radius_km": 8.2, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "town", "qid": "Q169135", "queries": ["Orașul Pantelimon, județul Ilfov"], "radius_km": 9.4, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "town", "qid": "Q169135", "queries": ["oraş Pantelimon, jud. Ilfov"], "radius_km": 9.4, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "town", "qid": "Q169135", "queries": ["Orasul Pantelimon, judetul Ilfov"], "radius_km": 9.4, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "town", "qid": "Q169135", "queries": ["Pantelimon, Ilfov County, Romania"], "radius_km": 9.4, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816140", "queries": ["Sat Crețești, Comuna Bistra, Județul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816140", "queries": ["sat Creţeşti, com. Bistra, jud. Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816140", "queries": ["sat Cretesti, com. Bistra, judetul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816140", "queries": ["Cretesti, Alba County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816122", "queries": ["Sat Sălăgești, Comuna Bistra, Județul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816122", "queries": ["sat Sălăgeşti, com. Bistra, jud. Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816122", "queries": ["sat Salagesti, com. Bistra, judetul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q10816122", "queries": ["Salagesti, Alba County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098486", "queries": ["Sat Gura Roșiei, Comuna Roșia Montană, Județul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098486", "queries": ["sat Gura Roşiei, com. Roşia Montană, jud. Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098486", "queries": ["sat Gura Rosiei, com. Rosia Montana, judetul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098486", "queries": ["Gura Rosiei, Alba County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q4255444", "queries": ["Sat Luminești, Comuna Sohodol, Județul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q4255444", "queries": ["sat Lumineşti, com. Sohodol, jud. Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q4255444", "queries": ["sat Luminesti, com. Sohodol, judetul Alba"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q4255444", "queries": ["Luminesti, Alba County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q581760", "queries": ["Sat Minișu de Sus, Comuna Tauț, Județul Arad"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q581760", "queries": ["sat Minişu de Sus, com. Tauţ, jud. Arad"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q581760", "queries": ["sat Minisu de Sus, com. Taut, judetul Arad"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q581760", "queries": ["Minisu de Sus, Arad County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078979", "queries": ["Sat Argeșelu, Comuna Mărăcineni, Județul Argeș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078979", "queries": ["sat Argeşelu, com. Mărăcineni, jud. Argeş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078979", "queries": ["sat Argeselu, com. Maracineni, judetul Arges"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078979", "queries": ["Argeselu, Arges County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084725", "queries": ["Sat Brădetu, Comuna Brăduleț, Județul Argeș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084725", "queries": ["sat Brădetu, com. Brăduleţ, jud. Argeş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084725", "queries": ["sat Bradetu, com. Bradulet, judetul Arges"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084725", "queries": ["Bradetu, Arges County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12145408", "queries": ["Sat Priseaca, Comuna Coșești, Județul Argeș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12145408", "queries": ["sat Priseaca, com. Coşeşti, jud. Argeş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12145408", "queries": ["sat Priseaca, com. Cosesti, judetul Arges"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12145408", "queries": ["Priseaca, Arges County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089357", "queries": ["Sat Vâlcelele, Comuna Merișani, Județul Argeș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089357", "queries": ["sat Vâlcelele, com. Merişani, jud. Argeş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089357", "queries": ["sat Valcelele, com. Merisani, judetul Arges"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089357", "queries": ["Valcelele, Arges County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098167", "queries": ["Sat Gruiu, Comuna Nucșoara, Județul Argeș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098167", "queries": ["sat Gruiu, com. Nucşoara, jud. Argeş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098167", "queries": ["sat Gruiu, com. Nucsoara, judetul Arges"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120203", "queries": ["Sat Mavrodolu, Comuna Rătești, Județul Argeș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120203", "queries": ["sat Mavrodolu, com. Răteşti, jud. Argeş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120203", "queries": ["sat Mavrodolu, com. Ratesti, judetul Arges"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120203", "queries": ["Mavrodolu, Arges County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12166230", "queries": ["Sat Frătici, Comuna Vedea, Județul Argeș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12166230", "queries": ["sat Frătici, com. Vedea, jud. Argeş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12166230", "queries": ["sat Fratici, com. Vedea, judetul Arges"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12166230", "queries": ["Fratici, Arges County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158634", "queries": ["Sat Sulța, Comuna Agăș, Județul Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158634", "queries": ["sat Sulţa, com. Agăş, jud. Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158634", "queries": ["sat Sulta, com. Agas, judetul Bacau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158634", "queries": ["Sulta, Bacau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110624", "queries": ["Sat Climești, Comuna Berești-Bistrița, Județul Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110624", "queries": ["sat Climeşti, com. Bereşti-Bistriţa, jud. Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110624", "queries": ["sat Climesti, com. Beresti-Bistrita, judetul Bacau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110624", "queries": ["Climesti, Bacau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153207", "queries": ["Sat Scărișoara, Comuna Corbasca, Județul Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153207", "queries": ["sat Scărişoara, com. Corbasca, jud. Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153207", "queries": ["sat Scarisoara, com. Corbasca, judetul Bacau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153207", "queries": ["Scarisoara, Bacau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142337", "queries": ["Sat Popești, Comuna Găiceana, Județul Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142337", "queries": ["sat Popeşti, com. Găiceana, jud. Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142337", "queries": ["sat Popesti, com. Gaiceana, judetul Bacau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142337", "queries": ["Popesti, Bacau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12150764", "queries": ["Sat Satu Nou, Comuna Oncești, Județul Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12150764", "queries": ["sat Satu Nou, com. Onceşti, jud. Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12150764", "queries": ["sat Satu Nou, com. Oncesti, judetul Bacau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084372", "queries": ["Sat Botești, Comuna Ungureni, Județul Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084372", "queries": ["sat Boteşti, com. Ungureni, jud. Bacău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084372", "queries": ["sat Botesti, com. Ungureni, judetul Bacau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084372", "queries": ["Botesti, Bacau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q525087", "queries": ["Sat Băile Felix, Comuna Sânmartin, Județul Bihor"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q525087", "queries": ["sat Băile Felix, com. Sânmartin, jud. Bihor"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q525087", "queries": ["sat Baile Felix, com. Sanmartin, judetul Bihor"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q525087", "queries": ["Baile Felix, Bihor County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q220776", "queries": ["Sat Dipșa, Comuna Galații Bistriței, Județul Bistrița-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q220776", "queries": ["sat Dipşa, com. Galaţii Bistriţei, jud. Bistriţa-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q220776", "queries": ["sat Dipsa, com. Galatii Bistritei, judetul Bistrita-Nasaud"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q220776", "queries": ["Dipsa, Bistrita-Nasaud County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q544103", "queries": ["Sat Bungard, Comuna Lechința, Județul Bistrița-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q544103", "queries": ["sat Bungard, com. Lechinţa, jud. Bistriţa-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q544103", "queries": ["sat Bungard, com. Lechinta, judetul Bistrita-Nasaud"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q544103", "queries": ["Bungard, Bistrita-Nasaud County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q642769", "queries": ["Sat Mogoșeni, Comuna Nimigea, Județul Bistrița-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q642769", "queries": ["sat Mogoşeni, com. Nimigea, jud. Bistriţa-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q642769", "queries": ["sat Mogoseni, com. Nimigea, judetul Bistrita-Nasaud"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q642769", "queries": ["Mogoseni, Bistrita-Nasaud County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q724387", "queries": ["Sat Lelești, Comuna Ciceu-Mihăiești, Județul Bistrița-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q724387", "queries": ["sat Leleşti, com. Ciceu-Mihăieşti, jud. Bistriţa-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q724387", "queries": ["sat Lelesti, com. Ciceu-Mihaiesti, judetul Bistrita-Nasaud"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q724387", "queries": ["Lelesti, Bistrita-Nasaud County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q753214", "queries": ["Sat Viile Tecii, Comuna Teaca, Județul Bistrița-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q753214", "queries": ["sat Viile Tecii, com. Teaca, jud. Bistriţa-Năsăud"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q753214", "queries": ["sat Viile Tecii, com. Teaca, judetul Bistrita-Nasaud"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q753214", "queries": ["Viile Tecii, Bistrita-Nasaud County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12128336", "queries": ["Sat Borzești, Comuna Ungureni, Județul Botoșani"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12128336", "queries": ["sat Borzeşti, com. Ungureni, jud. Botoşani"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12128336", "queries": ["sat Borzesti, com. Ungureni, judetul Botosani"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12128336", "queries": ["Borzesti, Botosani County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161017", "queries": ["Sat Tăutești, Comuna Ungureni, Județul Botoșani"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161017", "queries": ["sat Tăuteşti, com. Ungureni, jud. Botoşani"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161017", "queries": ["sat Tautesti, com. Ungureni, judetul Botosani"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161017", "queries": ["Tautesti, Botosani County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12085758", "queries": ["Sat Burla, Comuna Unțeni, Județul Botoșani"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12085758", "queries": ["sat Burla, com. Unţeni, jud. Botoşani"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12085758", "queries": ["sat Burla, com. Unteni, judetul Botosani"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12085758", "queries": ["Burla, Botosani County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q397017", "queries": ["Sat Șirnea, Comuna Fundata, Județul Brașov"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q397017", "queries": ["sat Şirnea, com. Fundata, jud. Braşov"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q397017", "queries": ["sat Sirnea, com. Fundata, judetul Brasov"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q397017", "queries": ["Sirnea, Brasov County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q2645015", "queries": ["Sat Podu Oltului, Comuna Hărman, Județul Brașov"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q2645015", "queries": ["sat Podu Oltului, com. Hărman, jud. Braşov"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q2645015", "queries": ["sat Podu Oltului, com. Harman, judetul Brasov"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q2645015", "queries": ["Podu Oltului, Brasov County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12117010", "queries": ["Sat Lacu Sinaia, Comuna Amaru, Județul Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12117010", "queries": ["sat Lacu Sinaia, com. Amaru, jud. Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12117010", "queries": ["sat Lacu Sinaia, com. Amaru, judetul Buzau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12117010", "queries": ["Lacu Sinaia, Buzau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12127801", "queries": ["Sat Izvoarele, Comuna Bozioru, Județul Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12127801", "queries": ["sat Izvoarele, com. Bozioru, jud. Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12127801", "queries": ["sat Izvoarele, com. Bozioru, judetul Buzau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12127801", "queries": ["Izvoarele, Buzau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12118847", "queries": ["Sat Lunca, Comuna Puiești, Județul Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12118847", "queries": ["sat Lunca, com. Puieşti, jud. Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12118847", "queries": ["sat Lunca, com. Puiesti, judetul Buzau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147330", "queries": ["Sat Răducești, Comuna Topliceni, Județul Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147330", "queries": ["sat Răduceşti, com. Topliceni, jud. Buzău"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147330", "queries": ["sat Raducesti, com. Topliceni, judetul Buzau"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147330", "queries": ["Raducesti, Buzau County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q839588", "queries": ["Sat Belobreșca, Comuna Pojejena, Județul Caraș-Severin"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q839588", "queries": ["sat Belobreşca, com. Pojejena, jud. Caraş-Severin"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q839588", "queries": ["sat Belobresca, com. Pojejena, judetul Caras-Severin"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q839588", "queries": ["Belobresca, Caras-Severin County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q766634", "queries": ["Sat Iertof, Comuna Vrani, Județul Caraș-Severin"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q766634", "queries": ["sat Iertof, com. Vrani, jud. Caraş-Severin"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q766634", "queries": ["sat Iertof, com. Vrani, judetul Caras-Severin"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q766634", "queries": ["Iertof, Caras-Severin County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q833020", "queries": ["Sat Vechea, Comuna Chinteni, Județul Cluj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q833020", "queries": ["sat Vechea, com. Chinteni, jud. Cluj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q833020", "queries": ["sat Vechea, com. Chinteni, judetul Cluj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q833020", "queries": ["Vechea, Cluj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q3888373", "queries": ["Sat Filea de Sus, Comuna Ciurila, Județul Cluj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q3888373", "queries": ["sat Filea de Sus, com. Ciurila, jud. Cluj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q3888373", "queries": ["sat Filea de Sus, com. Ciurila, judetul Cluj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q3888373", "queries": ["Filea de Sus, Cluj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q10858327", "queries": ["Sat Văleni, Comuna Dobromir, Județul Constanța"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q10858327", "queries": ["sat Văleni, com. Dobromir, jud. Constanţa"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q10858327", "queries": ["sat Valeni, com. Dobromir, judetul Constanta"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q10858327", "queries": ["Valeni, Constanta County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q594197", "queries": ["Sat Dobolii de Jos, Comuna Ilieni, Județul Covasna"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q594197", "queries": ["sat Dobolii de Jos, com. Ilieni, jud. Covasna"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q594197", "queries": ["sat Dobolii de Jos, com. Ilieni, judetul Covasna"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q594197", "queries": ["Dobolii de Jos, Covasna County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12074919", "queries": ["Sat Ionești, Comuna Petrești, Județul Dâmbovița"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12074919", "queries": ["sat Ioneşti, com. Petreşti, jud. Dâmboviţa"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12074919", "queries": ["sat Ionesti, com. Petresti, judetul Dambovita"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12074919", "queries": ["Ionesti, Dambovita County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111863", "queries": ["Sat Colibași, Comuna Iedera, Județul Dâmbovița"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111863", "queries": ["sat Colibaşi, com. Iedera, jud. Dâmboviţa"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111863", "queries": ["sat Colibasi, com. Iedera, judetul Dambovita"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111863", "queries": ["Colibasi, Dambovita County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12082265", "queries": ["Sat Bărăceni, Comuna Corbii Mari, Județul Dâmbovița"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12082265", "queries": ["sat Bărăceni, com. Corbii Mari, jud. Dâmboviţa"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12082265", "queries": ["sat Baraceni, com. Corbii Mari, judetul Dambovita"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12082265", "queries": ["Baraceni, Dambovita County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142779", "queries": ["Sat Postârnacu, Comuna Cornești, Județul Dâmbovița"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142779", "queries": ["sat Postârnacu, com. Corneşti, jud. Dâmboviţa"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142779", "queries": ["sat Postarnacu, com. Cornesti, judetul Dambovita"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142779", "queries": ["Postarnacu, Dambovita County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12096405", "queries": ["Sat Gogoșești, Comuna Mischii, Județul Dolj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12096405", "queries": ["sat Gogoşeşti, com. Mischii, jud. Dolj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12096405", "queries": ["sat Gogosesti, com. Mischii, judetul Dolj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12096405", "queries": ["Gogosesti, Dolj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120966", "queries": ["Sat Malu Alb, Comuna Drăgănești, Județul Galați"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120966", "queries": ["sat Malu Alb, com. Drăgăneşti, jud. Galaţi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120966", "queries": ["sat Malu Alb, com. Draganesti, judetul Galati"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12120966", "queries": ["Malu Alb, Galati County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152453", "queries": ["Sat Săseni, Comuna Berești-Meria, Județul Galați"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152453", "queries": ["sat Săseni, com. Bereşti-Meria, jud. Galaţi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152453", "queries": ["sat Saseni, com. Beresti-Meria, judetul Galati"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152453", "queries": ["Saseni, Galati County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116042", "queries": ["Sat Curteana, Orașul Târgu Cărbunești, Județul Gorj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116042", "queries": ["sat Curteana, oraş Târgu Cărbuneşti, jud. Gorj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116042", "queries": ["sat Curteana, oras Targu Carbunesti, judetul Gorj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116042", "queries": ["Curteana, Gorj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121669", "queries": ["Sat Marinești, Comuna Crușeț, Județul Gorj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121669", "queries": ["sat Marineşti, com. Cruşeţ, jud. Gorj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121669", "queries": ["sat Marinesti, com. Cruset, judetul Gorj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121669", "queries": ["Marinesti, Gorj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q820723", "queries": ["Sat Sâncrai, Orașul Călan, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q820723", "queries": ["sat Sâncrai, oraş Călan, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q820723", "queries": ["sat Sancrai, oras Calan, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q820723", "queries": ["Sancrai, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q788065", "queries": ["Sat Bățălar, Comuna Bretea Română, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q788065", "queries": ["sat Băţălar, com. Bretea Română, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q788065", "queries": ["sat Batalar, com. Bretea Romana, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q788065", "queries": ["Batalar, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q826994", "queries": ["Sat Feregi, Comuna Cerbăl, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q826994", "queries": ["sat Feregi, com. Cerbăl, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q826994", "queries": ["sat Feregi, com. Cerbal, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q826994", "queries": ["Feregi, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q3890975", "queries": ["Sat Merișoru de Munte, Comuna Cerbăl, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q3890975", "queries": ["sat Merişoru de Munte, com. Cerbăl, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q3890975", "queries": ["sat Merisoru de Munte, com. Cerbal, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q3890975", "queries": ["Merisoru de Munte, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q824993", "queries": ["Sat Nojag, Comuna Certeju de Sus, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q824993", "queries": ["sat Nojag, com. Certeju de Sus, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q824993", "queries": ["sat Nojag, com. Certeju de Sus, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q824993", "queries": ["Nojag, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q3205845", "queries": ["Sat Podele, Comuna Luncoiu de Jos, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q3205845", "queries": ["sat Podele, com. Luncoiu de Jos, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q3205845", "queries": ["sat Podele, com. Luncoiu de Jos, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q3205845", "queries": ["Podele, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q2109788", "queries": ["Sat Gotești, Comuna Răchitova, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q2109788", "queries": ["sat Goteşti, com. Răchitova, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q2109788", "queries": ["sat Gotesti, com. Rachitova, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q2109788", "queries": ["Gotesti, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q3082946", "queries": ["Sat Paroș, Comuna Sălașu de Sus, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q3082946", "queries": ["sat Paroş, com. Sălaşu de Sus, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q3082946", "queries": ["sat Paros, com. Salasu de Sus, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q3082946", "queries": ["Paros, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q3893349", "queries": ["Sat Păuliș, Comuna Șoimuș, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q3893349", "queries": ["sat Păuliş, com. Şoimuş, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q3893349", "queries": ["sat Paulis, com. Soimus, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q3893349", "queries": ["Paulis, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q3382815", "queries": ["Sat Deleni, Comuna Zam, Județul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q3382815", "queries": ["sat Deleni, com. Zam, jud. Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q3382815", "queries": ["sat Deleni, com. Zam, judetul Hunedoara"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q3382815", "queries": ["Deleni, Hunedoara County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140854", "queries": ["Sat Plevna, Comuna Lupșanu, Județul Călărași"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140854", "queries": ["sat Plevna, com. Lupşanu, jud. Călăraşi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140854", "queries": ["sat Plevna, com. Lupsanu, judetul Calarasi"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140854", "queries": ["Plevna, Calarasi County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161021", "queries": ["Sat Tăutești, Comuna Rediu, Județul Iași"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161021", "queries": ["sat Tăuteşti, com. Rediu, jud. Iaşi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161021", "queries": ["sat Tautesti, com. Rediu, judetul Iasi"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12161021", "queries": ["Tautesti, Iasi County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12139325", "queries": ["Sat Pădureni, Comuna Popești, Județul Iași"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12139325", "queries": ["sat Pădureni, com. Popeşti, jud. Iaşi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12139325", "queries": ["sat Padureni, com. Popesti, judetul Iasi"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081952", "queries": ["Sat Bărbătescu, Comuna Axintele, Județul Ialomița"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081952", "queries": ["sat Bărbătescu, com. Axintele, jud. Ialomiţa"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081952", "queries": ["sat Barbatescu, com. Axintele, judetul Ialomita"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081952", "queries": ["Barbatescu, Ialomita County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121809", "queries": ["Sat Mataraua, Comuna Belciugatele, Județul Călărași"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121809", "queries": ["sat Mataraua, com. Belciugatele, jud. Călăraşi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121809", "queries": ["sat Mataraua, com. Belciugatele, judetul Calarasi"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12121809", "queries": ["Mataraua, Calarasi County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087208", "queries": ["Sat Vadu Lat, Comuna Bucșani, Județul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087208", "queries": ["sat Vadu Lat, com. Bucşani, jud. Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087208", "queries": ["sat Vadu Lat, com. Bucsani, judetul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087208", "queries": ["Vadu Lat, Giurgiu County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12165794", "queries": ["Sat Florești, Comuna Florești-Stoenești, Județul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12165794", "queries": ["sat Floreşti, com. Floreşti-Stoeneşti, jud. Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12165794", "queries": ["sat Floresti, com. Floresti-Stoenesti, judetul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12165794", "queries": ["Floresti, Giurgiu County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081893", "queries": ["Sat Bănești, Comuna Iepurești, Județul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081893", "queries": ["sat Băneşti, com. Iepureşti, jud. Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081893", "queries": ["sat Banesti, com. Iepuresti, judetul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081893", "queries": ["Banesti, Giurgiu County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12133890", "queries": ["Sat Novaci, Orașul Mihăilești, Județul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12133890", "queries": ["sat Novaci, oraş Mihăileşti, jud. Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12133890", "queries": ["sat Novaci, oras Mihailesti, judetul Giurgiu"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12133890", "queries": ["Novaci, Giurgiu County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q680129", "queries": ["Sat Satu Nou de Jos, Comuna Groși, Județul Maramureș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q680129", "queries": ["sat Satu Nou de Jos, com. Groşi, jud. Maramureş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q680129", "queries": ["sat Satu Nou de Jos, com. Grosi, judetul Maramures"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q680129", "queries": ["Satu Nou de Jos, Maramures County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q724881", "queries": ["Sat Cetățele, Comuna Șișești, Județul Maramureș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q724881", "queries": ["sat Cetăţele, com. Şişeşti, jud. Maramureş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q724881", "queries": ["sat Cetatele, com. Sisesti, judetul Maramures"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q724881", "queries": ["Cetatele, Maramures County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12061910", "queries": ["Sat 23 August, Comuna Malovăț, Județul Mehedinți"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12061910", "queries": ["sat 23 August, com. Malovăţ, jud. Mehedinţi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12061910", "queries": ["sat 23 August, com. Malovat, judetul Mehedinti"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12061910", "queries": ["23 August, Mehedinti County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111520", "queries": ["Sat Cocorova, Comuna Șișești, Județul Mehedinți"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111520", "queries": ["sat Cocorova, com. Şişeşti, jud. Mehedinţi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111520", "queries": ["sat Cocorova, com. Sisesti, judetul Mehedinti"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111520", "queries": ["Cocorova, Mehedinti County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111547", "queries": ["Sat Colareț, Comuna Tâmna, Județul Mehedinți"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111547", "queries": ["sat Colareţ, com. Tâmna, jud. Mehedinţi"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111547", "queries": ["sat Colaret, com. Tamna, judetul Mehedinti"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12111547", "queries": ["Colaret, Mehedinti County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q781279", "queries": ["Sat Bârlibășoaia, Comuna Albești, Județul Mureș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q781279", "queries": ["sat Bârlibăşoaia, com. Albeşti, jud. Mureş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q781279", "queries": ["sat Barlibasoaia, com. Albesti, judetul Mures"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q781279", "queries": ["Barlibasoaia, Mures County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q634919", "queries": ["Sat Archita, Comuna Vânători, Județul Mureș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q634919", "queries": ["sat Archita, com. Vânători, jud. Mureş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q634919", "queries": ["sat Archita, com. Vanatori, judetul Mures"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q634919", "queries": ["Archita, Mures County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12149359", "queries": ["Sat Ruseni, Comuna Borlești, Județul Neamț"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12149359", "queries": ["sat Ruseni, com. Borleşti, jud. Neamţ"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12149359", "queries": ["sat Ruseni, com. Borlesti, judetul Neamt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084136", "queries": ["Sat Borniș, Comuna Dragomirești, Județul Neamț"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084136", "queries": ["sat Borniş, com. Dragomireşti, jud. Neamţ"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084136", "queries": ["sat Bornis, com. Dragomiresti, judetul Neamt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084136", "queries": ["Bornis, Neamt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12167470", "queries": ["Sat Hoisești, Comuna Mărgineni, Județul Neamț"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12167470", "queries": ["sat Hoiseşti, com. Mărgineni, jud. Neamţ"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12167470", "queries": ["sat Hoisesti, com. Margineni, judetul Neamt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12167470", "queries": ["Hoisesti, Neamt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12168896", "queries": ["Sat Țolici, Comuna Petricani, Județul Neamț"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12168896", "queries": ["sat Ţolici, com. Petricani, jud. Neamţ"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12168896", "queries": ["sat Tolici, com. Petricani, judetul Neamt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12168896", "queries": ["Tolici, Neamt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12151457", "queries": ["Sat Săvinești, Comuna Poiana Teiului, Județul Neamț"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12151457", "queries": ["sat Săvineşti, com. Poiana Teiului, jud. Neamţ"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12151457", "queries": ["sat Savinesti, com. Poiana Teiului, judetul Neamt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153499", "queries": ["Sat Schitu Tarcău, Comuna Tarcău, Județul Neamț"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153499", "queries": ["sat Schitu Tarcău, com. Tarcău, jud. Neamţ"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153499", "queries": ["sat Schitu Tarcau, com. Tarcau, judetul Neamt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12153499", "queries": ["Schitu Tarcau, Neamt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142872", "queries": ["Sat Potopinu, Comuna Dobrosloveni, Județul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142872", "queries": ["sat Potopinu, com. Dobrosloveni, jud. Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142872", "queries": ["sat Potopinu, com. Dobrosloveni, judetul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12142872", "queries": ["Potopinu, Olt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098990", "queries": ["Sat Ghimpețenii Noi, Comuna Ghimpețeni, Județul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098990", "queries": ["sat Ghimpeţenii Noi, com. Ghimpeţeni, jud. Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098990", "queries": ["sat Ghimpetenii Noi, com. Ghimpeteni, judetul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12098990", "queries": ["Ghimpetenii Noi, Olt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087530", "queries": ["Sat Valea Merilor, Orașul Potcoava, Județul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087530", "queries": ["sat Valea Merilor, oraş Potcoava, jud. Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087530", "queries": ["sat Valea Merilor, oras Potcoava, judetul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12087530", "queries": ["Valea Merilor, Olt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12097629", "queries": ["Sat Greci, Comuna Schitu, Județul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12097629", "queries": ["sat Greci, com. Schitu, jud. Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12097629", "queries": ["sat Greci, com. Schitu, judetul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140857", "queries": ["Sat Plăviceanca, Comuna Grădinile, Județul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140857", "queries": ["sat Plăviceanca, com. Grădinile, jud. Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140857", "queries": ["sat Plaviceanca, com. Gradinile, judetul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12140857", "queries": ["Plaviceanca, Olt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158408", "queries": ["Sat Studinița, Comuna Studina, Județul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158408", "queries": ["sat Studiniţa, com. Studina, jud. Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158408", "queries": ["sat Studinita, com. Studina, judetul Olt"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158408", "queries": ["Studinita, Olt County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106635", "queries": ["Sat Zănoaga, Comuna Dumbrava, Județul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106635", "queries": ["sat Zănoaga, com. Dumbrava, jud. Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106635", "queries": ["sat Zanoaga, com. Dumbrava, judetul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106635", "queries": ["Zanoaga, Prahova County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103435", "queries": ["Sat Ezeni, Comuna Filipeștii de Târg, Județul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103435", "queries": ["sat Ezeni, com. Filipeştii de Târg, jud. Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103435", "queries": ["sat Ezeni, com. Filipestii de Targ, judetul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103435", "queries": ["Ezeni, Prahova County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12164590", "queries": ["Sat Ungureni, Comuna Gherghița, Județul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12164590", "queries": ["sat Ungureni, com. Gherghiţa, jud. Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12164590", "queries": ["sat Ungureni, com. Gherghita, judetul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116662", "queries": ["Sat Chirițești, Comuna Izvoarele, Județul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116662", "queries": ["sat Chiriţeşti, com. Izvoarele, jud. Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116662", "queries": ["sat Chiritesti, com. Izvoarele, judetul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12116662", "queries": ["Chiritesti, Prahova County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110795", "queries": ["Sat Coada Malului, Comuna Măgurele, Județul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110795", "queries": ["sat Coada Malului, com. Măgurele, jud. Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110795", "queries": ["sat Coada Malului, com. Magurele, judetul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110795", "queries": ["Coada Malului, Prahova County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110791", "queries": ["Sat Coada Izvorului, Comuna Mănești, Județul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110791", "queries": ["sat Coada Izvorului, com. Măneşti, jud. Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110791", "queries": ["sat Coada Izvorului, com. Manesti, judetul Prahova"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12110791", "queries": ["Coada Izvorului, Prahova County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q651125", "queries": ["Sat Unimăt, Comuna Acâș, Județul Satu Mare"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q651125", "queries": ["sat Unimăt, com. Acâş, jud. Satu Mare"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q651125", "queries": ["sat Unimat, com. Acas, judetul Satu Mare"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q651125", "queries": ["Unimat, Satu Mare County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q720675", "queries": ["Sat Supuru de Sus, Comuna Supur, Județul Satu Mare"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q720675", "queries": ["sat Supuru de Sus, com. Supur, jud. Satu Mare"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q720675", "queries": ["sat Supuru de Sus, com. Supur, judetul Satu Mare"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q720675", "queries": ["Supuru de Sus, Satu Mare County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q730096", "queries": ["Sat Sârbi, Comuna Sâg, Județul Sălaj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q730096", "queries": ["sat Sârbi, com. Sâg, jud. Sălaj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q730096", "queries": ["sat Sarbi, com. Sag, judetul Salaj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q730096", "queries": ["Sarbi, Salaj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q523353", "queries": ["Sat Moiad, Comuna Șărmășag, Județul Sălaj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q523353", "queries": ["sat Moiad, com. Şărmăşag, jud. Sălaj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q523353", "queries": ["sat Moiad, com. Sarmasag, judetul Salaj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q523353", "queries": ["Moiad, Salaj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q658171", "queries": ["Sat Dolu, Comuna Zimbor, Județul Sălaj"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q658171", "queries": ["sat Dolu, com. Zimbor, jud. Sălaj"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q658171", "queries": ["sat Dolu, com. Zimbor, judetul Salaj"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q658171", "queries": ["Dolu, Salaj County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q3891194", "queries": ["Sat Nucet, Comuna Roșia, Județul Sibiu"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q3891194", "queries": ["sat Nucet, com. Roşia, jud. Sibiu"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q3891194", "queries": ["sat Nucet, com. Rosia, judetul Sibiu"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q3891194", "queries": ["Nucet, Sibiu County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084973", "queries": ["Sat Brodina de Jos, Comuna Brodina, Județul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084973", "queries": ["sat Brodina de Jos, com. Brodina, jud. Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084973", "queries": ["sat Brodina de Jos, com. Brodina, judetul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12084973", "queries": ["Brodina de Jos, Suceava County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12104253", "queries": ["Sat Ehrește, Comuna Brodina, Județul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12104253", "queries": ["sat Ehreşte, com. Brodina, jud. Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12104253", "queries": ["sat Ehreste, com. Brodina, judetul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12104253", "queries": ["Ehreste, Suceava County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078705", "queries": ["Sat Antoceni, Comuna Forăști, Județul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078705", "queries": ["sat Antoceni, com. Forăşti, jud. Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078705", "queries": ["sat Antoceni, com. Forasti, judetul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12078705", "queries": ["Antoceni, Suceava County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12073465", "queries": ["Sat Iesle, Comuna Mălini, Județul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12073465", "queries": ["sat Iesle, com. Mălini, jud. Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12073465", "queries": ["sat Iesle, com. Malini, judetul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12073465", "queries": ["Iesle, Suceava County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q775590", "queries": ["Sat Pleșa, Comuna Mănăstirea Humorului, Județul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q775590", "queries": ["sat Pleşa, com. Mănăstirea Humorului, jud. Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q775590", "queries": ["sat Plesa, com. Manastirea Humorului, judetul Suceava"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q775590", "queries": ["Plesa, Suceava County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089402", "queries": ["Sat Vânători, Comuna Lisa, Județul Teleorman"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089402", "queries": ["sat Vânători, com. Lisa, jud. Teleorman"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089402", "queries": ["sat Vanatori, com. Lisa, judetul Teleorman"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12089402", "queries": ["Vanatori, Teleorman County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12102420", "queries": ["Sat Drăcești, Comuna Scurtu Mare, Județul Teleorman"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12102420", "queries": ["sat Drăceşti, com. Scurtu Mare, jud. Teleorman"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12102420", "queries": ["sat Dracesti, com. Scurtu Mare, judetul Teleorman"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12102420", "queries": ["Dracesti, Teleorman County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q829154", "queries": ["Sat Comeat, Comuna Bogda, Județul Timiș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q829154", "queries": ["sat Comeat, com. Bogda, jud. Timiş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q829154", "queries": ["sat Comeat, com. Bogda, judetul Timis"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q829154", "queries": ["Comeat, Timis County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q843134", "queries": ["Sat Gad, Comuna Ghilad, Județul Timiș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q843134", "queries": ["sat Gad, com. Ghilad, jud. Timiş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q843134", "queries": ["sat Gad, com. Ghilad, judetul Timis"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q843134", "queries": ["Gad, Timis County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q478638", "queries": ["Sat Stanciova, Orașul Recaș, Județul Timiș"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q478638", "queries": ["sat Stanciova, oraş Recaş, jud. Timiş"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q478638", "queries": ["sat Stanciova, oras Recas, judetul Timis"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q478638", "queries": ["Stanciova, Timis County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147317", "queries": ["Sat Răducani, Comuna Lunca Banului, Județul Vaslui"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147317", "queries": ["sat Răducani, com. Lunca Banului, jud. Vaslui"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147317", "queries": ["sat Raducani, com. Lunca Banului, judetul Vaslui"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12147317", "queries": ["Raducani, Vaslui County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12164620", "queries": ["Sat Uncești, Comuna Zăpodeni, Județul Vaslui"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12164620", "queries": ["sat Unceşti, com. Zăpodeni, jud. Vaslui"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12164620", "queries": ["sat Uncesti, com. Zapodeni, judetul Vaslui"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12164620", "queries": ["Uncesti, Vaslui County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12135447", "queries": ["Sat Ocracu, Comuna Alunu, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12135447", "queries": ["sat Ocracu, com. Alunu, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12135447", "queries": ["sat Ocracu, com. Alunu, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12135447", "queries": ["Ocracu, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081024", "queries": ["Sat Barza, Comuna Budești, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081024", "queries": ["sat Barza, com. Budeşti, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081024", "queries": ["sat Barza, com. Budesti, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12081024", "queries": ["Barza, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152423", "queries": ["Sat Sărsănești, Comuna Cernișoara, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152423", "queries": ["sat Sărsăneşti, com. Cernişoara, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152423", "queries": ["sat Sarsanesti, com. Cernisoara, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12152423", "queries": ["Sarsanesti, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103066", "queries": ["Sat Dealu Corni, Comuna Lădești, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103066", "queries": ["sat Dealu Corni, com. Lădeşti, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103066", "queries": ["sat Dealu Corni, com. Ladesti, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12103066", "queries": ["Dealu Corni, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12094516", "queries": ["Sat Găvănești, Comuna Muereasca, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12094516", "queries": ["sat Găvăneşti, com. Muereasca, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12094516", "queries": ["sat Gavanesti, com. Muereasca, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12094516", "queries": ["Gavanesti, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158793", "queries": ["Sat Surdoiu, Comuna Perișani, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158793", "queries": ["sat Surdoiu, com. Perişani, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158793", "queries": ["sat Surdoiu, com. Perisani, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158793", "queries": ["Surdoiu, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12097972", "queries": ["Sat Gropeni, Comuna Runcu, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12097972", "queries": ["sat Gropeni, com. Runcu, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12097972", "queries": ["sat Gropeni, com. Runcu, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12097972", "queries": ["Gropeni, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106772", "queries": ["Sat Zmeurătu, Comuna Stoenești, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106772", "queries": ["sat Zmeurătu, com. Stoeneşti, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106772", "queries": ["sat Zmeuratu, com. Stoenesti, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12106772", "queries": ["Zmeuratu, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q2378001", "queries": ["Sat Sârbi, Comuna Șușani, Județul Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q2378001", "queries": ["sat Sârbi, com. Şuşani, jud. Vâlcea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q2378001", "queries": ["sat Sarbi, com. Susani, judetul Valcea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q2378001", "queries": ["Sarbi, Valcea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158436", "queries": ["Sat Stupina, Comuna Măicănești, Județul Vrancea"], "radius_km": 3.0, "tags": ["ro-places", "form:labelled"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158436", "queries": ["sat Stupina, com. Măicăneşti, jud. Vrancea"], "radius_km": 3.0, "tags": ["ro-places", "form:short"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158436", "queries": ["sat Stupina, com. Maicanesti, judetul Vrancea"], "radius_km": 3.0, "tags": ["ro-places", "form:ascii"]}
+{"kind": "place", "cohort": "village", "qid": "Q12158436", "queries": ["Stupina, Vrancea County, Romania"], "radius_km": 3.0, "tags": ["ro-places", "form:english"]}

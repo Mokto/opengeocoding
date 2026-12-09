@@ -118,6 +118,28 @@ target/release/evaluate build-gold --seeds tests/gold.id-districts.seeds.jsonl -
 
 On the local world index (builder `fa7e87e136675d09`), SearchAddress passes 401 of the 600 on `main` at `5362267` and 407 once a district answer is no longer swapped for a namesake settlement outside the stated regency (four far misses fixed: Sawang, Singajaya, Cibiuk, Bojongsari). The index holds 2,154 Overture localadmin places in Indonesia, about a third of BPS's districts; a district without one is answered by a locality of its name, when there is one.
 
+### Romanian communes, towns and villages
+
+`tests/gold.ro-places.jsonl` checks Romanian communes, towns (orașe and municipii) and villages written as Romanian addresses write them: with their labels and diacritics (`Comuna Hurezani, județul Gorj`, `Sat Totea de Hurezani, Comuna Hurezani, Județul Gorj`), with the short labels and the cedilla letters older keyboards type (`com. Bărbăteşti, jud. Gorj`), without diacritics (`Comuna Barbatesti, judetul Gorj`) and in English (`Hurezani, Gorj County, Romania`) when no other SIRUTA name of the county is the place's. It has 946 queries for 80 communes, 40 towns and 120 villages, each expecting the place (level `locality`) and goodMatch true; a commune's or town's tolerance is twice the radius of a circle of its area (3 to 15 km), a village's 3 km. Each case is tagged with its form (`form:labelled`, `form:short`, `form:ascii`, `form:english`).
+
+`tests/ro-places/sample-places.py` picks them from Wikidata (CC0): items with a SIRUTA code (P843), one point, one Romanian label and one parent. A place is eligible only when INS's SIRUTA register ([data.gov.ro](https://data.gov.ro/dataset/siruta_s1-2026), first half of 2026, CC BY 4.0) has that code with the same name and the parent's code as its superior unit, and the Wikidata point lies inside ANCPI's boundary of its administrative unit ([data.gov.ro](https://data.gov.ro/dataset/unitati-administrativ-teritoriale-27-07-2020), July 2020, CC BY 4.0): its own for a commune or town, its commune's or town's for a village. In December 2026, 2,836 communes, 304 towns and 9,930 villages were eligible; 124 Wikidata points lay outside their unit and 15 names differed from SIRUTA. Bucharest, which has sectors instead of communes, is left out. `tests/ro-places/manifest.json` records both files' SHA-256 and the SPARQL response's.
+
+```sh
+python3 tests/ro-places/sample-places.py --siruta SOURCE/siruta_s1_2026.csv \
+  --boundaries SOURCE/administrativeunit_3rdorder.kmz --cache SOURCE/wikidata.json
+target/release/evaluate build-gold --seeds tests/gold.ro-places.seeds.jsonl --out tests/gold.ro-places.jsonl
+```
+
+On the local world index (builder `8db6cb726aab01df`, older than `main`'s), SearchAddress on `main` at `532f7bf` passes 223 of the 946: 223 of the 226 English queries and none of the 720 Romanian ones. The labelled forms abstain or fall back to the county seat; `jud.` is read as Jud, North Dakota (12 wrong-country answers).
+
+| Cohort | Labelled | Short | ASCII | English |
+|---|---:|---:|---:|---:|
+| commune | 0/80 | 0/80 | 0/80 | 73/75 |
+| town | 0/40 | 0/40 | 0/40 | 39/39 |
+| village | 0/120 | 0/120 | 0/120 | 111/112 |
+
+Limitations: the corpus checks places, not streets or houses. Wikidata's points are vetted against ANCPI's 2020 unit boundaries, not surveyed; a village's point is only known to be inside its commune. The Romanian GLEIF records in the pinned Golden Copy give no more cases than the two in `tests/gold.gleif.jsonl`: 9 addresses are shared by three or more entities, and 7 of those are in Bucharest, whose name the settlement query only finds as a village in Suceava.
+
 ### GLEIF addresses at town level
 
 `tests/gold.people.jsonl` holds place strings as people profiles and job postings write them, lower-cased and with "metropolitan", "area", "region" and "greater" removed by the caller: "Hong Kong S.A.R.", "Alexandria, Al Iskandariyah, Egypt", "Aalborg, North Jutland, Denmark", " san francisco bay ". It is generated from `tests/gold.people.seeds.jsonl` by `evaluate build-gold --seeds tests/gold.people.seeds.jsonl --out tests/gold.people.jsonl`, with every point and region from Wikidata. Most expect the town or region with goodMatch false, since only the fallback on a query's parts finds them; "Srinagar, Jammu and Kashmir, Pakistan" expects Azad Jammu and Kashmir (PK-JK), the stated country's region of that name (tag `policy_stated_country`).

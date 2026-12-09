@@ -121,6 +121,12 @@ expected points from Wikidata (CC0-1.0) and their tolerances from village and
 district areas in OCHA's Indonesia COD-AB, compiled from Badan Pusat Statistik
 (CC BY 3.0 IGO); see tests/id-villages/NOTICE.
 
+The Romanian place corpus tests/gold.ro-places.jsonl takes its communes, towns,
+villages, names and expected points from Wikidata (CC0-1.0); they were vetted
+against the SIRUTA register of the National Institute of Statistics (INS) and the
+administrative-unit boundaries of ANCPI, both CC BY 4.0 via data.gov.ro, which
+also give each case's tolerance; see tests/ro-places/NOTICE.
+
 The global address source-consistency gold corpus in tests/global/ is derived from
 OpenStreetMap under ODbL-1.0, with attribution and additional source terms in
 tests/global/NOTICE. That notice accompanies the corpus in the evaluation image.

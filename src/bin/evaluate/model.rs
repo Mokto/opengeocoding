@@ -81,6 +81,8 @@ pub fn suite() -> Vec<PathBuf> {
     files.push(gold_people());
     files.push(gold_id_villages());
     files.push(gold_id_districts());
+    // Romanian communes, towns and villages (`tests/ro-places/sample-places.py`)
+    files.push(root().join("tests/gold.ro-places.jsonl"));
     files.push(root().join("tests/gold.suggest.jsonl"));
     files
 }

@@ -1,0 +1,23 @@
+Romanian place corpus
+
+The communes, towns and villages, their names, their commune and county names
+and the expected points and ISO 3166-2 codes in tests/gold.ro-places.seeds.jsonl
+and tests/gold.ro-places.jsonl come from Wikidata (CC0 1.0,
+https://www.wikidata.org/), as recorded per case.
+
+Places were vetted against, and each commune's and town's tolerance derived from:
+
+- SIRUTA, the register of Romania's administrative-territorial units, published
+  by the Institutul Național de Statistică (INS) on data.gov.ro
+  (https://data.gov.ro/dataset/siruta_s1-2026), licensed under the Creative
+  Commons Attribution 4.0 International licence
+  (https://creativecommons.org/licenses/by/4.0/);
+- the administrative-unit boundaries (AdministrativeUnit_3rdOrder, 2020-07-27)
+  published by the Agenția Națională de Cadastru și Publicitate Imobiliară
+  (ANCPI) on data.gov.ro
+  (https://data.gov.ro/dataset/unitati-administrativ-teritoriale-27-07-2020),
+  licensed under CC BY 4.0.
+
+No boundary or name from either is redistributed here; the queries spell the
+Wikidata labels. The files used and their SHA-256 are recorded in
+tests/ro-places/manifest.json.
