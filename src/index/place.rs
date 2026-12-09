@@ -421,7 +421,8 @@ impl Index {
             .map(|p| p.population)
             .max()
             .unwrap_or(0);
-        let mut found: Vec<(bool, bool, bool, usize, u32)> = ids
+        let spelling = exact_key(text);
+        let mut found: Vec<_> = ids
             .into_iter()
             .map(|(rank, id)| {
                 let pl = &self.places[id as usize];
@@ -439,15 +440,27 @@ impl Index {
                 // and so does a town inside a same-named area (Brasília in the Federal District
                 // also called Brasília, Yalova in Yalova Province).
                 let town = pl.subtype.as_ref() == "locality"
-                    && (matches!(&*pl.class, "city" | "town") || pl.population >= 10_000)
+                    && (matches!(&*pl.class, "city" | "town") || pl.population >= 10_000);
+                let in_us_region = inside && pl.cc.eq_ignore_ascii_case("us");
+                let own_town_name = exact
+                    && town
+                    && (in_us_region || pl.population >= largest)
                     && [&*pl.primary, pl.name(true)]
                         .iter()
-                        .any(|n| exact_key(n) == exact_key(text))
-                    && pl.population >= largest;
+                        .any(|n| exact_key(n) == spelling);
                 let big = pl.subtype.as_ref() == "locality" && pl.population >= 500_000
-                    || town && area.is_some_and(|a| chain.contains(&a))
+                    || own_town_name
+                        && pl.population >= largest
+                        && area.is_some_and(|a| chain.contains(&a))
                     || area_named && !matches!(&*pl.subtype, "locality" | "localadmin");
-                (!exact, !inside, !big, rank, id)
+                (
+                    !exact,
+                    !inside,
+                    !(in_us_region && own_town_name),
+                    !big,
+                    rank,
+                    id,
+                )
             })
             .collect();
         found.sort();

@@ -40,5 +40,7 @@ pub mod si;
 pub mod th;
 pub mod tw;
 pub mod us;
+// Unlike us.rs, the search-only rules do not affect the builder hash.
+pub(crate) mod us_search;
 pub mod vn;
 pub mod xk;

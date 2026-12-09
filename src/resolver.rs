@@ -1,5 +1,6 @@
 use crate::index::country::{
     au, ca, ca_us, de, dk, ee, es, gb, gr, hk_mo, id, ie, r#in, is, it, jp, ps, pt, si, tw,
+    us_search,
 };
 use crate::{
     index::{
@@ -986,6 +987,18 @@ impl Core {
             return Ok(regency);
         }
         let ignored = self.stated_country_ignored(query, &found);
+        if (found.display_name.is_empty()
+            || found.address_details.as_option().is_some_and(|d| {
+                d.road.is_empty()
+                    && d.county.is_empty()
+                    && !locality(Some(d))
+                    && (d.country_code == "us" || !found.good_match && d.state.is_empty())
+            }))
+            && let Some(state) = us_search::county_state(&self.index, query)
+        {
+            METRICS.tiers.with_label_values(&["degraded_region"]).inc();
+            return format_response(&self.index.render(&state, true));
+        }
         if (found.display_name.is_empty() || ignored)
             && let Some(degraded) = self.degraded(query)?
         {
@@ -3059,11 +3072,27 @@ impl Core {
             }
         }
         if let Some(chosen) = raw {
+            let details = chosen.found.address_details.as_option();
+            // A parser can label the state as the city after an unrecognized first part.
+            if address.len() == 3
+                && stated_country == "us"
+                && let Some((place, tail)) = query.split_once(',')
+                && let Some((region, nation)) = tail.split_once(',')
+                && country_named(nation) == stated_country
+                && names_agree(place, part(&address, "house"))
+                && names_agree(region, part(&address, "city"))
+                && details.is_some_and(|d| {
+                    d.road.is_empty() && !d.city.is_empty() && names_agree(region, &d.state)
+                })
+                && !chosen.named_by(place)
+                && let Some(found) = self.degraded(query)?
+            {
+                return Ok(found);
+            }
             let (explained, total) = chosen.explained(query, stated_address);
             // A place that names a few words of a long query is a guess: "Twin City Shopping
             // Centre, Burgersfort" is not Thuin. A street or house answer was checked against its
             // road.
-            let details = chosen.found.address_details.as_option();
             let named = ["city", "city_district", "suburb"]
                 .iter()
                 .any(|key| chosen.named_by(part(stated_address, key)));
