@@ -762,10 +762,12 @@ impl Index {
         let below = iso_by_item(&reference, "iso3166_2_lvl6");
         let mut iso = iso_by_item(&reference, "iso3166_2");
         iso.extend(&below);
-        let (mut places, own, history) = load_places(&dir.join("places.tsv"), &iso)?;
-        let (below_region, own): (Vec<_>, Vec<_>) = own
-            .into_iter()
-            .partition(|(_, code)| reference["iso3166_2_lvl6"].get(code).is_some());
+        let named = iso_by_name(&reference);
+        let (mut places, own, history) = load_places(&dir.join("places.tsv"), &iso, &named)?;
+        let (below_region, own): (Vec<_>, Vec<_>) = own.into_iter().partition(|(_, code)| {
+            reference["iso3166_2_lvl6"].get(code).is_some()
+                || reference["iso3166_2_lvl6_names"].get(code).is_some()
+        });
         {
             // counties containing a same-named neighbourhood, minus those with such a locality
             let mut hood_named: std::collections::HashSet<u32> = Default::default();

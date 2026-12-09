@@ -248,6 +248,10 @@ async fn main() -> Result<()> {
     };
     let iso3166_2 = refreshed("iso3166_2")?;
     let iso3166_2_lvl6 = refreshed("iso3166_2_lvl6")?;
+    // Matched by name where Overture's counties carry no Wikidata item; kept as written.
+    let iso3166_2_lvl6_names = existing.as_ref().map_or(Value::Null, |reference| {
+        reference["iso3166_2_lvl6_names"].clone()
+    });
     std::fs::create_dir_all(&out)?;
     std::fs::write(
         out.join("reference.json"),
@@ -257,6 +261,7 @@ async fn main() -> Result<()> {
             "region_countries": regions,
             "iso3166_2": iso3166_2,
             "iso3166_2_lvl6": iso3166_2_lvl6,
+            "iso3166_2_lvl6_names": iso3166_2_lvl6_names,
             "overrides": {},
             "alpha_ranges": categories.ranges(|c| categories.alpha(c)),
             "printable_ranges": categories.ranges(|c| categories.printable(c)),

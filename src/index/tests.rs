@@ -1193,7 +1193,7 @@ fn an_administrative_settlement_twin_needs_the_same_source_identity_and_geograph
         .collect();
     let path = std::env::temp_dir().join(format!("settlement-twins-{}.tsv", std::process::id()));
     std::fs::write(&path, text).unwrap();
-    let (places, _, _) = load_places(&path, &HashMap::new()).unwrap();
+    let (places, _, _) = load_places(&path, &HashMap::new(), &HashMap::new()).unwrap();
     std::fs::remove_file(path).unwrap();
     for (place, row) in places.iter().zip(rows) {
         assert_eq!(place.settlement_twin, row.4, "{row:?}");
@@ -1232,10 +1232,29 @@ fn subdivisions_are_named_by_the_item_in_the_last_column() {
         ),
     )
     .unwrap();
-    let (places, own, _) = load_places(&path, &iso).unwrap();
+    let (places, own, _) = load_places(&path, &iso, &HashMap::new()).unwrap();
     std::fs::remove_file(&path).unwrap();
     assert_eq!(places.len(), 2);
     assert_eq!(own, [(0, code.to_string())]);
+}
+
+#[test]
+fn counties_without_an_item_are_coded_by_country_and_name() {
+    let reference: Value = serde_json::from_str(include_str!("../../data/reference.json")).unwrap();
+    let named = iso_by_name(&reference);
+    assert_eq!(named[&("GB", "Kent")], "GB-KEN");
+    assert_eq!(named[&("GB", "Westminster")], "GB-WSM");
+    let path = std::env::temp_dir().join(format!("places-named-{}.tsv", std::process::id()));
+    std::fs::write(
+        &path,
+        "county\t\tGB\tGB-ENG\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\ten=Kent\t\n\
+         locality\ttown\tGB\tGB-ENG\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\t\t\n\
+         county\t\tUS\tUS-WA\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\t\t\n",
+    )
+    .unwrap();
+    let (_, own, _) = load_places(&path, &HashMap::new(), &named).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(own, [(0, "GB-KEN".to_string())]);
 }
 
 #[test]
