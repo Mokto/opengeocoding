@@ -53,7 +53,15 @@ impl Place {
     }
 
     pub(super) fn pairs(&self) -> impl Iterator<Item = (&str, &str)> {
-        self.names.split(SEP).filter_map(|p| p.split_once('='))
+        self.names
+            .split(SEP)
+            .filter_map(|p| p.split_once('='))
+            .flat_map(|(kind, name)| {
+                let short = (kind == "official_name")
+                    .then(|| name.strip_suffix(" Unified Government"))
+                    .flatten();
+                std::iter::once((kind, name)).chain(short.map(|n| ("short_name", n)))
+            })
     }
 
     pub(super) fn all_names(&self) -> impl Iterator<Item = &str> {
@@ -421,7 +429,8 @@ impl Index {
             .map(|p| p.population)
             .max()
             .unwrap_or(0);
-        let mut found: Vec<(bool, bool, bool, usize, u32)> = ids
+        let spelling = exact_key(text);
+        let mut found: Vec<_> = ids
             .into_iter()
             .map(|(rank, id)| {
                 let pl = &self.places[id as usize];
@@ -440,14 +449,16 @@ impl Index {
                 // also called Brasília, Yalova in Yalova Province).
                 let town = pl.subtype.as_ref() == "locality"
                     && (matches!(&*pl.class, "city" | "town") || pl.population >= 10_000)
+                    && pl.population >= largest;
+                let own_name = exact
+                    && (inside || town)
                     && [&*pl.primary, pl.name(true)]
                         .iter()
-                        .any(|n| exact_key(n) == exact_key(text))
-                    && pl.population >= largest;
+                        .any(|n| exact_key(n) == spelling);
                 let big = pl.subtype.as_ref() == "locality" && pl.population >= 500_000
-                    || town && area.is_some_and(|a| chain.contains(&a))
+                    || town && own_name && area.is_some_and(|a| chain.contains(&a))
                     || area_named && !matches!(&*pl.subtype, "locality" | "localadmin");
-                (!exact, !inside, !big, rank, id)
+                (!exact, !inside, !(inside && own_name), !big, rank, id)
             })
             .collect();
         found.sort();

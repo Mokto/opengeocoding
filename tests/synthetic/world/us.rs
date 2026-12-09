@@ -1036,6 +1036,18 @@ pub const PLACES: &[Place] = &[
         &[("en", "New York")],
     ),
     place!(
+        "us-ny-city",
+        "locality",
+        "city",
+        "US",
+        "US-NY",
+        510_000,
+        (-76.0, 43.0),
+        "us-ny",
+        "New York",
+        &[("en", "New York")],
+    ),
+    place!(
         "us-ny-queens",
         "locality",
         "city",
@@ -1165,7 +1177,22 @@ pub const PLACES: &[Place] = &[
         (-83.0, 32.0),
         "us-ga",
         "Arbor",
-        &[("en", "Arbor")]
+        &[
+            ("en", "Arbor"),
+            ("official_name", "Arbor-Delta County Unified Government")
+        ]
+    ),
+    place!(
+        "us-ga-lakeview",
+        "locality",
+        "city",
+        "US",
+        "US-GA",
+        510_000,
+        (-84.0, 33.0),
+        "us-ga",
+        "Lakeview",
+        &[("en", "Lakeview"), ("sk", "Arbor")]
     ),
     place!(
         "us-il",
@@ -1555,6 +1582,26 @@ pub fn cases() -> Vec<Case> {
     vec![
         case("United States-Texas-Paris", town("us-tx-paris", true)),
         case("United States-Georgia-Paris", Want::Abstain),
+        case("Arbor, GA", town("us-ga-arbor", true)),
+        case("Arbor, Georgia", town("us-ga-arbor", true)),
+        case("Arbor, Georgia, United States", town("us-ga-arbor", true)),
+        case("Arbor-Delta County, Georgia", town("us-ga-arbor", true)),
+        named(
+            "Unknownville, Georgia, United States",
+            "us",
+            "",
+            &["US-GA"],
+            false,
+        ),
+        named("Georgia", "ge", "", &[], true),
+        named(
+            "Foo Bar, New York, United States",
+            "us",
+            "",
+            &["US-NY"],
+            false,
+        ),
+        case("New York, United States", town("us-ny-city", true)),
         case(
             "102 Laurel Mtn Road, Ashford, United States",
             Want::At(house(street("Laurel Mtn Road"), "1"), 300.0, false),
