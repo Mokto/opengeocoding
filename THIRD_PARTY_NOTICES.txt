@@ -1242,7 +1242,7 @@ SOFTWARE.
 
 ========================================================================
 
-anyhow 1.0.104
+anyhow 1.0.105
 License: MIT OR Apache-2.0
 Repository: https://github.com/dtolnay/anyhow
                               Apache License
@@ -9335,28 +9335,28 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-codspeed 6.0.0
+codspeed 6.1.0
 License: MIT OR Apache-2.0
 Repository: https://github.com/CodSpeedHQ/codspeed-rust
 
 
 ========================================================================
 
-codspeed-divan-compat 6.0.0
+codspeed-divan-compat 6.1.0
 License: MIT OR Apache-2.0
 Repository: https://github.com/CodSpeedHQ/codspeed-rust
 
 
 ========================================================================
 
-codspeed-divan-compat-macros 6.0.0
+codspeed-divan-compat-macros 6.1.0
 License: MIT OR Apache-2.0
 Repository: https://github.com/CodSpeedHQ/codspeed-rust
 
 
 ========================================================================
 
-codspeed-divan-compat-walltime 6.0.0
+codspeed-divan-compat-walltime 6.1.0
 License: MIT OR Apache-2.0
 Repository: https://github.com/CodSpeedHQ/codspeed-rust
 
@@ -24592,7 +24592,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-hashbrown 0.17.1
+hashbrown 0.17.2
 License: MIT OR Apache-2.0
 Repository: https://github.com/rust-lang/hashbrown
                               Apache License
@@ -46700,7 +46700,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-regex 1.13.1
+regex 1.13.2
 License: MIT OR Apache-2.0
 Repository: https://github.com/rust-lang/regex
                               Apache License
@@ -46934,7 +46934,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-regex-automata 0.4.18
+regex-automata 0.4.19
 License: MIT OR Apache-2.0
 Repository: https://github.com/rust-lang/regex
                               Apache License
@@ -47402,7 +47402,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-regex-syntax 0.8.11
+regex-syntax 0.8.12
 License: MIT OR Apache-2.0
 Repository: https://github.com/rust-lang/regex
                               Apache License
@@ -52377,7 +52377,7 @@ DEALINGS IN THE SOFTWARE.
 
 ========================================================================
 
-sentry 0.49.5
+sentry 0.49.6
 License: MIT
 Repository: https://github.com/getsentry/sentry-rust
 MIT License
@@ -52405,7 +52405,7 @@ SOFTWARE.
 
 ========================================================================
 
-sentry-backtrace 0.49.5
+sentry-backtrace 0.49.6
 License: MIT
 Repository: https://github.com/getsentry/sentry-rust
 MIT License
@@ -52433,7 +52433,7 @@ SOFTWARE.
 
 ========================================================================
 
-sentry-contexts 0.49.5
+sentry-contexts 0.49.6
 License: MIT
 Repository: https://github.com/getsentry/sentry-rust
 MIT License
@@ -52461,7 +52461,7 @@ SOFTWARE.
 
 ========================================================================
 
-sentry-core 0.49.5
+sentry-core 0.49.6
 License: MIT
 Repository: https://github.com/getsentry/sentry-rust
 MIT License
@@ -52489,7 +52489,7 @@ SOFTWARE.
 
 ========================================================================
 
-sentry-panic 0.49.5
+sentry-panic 0.49.6
 License: MIT
 Repository: https://github.com/getsentry/sentry-rust
 MIT License
@@ -52517,7 +52517,7 @@ SOFTWARE.
 
 ========================================================================
 
-sentry-tracing 0.49.5
+sentry-tracing 0.49.6
 License: MIT
 Repository: https://github.com/getsentry/sentry-rust
 MIT License
@@ -52545,7 +52545,7 @@ SOFTWARE.
 
 ========================================================================
 
-sentry-types 0.49.5
+sentry-types 0.49.6
 License: MIT
 Repository: https://github.com/getsentry/sentry-rust
 MIT License
