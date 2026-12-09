@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.16.2](https://github.com/Mokto/opengeocoding/compare/v1.16.1...v1.16.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* find Brazilian houses written "N (ou M)", number-first roads and bairros the places lack ([#641](https://github.com/Mokto/opengeocoding/issues/641)) ([08d9d3a](https://github.com/Mokto/opengeocoding/commit/08d9d3a00d6ad6b0727a420c04a393a7f188b579))
+* give British counties, unitary authorities and boroughs their ISO 3166-2 code ([#642](https://github.com/Mokto/opengeocoding/issues/642)) ([22a1d70](https://github.com/Mokto/opengeocoding/commit/22a1d70d6afa94ddf831fc077f363671e11549b7))
+
 ## [1.16.1](https://github.com/Mokto/opengeocoding/compare/v1.16.0...v1.16.1) (2026-12-09)
 
 
