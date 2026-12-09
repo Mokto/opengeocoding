@@ -38,6 +38,20 @@ pub const PLACES: &[Place] = &[
         "Pedralva",
         &[("pt", "Pedralva")]
     ),
+    // a bairro of another town, as Goiânia's is: "Setor Central" after a street in Pedralva
+    // names no place of Pedralva
+    place!(
+        "br-setor-central",
+        "neighborhood",
+        "",
+        "BR",
+        "BR-PA",
+        0,
+        (-51.001, -3.001),
+        "br-santa-cruz-1",
+        "Setor Central",
+        &[("pt", "Setor Central")]
+    ),
     // Brazil's many towns and districts named Santa Cruz, all bigger than Aruba's
     place!(
         "br-santa-cruz-1",
@@ -169,7 +183,7 @@ pub const STREETS: &[Street] = &[
         cc: "BR",
         lon: -49.306,
         lat: -5.103,
-        numbers: &["SN (FRENTE DA PRAÇA)", "s/n", "9A"],
+        numbers: &["SN (FRENTE DA PRAÇA)", "s/n", "9A", "61 (ou 63)"],
     },
     Street {
         class: "residential",
@@ -181,6 +195,17 @@ pub const STREETS: &[Street] = &[
         lon: -49.307,
         lat: -5.104,
         numbers: &["55", "56", "57", "58", "59"],
+    },
+    Street {
+        class: "track",
+        length: 0.0,
+        name: "Ramal Boa Vista",
+        postcode: "68580-000",
+        city: "Pedralva",
+        cc: "BR",
+        lon: -49.32,
+        lat: -5.12,
+        numbers: &["21906"],
     },
 ];
 
@@ -272,7 +297,55 @@ fn a_repaired_suffix_does_not_move_an_explicit_house() {
     );
 }
 
+#[test]
+fn a_bairro_the_places_lack_and_a_general_cep_still_suggest_the_house() {
+    for (typed, road, number) in [
+        (
+            "Rua Alagoas 127, Setor Central, Pedralva, Brazil",
+            "Rua Alagoas",
+            "127",
+        ),
+        (
+            "RUA ALAGOAS, 127, SETOR CENTRAL, Pedralva - PA, Brazil",
+            "Rua Alagoas",
+            "127",
+        ),
+        (
+            "Rua das Acácias 57, Pedralva, 68580-000, Brazil",
+            "Rua das Acácias",
+            "57",
+        ),
+    ] {
+        let found = index().suggest(typed, 5, None, None, false);
+        assert!(!found.is_empty(), "{typed}");
+        assert_eq!(found[0].kind, "address", "{typed}");
+        assert!(
+            metres((found[0].x, found[0].y), house(street(road), number)) < 5.0,
+            "{typed}"
+        );
+    }
+    let found = index().suggest(
+        "Rua Alagoas 127, Setor Central, Brazil",
+        5,
+        None,
+        None,
+        false,
+    );
+    assert!(found.iter().all(|s| s.kind != "address"));
+}
+
 pub async fn check_repaired_houses(resolver: &opengeocoding::resolver::Resolver) {
+    // libpostal runs the road on past the comma into the bairro when the number comes first
+    let query = "127 Rua Alagoas, Bairro Novo, Pedralva, Brazil";
+    let got = resolver.resolve(query).await.unwrap();
+    assert!(got.good_match, "{query}: {got:?}");
+    let at = got.geo_coordinates.as_option().unwrap();
+    assert!(
+        metres(
+            (at.lon as f64, at.lat as f64),
+            house(street("Rua Alagoas"), "127")
+        ) < 5.0
+    );
     let road = street("Rua das Acácias");
     for number in ["55A", "55 A"] {
         let query = format!("Rua das Acácias, {number}, Pedralva - PA, Brazil");
@@ -357,6 +430,30 @@ fn a_thousands_dot_is_read_and_a_missing_number_leaves_the_street() {
     let found = index().suggest("Rua Alagoas, 999", 5, Some("br"), None, false);
     assert_eq!(found[0].kind, "street");
     assert!(found[0].display_name.starts_with("Rua Alagoas"));
+}
+
+#[test]
+fn both_numbers_of_a_merged_register_point_are_houses() {
+    let at = house(street("Rua das Pedras"), "61 (ou 63)");
+    for number in ["61", "63"] {
+        let typed = format!("Rua das Pedras, {number}, Pedralva - PA");
+        let found = index().suggest(&typed, 5, Some("br"), None, false);
+        assert_eq!(found[0].kind, "address", "{typed}");
+        assert!(metres((found[0].x, found[0].y), at) < 5.0, "{typed}");
+    }
+}
+
+#[test]
+fn a_rural_number_of_five_digits_is_a_house() {
+    let typed = "RAMAL BOA VISTA, 21906, Pedralva - PA, Brazil";
+    let found = index().suggest(typed, 5, None, None, false);
+    assert_eq!(found[0].kind, "address", "{typed}");
+    assert!(
+        metres(
+            (found[0].x, found[0].y),
+            house(street("Ramal Boa Vista"), "21906")
+        ) < 5.0
+    );
 }
 
 #[test]

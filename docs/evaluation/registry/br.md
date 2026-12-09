@@ -89,6 +89,8 @@ The register names streets by type ("RUA", "ESTRADA", "SITIO", "POVOADO") rather
 
 In Overture `2026-11-18.0`, the `br/es/statewide` layer carries 132,457 Espírito Santo records with a number like `SN (FRENTE …)`. `SN` means *sem número*; the text in parentheses describes the site, not its civic number. The builder keeps the street and CEP but does not publish these records as houses.
 
+The statewide exports also merge two register addresses at one point into one number written `70 (ou 80)` ("or"): 494,226 of Overture's 89.9 million Brazilian rows, with no other number shape besides plain digits and the *sem número* forms. The 2022 register lists both numbers at that point as separate addresses (Rua Afonso Claudio 70 and 80 in Espírito Santo share coordinates). The builder indexes both numbers at the point; before, the whole text was one number no search typed.
+
 Numbered records have a separate upstream problem: the [Espírito Santo export used by OpenAddresses](https://github.com/openaddresses/openaddresses/blob/master/sources/br/es/statewide.json) can drop the CNEFE modifier. Comparing level 1–2 points by street, CEP and float32 coordinates found 14,967 distinct one-letter-modified number/point records exported only as the bare number, with no bare-number census record at that same point. These are source records, not a count of lost houses. Overture also carries both `10` and `10` with modifier `2` from Rua Durval Vieira as `10` with no unit, at points about 350 m apart. Numeric modifiers are not covered by the letter-suffix repair below.
 
 ### Repair the statewide exports
@@ -122,8 +124,18 @@ Overall 302/316 pass; 6 are too coarse and 8 near misses, with no critical resul
 
 - **Locality and CEP (7, parsing or matching):** the `full` forms of RUA URACU 3 (Rio Branco), RAMAL 6 VICINAL 7, SITIO SERRA DO COITE 5, FAZENDA RANCHO ALEGRE 7, RAMAL DOS BURITIS 5, RUA JOAO PAULO I 15 and LUGAREJO ROCADO 8 answer the CEP's centre, up to 29 km away, though Overture has each house at the register point and every `short` form passes. The bairro or rural locality between number and municipality loses the house, as Italy's *frazioni* did. Since the municipality before a CEP is read without its state, RAMAL 6 VICINAL 7, SITIO SERRA DO COITE 5, RAMAL DOS BURITIS 5 and RUA JOAO PAULO I 15 pass on the builder `17bc2fab0087eddb` index.
 - **Number without its modifier (4, index data):** RUA DURVAL VIEIRA 10 (Jaguaré) and ESTRADA ESTRELA DALVA 15 (Santa Rita do Novo Destino) answer, 177 m and 2.6 km away, the register's "10" with modifier "2" and its "15 KM", which the OpenAddresses copy lists as plain "10" and "15".
-- **No such house (2, index data):** Overture has no RUA NOSSA SENHORA DO ROSARIO 1593 in Fazenda Rio Grande, so both forms answer the street, 151 m away.
+- **Merged numbers (2, index data, fixed since):** Overture has RUA NOSSA SENHORA DO ROSARIO 1593 in Fazenda Rio Grande only as `1593 (ou 1601)`, so both forms answered the street, 151 m away, until the builder read both numbers.
 - **Brasília (1, matching):** "EDF QNM 19 CONJUNTO G, 45, Brasília - DF" answers Brasília though the raw search's first candidate is the house; the `full` form, which names CEILANDIA, passes.
+
+### Brazil-only index, builder `4cd6dc11780a18a0`
+
+A Brazil-bounded index from Overture `2026-11-18.0`, Geofabrik's Brazil extract of 2026-12-09, the 27 CNEFE archives and GeoNames' Brazilian postcodes, built once with the earlier builder and once with this one, scored the 437 Brazilian cases of the gold suite (this corpus, OpenStreetMap address nodes, places and landmarks). SearchAddress went from 410 to 415, SuggestAddress from 411 to 430 and ReverseGeocode from 385 to 387, with no case newly failing:
+
+- both numbers of a merged `N (ou M)` record (above);
+- a number written before a Portuguese street type when libpostal runs the road on past the comma into the bairro ("02 Rua Santa Maria, Bairro Santa Maria, Godofredo Viana"): the address is parsed with the number after the road;
+- SuggestAddress skips a bairro the places do not hold ("Setor Central", "Distrito Comercial", "Bairro Santa Maria") when a municipality or CEP follows, reads a rural five-digit number in its own comma part ("RIO ACARA, 21906"), and lets a house whose CEP shares the typed CEP's first five digits answer it ("36240-000" for a house filed under "36240-057").
+
+SearchAddress still answers the CEP when the typed CEP and the house's disagree (Rua Treze de Maio 387, Santos Dumont, `36240-000` against `36240-057`; Rua Joinville 3670, `83020-000` against `83005-550`); the expected CEP comes from the OpenStreetMap node, so answering the house with its own CEP would score a wrong component.
 
 These are diagnostic results on a local index, not a CI gold run. The documented fresh-service grpcurl SearchAddress hang reproduced as a known failure. Human review of the source points is pending.
 
