@@ -67,9 +67,16 @@ impl Index {
                         if m <= radius_m {
                             let number = String::from_utf8_lossy(number);
                             // Street ids survive rebuilds; equal keys keep the stable sort's scan order.
+                            let order = super::country::cz_sk::reverse_order;
                             let rank = found.partition_point(|p| {
                                 p.0.total_cmp(&(m + slack))
-                                    .then_with(|| (p.1, p.3.as_str()).cmp(&(sid, number.as_ref())))
+                                    .then_with(|| {
+                                        (p.1, order(&p.3), p.3.as_str()).cmp(&(
+                                            sid,
+                                            order(&number),
+                                            number.as_ref(),
+                                        ))
+                                    })
                                     .is_le()
                             });
                             if rank < size {

@@ -109,7 +109,22 @@ pub const AREAS: &[(&str, &str, bool, bool, f64, f64, f64)] = &[
     ("cz-horni-lhota", "localadmin", true, true, 17.4, 49.5, 0.2),
 ];
 
+/// The street written as Overture writes ČÚZK's houses: the descriptive number in `number`, the
+/// orientation number in `unit` ("1033" and "16a" for house 1033/16a).
+pub const UNIT_ROAD: &str = "Jaselská";
+
 pub const STREETS: &[Street] = &[
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: UNIT_ROAD,
+        postcode: "602 00",
+        city: "Brno",
+        cc: "CZ",
+        lon: 16.6,
+        lat: 49.199,
+        numbers: &["1033/16a", "1033/16b", "1040/31"],
+    },
     // Czech houses keyed by descriptive and orientation number together ("1213/5"), by the
     // descriptive number alone, and an evidential number with its mark
     Street {
@@ -169,20 +184,60 @@ pub fn cases() -> Vec<Case> {
             "Roštýnská č.ev. 1057, 58901 Třešť, Czechia",
             at_house("Roštýnská", "č.ev. 1057"),
         ),
+        case(
+            "Jaselská 1033/16a, 60200 Brno, Czechia",
+            at_house(UNIT_ROAD, "1033/16a"),
+        ),
+        case(
+            "Jaselská 16b, 60200 Brno, Czechia",
+            at_house(UNIT_ROAD, "1033/16b"),
+        ),
+        case(
+            "Jaselská 1040/31, 60200 Brno, Czechia",
+            at_house(UNIT_ROAD, "1040/31"),
+        ),
+        case(
+            "Jaselská č.p. 1040, 60200 Brno, Czechia",
+            at_house(UNIT_ROAD, "1040/31"),
+        ),
     ]
 }
 
 #[test]
 fn czech_houses_are_suggested_by_either_number_or_its_mark() {
-    for (typed, number) in [
-        ("Roštýnská 5, 58901 Třešť, Czechia", "1213/5"),
-        ("Roštýnská č.p. 1213, 58901 Třešť, Czechia", "1213"),
-        ("Roštýnská č.ev. 1057, 58901 Třešť, Czechia", "č.ev. 1057"),
+    for (road, typed, number) in [
+        ("Roštýnská", "Roštýnská 5, 58901 Třešť, Czechia", "1213/5"),
+        (
+            "Roštýnská",
+            "Roštýnská č.p. 1213, 58901 Třešť, Czechia",
+            "1213",
+        ),
+        (
+            "Roštýnská",
+            "Roštýnská č.ev. 1057, 58901 Třešť, Czechia",
+            "č.ev. 1057",
+        ),
+        (
+            UNIT_ROAD,
+            "Jaselská 1033/16a, 60200 Brno, Czechia",
+            "1033/16a",
+        ),
+        (UNIT_ROAD, "Jaselská 16b, 60200 Brno, Czechia", "1033/16b"),
+        (UNIT_ROAD, "Jaselská 31, 60200 Brno, Czechia", "1040/31"),
+        (
+            UNIT_ROAD,
+            "Jaselská č.p. 1040, 60200 Brno, Czechia",
+            "1040/31",
+        ),
     ] {
         let found = index().suggest(typed, 5, None, None, false);
         assert!(!found.is_empty(), "{typed}");
-        assert_eq!(found[0].kind, "address", "{typed}");
-        let want = house(street("Roštýnská"), number);
+        assert_eq!(
+            found[0].kind, "address",
+            "{typed}: {}",
+            found[0].display_name
+        );
+        let want = house(street(road), number);
         assert!(metres((found[0].x, found[0].y), want) < 5.0, "{typed}");
         let retrieved = index().retrieve_suggestion(&found[0].retrieval_id);
         assert!(retrieved.is_some(), "{typed}");
@@ -194,6 +249,13 @@ fn czech_houses_are_suggested_by_either_number_or_its_mark() {
             .iter()
             .all(|s| s.kind != "address")
     );
+}
+
+#[test]
+fn a_dual_numbered_house_is_reversed_to_both_numbers() {
+    let (lon, lat) = house(street(UNIT_ROAD), "1040/31");
+    let found = index().reverse_search(lat, lon, 2.0, 1);
+    assert_eq!(found[0].1["address"]["house_number"], "1040/31");
 }
 
 #[test]

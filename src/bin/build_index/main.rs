@@ -1785,6 +1785,20 @@ fn numbers_with_unit<'a>(
     {
         return Some(Cow::Owned(format!("{}/{exponent}", number.trim())));
     }
+    // ČÚZK's rows put a Czech house's orientation number, with its letter, in the unit: "1062"
+    // with "16b" is house 1062/16b, which an address also names by the descriptive 1062 alone.
+    if cc == *b"CZ"
+        && let Some(orientation) = unit.map(str::trim).filter(|u| {
+            let digits = u.trim_end_matches(|c: char| c.is_ascii_alphabetic());
+            !digits.is_empty()
+                && u.len() - digits.len() <= 1
+                && digits.bytes().all(|b| b.is_ascii_digit())
+        })
+        && !number.trim().is_empty()
+        && number.trim().bytes().all(|b| b.is_ascii_digit())
+    {
+        return Some(Cow::Owned(format!("{0}/{orientation};{0}", number.trim())));
+    }
     // CartoCiudad's extension (47 B, 12 BIS) is Overture's unit: part of the house number, as
     // an address writes it ("47B"). The bare 47 stands for the building only where the source
     // has no house 47 of its own (`BARE`). The Icelandic and Faroese registers put one-letter
@@ -3195,6 +3209,14 @@ mod tests {
             (*b"TW", Some("12"), Some("之"), Some("12")),
             (*b"TW", Some(""), Some("之1號"), Some("")),
             (*b"JP", Some("10"), Some("之26號"), Some("10")),
+            (*b"CZ", Some("1062"), Some("16b"), Some("1062/16b;1062")),
+            (*b"CZ", Some("846"), Some(" 1 "), Some("846/1;846")),
+            (*b"CZ", Some("846"), Some(""), Some("846")),
+            (*b"CZ", Some("846"), None, Some("846")),
+            (*b"CZ", Some("846"), Some("1ab"), Some("846")),
+            (*b"CZ", Some("846"), Some("a"), Some("846")),
+            (*b"CZ", Some("846/1"), Some("2"), Some("846/1")),
+            (*b"SK", Some("778"), Some("15"), Some("778")),
         ] {
             assert_eq!(numbers_with_unit(cc, number, unit).as_deref(), expected);
         }

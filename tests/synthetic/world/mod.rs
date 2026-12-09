@@ -830,6 +830,10 @@ pub fn write_release(dir: &Path) {
             "TW" => n
                 .split_once('之')
                 .map(|(number, sub)| (format!("之{sub}號"), number)),
+            "CZ" => n
+                .split_once('/')
+                .filter(|_| s.name == cz::UNIT_ROAD)
+                .map(|(number, orientation)| (orientation.to_string(), number)),
             _ => n
                 .split_once('/')
                 .filter(|_| s.name == SPLIT_UNIT_ROAD)

@@ -44,6 +44,12 @@ pub(crate) fn number_len(n: &str) -> usize {
     n.strip_prefix("č.ev. ").unwrap_or(n).len()
 }
 
+/// Orders the houses ReverseGeocode finds at one point: a "descriptive/orientation" house
+/// ("425/65") before the "425" that names its building by the descriptive number alone.
+pub(crate) fn reverse_order(n: &str) -> (&str, bool) {
+    n.split_once('/').map_or((n, true), |(d, _)| (d, false))
+}
+
 impl Index {
     /// The one "descriptive/orientation" house ("1213/5") of `streets` whose orientation number
     /// is `n`: Czech and Slovak data key a house by both, and a street's orientation number alone
