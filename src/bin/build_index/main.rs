@@ -1881,17 +1881,18 @@ fn mlit_area(b: &RecordBatch, row: usize, cc: [u8; 2]) -> Option<(&'static str, 
     ))
 }
 
-fn pass_addresses(dir: &Path, shared: &Shared, cnefe: Option<&cnefe::Repairs>) -> u64 {
+/// The Overture rows CNEFE ranked last, and those it gave a suffix.
+fn pass_addresses(dir: &Path, shared: &Shared, cnefe: Option<&cnefe::Repairs>) -> [u64; 2] {
     let tasks = tasks(dir);
     let done = progress::Progress::items(
         "overture addresses".into(),
         tasks.len() as u64,
         "row groups",
     );
-    let total = AtomicU64::new(0);
+    let total = [AtomicU64::new(0), AtomicU64::new(0)];
     tasks.par_iter().for_each(|t| {
         let mut sink = Sink::new(shared);
-        let mut repaired = 0;
+        let mut repaired = [0; 2];
         for b in read(
             t,
             &[
@@ -1972,8 +1973,14 @@ fn pass_addresses(dir: &Path, shared: &Shared, cnefe: Option<&cnefe::Repairs>) -
                 } else {
                     None
                 };
-                repaired += u64::from(fixed.is_some());
-                let number = fixed.or(number);
+                let suffixed = match fixed {
+                    Some(cnefe::Fix::Suffix(letter)) => {
+                        number.map(|n| format!("{n}{}", letter as char))
+                    }
+                    _ => None,
+                };
+                repaired[usize::from(suffixed.is_some())] += u64::from(fixed.is_some());
+                let number = suffixed.as_deref().or(number);
                 let civic = number.and_then(float_civic);
                 let numbers = numbers_with_unit(c, civic.as_deref().or(number), unit);
                 sink.add_with_number_rank(
@@ -1995,11 +2002,11 @@ fn pass_addresses(dir: &Path, shared: &Shared, cnefe: Option<&cnefe::Repairs>) -
             }
         }
         done.add(1);
-        if repaired != 0 {
-            total.fetch_add(repaired, Relaxed);
+        for (total, n) in total.iter().zip(repaired) {
+            total.fetch_add(n, Relaxed);
         }
     });
-    total.into_inner()
+    total.map(AtomicU64::into_inner)
 }
 
 /// A Latvian address of the State Address Register as OpenAddresses' `lv/countrywide` gives
@@ -2555,7 +2562,7 @@ fn build(args: &[String]) {
     let (pending, lot_metadata) = korea_lots::read(source).expect("Korean licensing lots");
     *shared.korea_lots.lock().unwrap() = pending;
     progress::phase("Parse addresses");
-    let repaired = pass_addresses(
+    let [ranked, suffixed] = pass_addresses(
         &dir.join("address"),
         &shared,
         cnefe.as_ref().map(|(r, _)| r),
@@ -2564,7 +2571,7 @@ fn build(args: &[String]) {
         std::fs::write(
             Path::new(out).join("BRAZIL-CNEFE-NOTICE.txt"),
             format!(
-                "{}\n{capture}Overture rows corrected: {repaired}\n",
+                "{}\n{capture}Overture rows corrected: {suffixed}\nOverture rows ranked after an unmodified number: {ranked}\n",
                 cnefe::CREDIT
             ),
         )
