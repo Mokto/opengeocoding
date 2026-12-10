@@ -317,13 +317,29 @@ pub const AREAS: &[(&str, &str, bool, bool, f64, f64, f64)] = &[
     ("ro-b-sector-5", "locality", true, true, 26.08, 44.4, 0.02),
     ("ro-b-sector-6", "locality", true, true, 26.03, 44.44, 0.02),
     ("ro-cj", "region", true, true, 23.6, 46.8, 0.3),
-    ("ro-cj-cluj-napoca-mun", "county", true, true, 23.59, 46.77, 0.05),
+    (
+        "ro-cj-cluj-napoca-mun",
+        "county",
+        true,
+        true,
+        23.59,
+        46.77,
+        0.05,
+    ),
     ("ro-gj", "region", true, true, 23.4, 45.0, 0.3),
     ("ro-gj-hurezani", "county", true, true, 23.65, 44.8, 0.04),
     ("ro-gj-licurici", "county", true, true, 23.55, 44.9, 0.04),
     ("ro-hr", "region", true, true, 25.7, 46.4, 0.3),
     ("ro-hr-sanmartin", "county", true, true, 25.94, 46.27, 0.04),
-    ("ro-hr-vlahita-oras", "county", true, true, 25.53, 46.35, 0.04),
+    (
+        "ro-hr-vlahita-oras",
+        "county",
+        true,
+        true,
+        25.53,
+        46.35,
+        0.04,
+    ),
     ("ro-bh", "region", true, true, 22.0, 47.0, 0.3),
     ("ro-bh-sanmartin", "county", true, true, 21.97, 47.0, 0.04),
 ];
@@ -435,13 +451,15 @@ fn nth_house(name: &str, nth: usize, number: &str) -> Want {
 }
 
 pub fn cases() -> Vec<Case> {
-    const NR: &str = "parse: libpostal keeps \"nr.\" in the house number, and the resolver drops the house";
+    const NR: &str =
+        "parse: libpostal keeps \"nr.\" in the house number, and the resolver drops the house";
     const BD: &str = "index: \"Bd.\" folds to blvd, the map's \"Bulevardul\" does not";
     const JUD: &str = "parse: libpostal reads \"jud.\"/\"județul\" into the town";
     const UNITS: &str = "parse: libpostal reads \"bl. 1\" into the house number";
     const LABELS: &str = "parse: libpostal reads the com./sat/oraș/mun. labels into names";
     const MISSING: &str = "resolver: a number the street lacks falls back to the city's point in another sector, not the street";
-    const COUNTY: &str = "resolver: with no country stated, Bihor's Strada Principală outranks the stated Harghita";
+    const COUNTY: &str =
+        "resolver: with no country stated, Bihor's Strada Principală outranks the stated Harghita";
     let hurezani = town("ro-gj-hurezani", true);
     let unnumbered = |name: &str| Want::At(house(street(name), "47"), 300.0, false);
     vec![
@@ -574,12 +592,20 @@ pub fn cases() -> Vec<Case> {
         // the stated county holds, even where only another county's commune has the street
         failing(
             "Strada Principală 120, Sânmartin, Harghita",
-            Want::At((place("ro-hr-sanmartin").lon, place("ro-hr-sanmartin").lat), 1000.0, false),
+            Want::At(
+                (place("ro-hr-sanmartin").lon, place("ro-hr-sanmartin").lat),
+                1000.0,
+                false,
+            ),
             COUNTY,
         ),
         case(
             "Strada Principală 120, Sânmartin, Harghita, Romania",
-            Want::At((place("ro-hr-sanmartin").lon, place("ro-hr-sanmartin").lat), 1000.0, false),
+            Want::At(
+                (place("ro-hr-sanmartin").lon, place("ro-hr-sanmartin").lat),
+                1000.0,
+                false,
+            ),
         ),
     ]
 }
