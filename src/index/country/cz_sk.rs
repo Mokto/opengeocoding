@@ -44,6 +44,17 @@ pub(crate) fn number_len(n: &str) -> usize {
     n.strip_prefix("č.ev. ").unwrap_or(n).len()
 }
 
+/// Orders the houses ReverseGeocode finds at one point of a Czech or Slovak street: a
+/// "descriptive/orientation" house ("425/65") before the "425" that names its building by the
+/// descriptive number alone. Elsewhere "78" stays before "78/a" and "2" before "2/2".
+pub(crate) fn reverse_order(cz_sk: bool, n: &str) -> (&str, bool) {
+    match n.split_once('/') {
+        Some((d, _)) if cz_sk => (d, false),
+        _ if cz_sk => (n, true),
+        _ => ("", false),
+    }
+}
+
 impl Index {
     /// The one "descriptive/orientation" house ("1213/5") of `streets` whose orientation number
     /// is `n`: Czech and Slovak data key a house by both, and a street's orientation number alone
@@ -116,5 +127,18 @@ mod tests {
             marked(&[("road", "main street"), ("house_number", "12")]),
             ["road=main street", "house_number=12"]
         );
+    }
+
+    #[test]
+    fn only_czech_and_slovak_streets_put_a_dual_number_before_its_bare_one() {
+        fn first<'a>(cz_sk: bool, a: &'a str, b: &'a str) -> &'a str {
+            let mut v = [a, b];
+            v.sort_by_key(|n| (reverse_order(cz_sk, n), *n));
+            v[0]
+        }
+        assert_eq!(first(true, "425", "425/65"), "425/65");
+        assert_eq!(first(true, "425/65", "425"), "425/65");
+        assert_eq!(first(false, "78/a", "78"), "78");
+        assert_eq!(first(false, "2/2", "2"), "2");
     }
 }

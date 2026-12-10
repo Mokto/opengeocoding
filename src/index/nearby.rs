@@ -61,15 +61,26 @@ impl Index {
                 let (segment, doc) = reverse::unpack_doc(packed);
                 let a = DocAddress::new(segment, doc);
                 let sid = self.fast(a, "id") as u32;
+                let cz_sk = self
+                    .places
+                    .get(self.fast(a, "place") as usize)
+                    .is_some_and(|p| matches!(&*p.cc, "cz" | "sk"));
                 for (far, slack) in [(false, 0.0), (true, FAR_COPY_SLACK_M)] {
                     self.each_house(sid, far, |number, x, y, own| {
                         let m = meters(x, y);
                         if m <= radius_m {
                             let number = String::from_utf8_lossy(number);
                             // Street ids survive rebuilds; equal keys keep the stable sort's scan order.
+                            let order = super::country::cz_sk::reverse_order;
                             let rank = found.partition_point(|p| {
                                 p.0.total_cmp(&(m + slack))
-                                    .then_with(|| (p.1, p.3.as_str()).cmp(&(sid, number.as_ref())))
+                                    .then_with(|| {
+                                        (p.1, order(cz_sk, &p.3), p.3.as_str()).cmp(&(
+                                            sid,
+                                            order(cz_sk, &number),
+                                            number.as_ref(),
+                                        ))
+                                    })
                                     .is_le()
                             });
                             if rank < size {
