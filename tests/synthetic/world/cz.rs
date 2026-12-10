@@ -232,11 +232,7 @@ fn czech_houses_are_suggested_by_either_number_or_its_mark() {
     ] {
         let found = index().suggest(typed, 5, None, None, false);
         assert!(!found.is_empty(), "{typed}");
-        assert_eq!(
-            found[0].kind, "address",
-            "{typed}: {}",
-            found[0].display_name
-        );
+        assert_eq!(found[0].kind, "address", "{typed}");
         let want = house(street(road), number);
         assert!(metres((found[0].x, found[0].y), want) < 5.0, "{typed}");
         let retrieved = index().retrieve_suggestion(&found[0].retrieval_id);
