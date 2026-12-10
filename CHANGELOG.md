@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.16.3](https://github.com/Mokto/opengeocoding/compare/v1.16.2...v1.16.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* find Czech houses whose orientation number Overture writes in the unit ([#651](https://github.com/Mokto/opengeocoding/issues/651)) ([457d750](https://github.com/Mokto/opengeocoding/commit/457d750666c4c65c91f0c9f449ea8c3107697e78))
+* find Czech houses whose orientation number Overture writes in the unit ([#651](https://github.com/Mokto/opengeocoding/issues/651)) ([d9d2203](https://github.com/Mokto/opengeocoding/commit/d9d2203583985a53faab3f2cac9cbc5628ab06f0))
+* keep a stated region when no country is stated ([#648](https://github.com/Mokto/opengeocoding/issues/648)) ([f40fa73](https://github.com/Mokto/opengeocoding/commit/f40fa7365cfb671dfd3e71eda410e6599ab863c4))
+* rank Brazilian numbers the register qualifies after the plain number ([#650](https://github.com/Mokto/opengeocoding/issues/650)) ([36ed1cb](https://github.com/Mokto/opengeocoding/commit/36ed1cb117f4ec27935c08642fb0bfb17d1289ac))
+* read Romanian addresses written with their labels ([#647](https://github.com/Mokto/opengeocoding/issues/647)) ([e5a9695](https://github.com/Mokto/opengeocoding/commit/e5a9695d234efc6b2b84f25d29127b2a1fc16690))
+
 ## [1.16.2](https://github.com/Mokto/opengeocoding/compare/v1.16.1...v1.16.2) (2026-12-09)
 
 
