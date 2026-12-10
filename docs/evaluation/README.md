@@ -60,6 +60,7 @@ Queries built by joining street, postcode, town, region and country with ", " re
 - A postcode the index tags with the stated country but sites in another ("28007" of Spain, placed in Niger) does not veto the stated town. A postcode in a different region does not outweigh the stated town in the stated region when that town is a candidate ("Multan, 66000, Punjab").
 - A town the whole parse already split out stays the town when the unsplit street part also contains it ("Kutztown Rd. Temple"). A leading two-letter region code is tried after the place ("NJ, WILLIAMSTOWN").
 - The Gaza Strip and the West Bank answer as Palestine: the index has no PS country, and files each as a country of its own.
+- With no country stated, a stated region is read in each candidate's own country: "Strada Principală 120, Sânmartin, Harghita" is not the street of Sânmartin in Bihor, and answers Sânmartin in Harghita (goodMatch false), as it already did with "Romania" written. No gold case changed on the local index; the synthetic Romania checks it (`tests/synthetic/world/ro.rs`).
 
 `us-fl-gainesville` now resolves through the bounded `<country>-<ISO subdivision suffix>-<settlement>` syntax: both codes must exist in the index, the whole settlement name must match an indexed name, and its ancestor chain must contain that subdivision. Unknown subdivisions, contradictory geography and partial settlement names cannot fall through to a looser interpretation. This does not interpret arbitrary producer identifiers. Its verified `known_failure` label is removed. `Flemish` (a demonym) stays empty rather than introducing an open-ended adjective list (`Flemish Region` answers). `stadt oldenburg` and `9e arrondissement de paris` remain labelled failures: they answer with a country (`Stadt Oldenburg, Germany`, `9e arrondissement de paris, france`), and fail only because a bare name answers on an exact name match and these are exact after dropping `stadt` or after the index's own `9th Arrondissement`. Neither is changed here.
 
@@ -117,6 +118,30 @@ target/release/evaluate build-gold --seeds tests/gold.id-districts.seeds.jsonl -
 ```
 
 On the local world index (builder `fa7e87e136675d09`), SearchAddress passes 401 of the 600 on `main` at `5362267` and 407 once a district answer is no longer swapped for a namesake settlement outside the stated regency (four far misses fixed: Sawang, Singajaya, Cibiuk, Bojongsari). The index holds 2,154 Overture localadmin places in Indonesia, about a third of BPS's districts; a district without one is answered by a locality of its name, when there is one.
+
+### Romanian communes, towns and villages
+
+`tests/gold.ro-places.jsonl` checks Romanian communes, towns (orașe and municipii) and villages written as Romanian addresses write them: with their labels and diacritics (`Comuna Hurezani, județul Gorj`, `Sat Totea de Hurezani, Comuna Hurezani, Județul Gorj`), with the short labels and the cedilla letters older keyboards type (`com. Bărbăteşti, jud. Gorj`), without diacritics (`Comuna Barbatesti, judetul Gorj`) and in English (`Hurezani, Gorj County, Romania`) when no other SIRUTA name of the county is the place's. It has 946 queries for 80 communes, 40 towns and 120 villages, each expecting the place (level `locality`) and goodMatch true; a commune's or town's tolerance is twice the radius of a circle of its area (3 to 15 km), a village's 3 km. Each case is tagged with its form (`form:labelled`, `form:short`, `form:ascii`, `form:english`).
+
+`tests/ro-places/sample-places.py` picks them from Wikidata (CC0): items with a SIRUTA code (P843), one point, one Romanian label and one parent. A place is eligible only when INS's SIRUTA register ([data.gov.ro](https://data.gov.ro/dataset/siruta_s1-2026), first half of 2026, CC BY 4.0) has that code with the same name and the parent's code as its superior unit, and the Wikidata point lies inside ANCPI's boundary of its administrative unit ([data.gov.ro](https://data.gov.ro/dataset/unitati-administrativ-teritoriale-27-07-2020), July 2020, CC BY 4.0): its own for a commune or town, its commune's or town's for a village. In December 2026, 2,836 communes, 304 towns and 9,930 villages were eligible; 124 Wikidata points lay outside their unit and 15 names differed from SIRUTA. Bucharest, which has sectors instead of communes, is left out. `tests/ro-places/manifest.json` records both files' SHA-256 and the SPARQL response's.
+
+```sh
+python3 tests/ro-places/sample-places.py --siruta SOURCE/siruta_s1_2026.csv \
+  --boundaries SOURCE/administrativeunit_3rdorder.kmz --cache SOURCE/wikidata.json
+target/release/evaluate build-gold --seeds tests/gold.ro-places.seeds.jsonl --out tests/gold.ro-places.jsonl
+```
+
+On the local world index (builder `8db6cb726aab01df`, older than `main`'s), SearchAddress on `main` at `532f7bf` passes 223 of the 946: 223 of the 226 English queries and none of the 720 Romanian ones. The labelled forms abstain or fall back to the county seat; `jud.` is read as Jud, North Dakota (12 wrong-country answers).
+
+| Cohort | Labelled | Short | ASCII | English |
+|---|---:|---:|---:|---:|
+| commune | 0/80 | 0/80 | 0/80 | 73/75 |
+| town | 0/40 | 0/40 | 0/40 | 39/39 |
+| village | 0/120 | 0/120 | 0/120 | 111/112 |
+
+With the Romanian labels read (`src/index/country/ro.rs`), the same index passes 922 of the 946: 233 of 240 in each Romanian form and 223 of 226 English ones (communes 301/315, towns 159/159, villages 462/472). A labelled commune or village is looked up under its county and commune; one the index lacks answers its commune, or the county when the commune is missing or named twice there (Stoenești in Giurgiu), with goodMatch false. Across the rest of the gold suite no other answer changes.
+
+Limitations: the corpus checks places, not streets or houses. Wikidata's points are vetted against ANCPI's 2020 unit boundaries, not surveyed; a village's point is only known to be inside its commune. The Romanian GLEIF records in the pinned Golden Copy give no more cases than the two in `tests/gold.gleif.jsonl`: 9 addresses are shared by three or more entities, and 7 of those are in Bucharest, whose name the settlement query only finds as a village in Suceava.
 
 ### GLEIF addresses at town level
 

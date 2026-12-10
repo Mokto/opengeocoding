@@ -1,0 +1,39 @@
+{
+  "boundaries": {
+    "file": "administrativeunit_3rdorder.kmz",
+    "sha256": "71ebd3228b5c82a56520bad091a8396d8e8755a8c03c53b7cbaba220eed349c4",
+    "units": 3186
+  },
+  "counts": {
+    "commune": 80,
+    "town": 40,
+    "village": 120
+  },
+  "seed": "ro-places-2026-12",
+  "siruta": {
+    "file": "siruta_s1_2026.csv",
+    "rows": 16978,
+    "sha256": "f443e49af2f9c9dce8ea515ae53090a18fb476547466b6cd804051424eaf72c6"
+  },
+  "wikidata": {
+    "eligible": {
+      "commune": 2836,
+      "town": 304,
+      "village": 9930
+    },
+    "items": 16964,
+    "query": "SELECT ?item ?code ?point ?label ?parent WHERE {\n  ?item wdt:P843 ?code .\n  OPTIONAL { ?item wdt:P625 ?point }\n  OPTIONAL { ?item wdt:P131 ?parent }\n  OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = \"ro\") }\n  FILTER NOT EXISTS { ?item wdt:P576 [] }\n}",
+    "rejected": {
+      "ambiguous": 53,
+      "name_differs": 15,
+      "no_boundary": 0,
+      "no_siruta": 0,
+      "not_sampled": 3701,
+      "odd_label": 0,
+      "outside_boundary": 124,
+      "parent_differs": 1
+    },
+    "response_sha256": "df967ec9aeda5ecfbf5d65454b1bbca812f4dd41589025d008b38b18110edd2a",
+    "selected": 240
+  }
+}

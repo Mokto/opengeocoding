@@ -15,7 +15,9 @@ COD_UF;CEP;NUM_ENDERECO;NOM_TIPO_SEGLOGR;NOM_TITULO_SEGLOGR;NOM_SEGLOGR;DSC_MODI
 32;29026013;57;RUA;;DAS FLORES;A;2;-40.35;-20.3
 32;29026013;58;RUA;;DAS FLORES;B;3;-40.35;-20.3
 32;29026013;59;RUA;;DAS FLORES;KM;1;-40.35;-20.3
+32;29026013;60;RUA;;DAS FLORES;SUCAM;2;-40.35;-20.3
+32;29026013;60;RUA;;DAS FLORES;;4;-40.35;-20.3
 CSV
 duckdb -bail -cmd "SET VARIABLE cnefe_csv = 'input.csv'; SET VARIABLE cnefe_repairs = 'repairs.tsv';" -f "$sql"
-printf 'uf\tstreet\tcep\tbase\tlon\tlat\tsuffix\nes\tRUA DAS FLORES\t29026013\t55\t-40.35\t-20.3\tA\n' > expected.tsv
+printf 'uf\tstreet\tcep\tbase\tlon\tlat\tsuffix\nes\tRUA DAS FLORES\t29026013\t55\t-40.35\t-20.3\tA\nes\tRUA DAS FLORES\t29026013\t57\t-40.35\t-20.3\t\nes\tRUA DAS FLORES\t29026013\t59\t-40.35\t-20.3\t\n' > expected.tsv
 diff -u expected.tsv repairs.tsv

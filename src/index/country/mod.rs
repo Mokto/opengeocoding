@@ -35,6 +35,7 @@ pub mod pf;
 pub mod pl;
 pub mod ps;
 pub mod pt;
+pub mod ro;
 pub mod ru;
 pub mod si;
 pub mod th;
