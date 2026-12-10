@@ -219,6 +219,29 @@ pub const STREETS: &[Street] = &[
         lat: QUALIFIED_TEN.1,
         numbers: &["10"],
     },
+    // "Teixeira" spelt as the register spells this square, on another street of the town
+    Street {
+        class: "residential",
+        length: 0.0005,
+        name: "Praça Doutor Deocleciano Texeira",
+        postcode: "68580-020",
+        city: "Pedralva",
+        cc: "BR",
+        lon: -49.31,
+        lat: -5.108,
+        numbers: &["1", "7"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0005,
+        name: "Rua Anísio Teixeira",
+        postcode: "68580-021",
+        city: "Pedralva",
+        cc: "BR",
+        lon: -49.311,
+        lat: -5.109,
+        numbers: &["3"],
+    },
     Street {
         class: "track",
         length: 0.0,
@@ -399,6 +422,24 @@ pub async fn check_repaired_houses(resolver: &opengeocoding::resolver::Resolver)
         ) < 5.0,
         "{query}: {got:?}"
     );
+    let square = street("Praça Doutor Deocleciano Texeira");
+    for (number, house_found) in [("7", true), ("52", false)] {
+        let query = format!("Praça Dr. Deocleciano Teixeira, {number}, Pedralva - PA, Brazil");
+        let got = resolver.resolve(&query).await.unwrap();
+        assert_eq!(got.good_match, house_found, "{query}: {got:?}");
+        let details = got.address_details.as_option().unwrap();
+        assert_eq!(details.road, square.name, "{query}");
+        let at = got.geo_coordinates.as_option().unwrap();
+        let want = if house_found {
+            house(square, number)
+        } else {
+            (square.lon, square.lat)
+        };
+        assert!(
+            metres((at.lon as f64, at.lat as f64), want) < 100.0,
+            "{query}: {got:?}"
+        );
+    }
     let road = street("Rua das Acácias");
     for number in ["55A", "55 A"] {
         let query = format!("Rua das Acácias, {number}, Pedralva - PA, Brazil");
