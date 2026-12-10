@@ -118,6 +118,7 @@ mod pr;
 mod ps;
 mod pt;
 mod qa;
+mod ro;
 mod rs;
 mod si;
 mod th;
@@ -185,6 +186,7 @@ pub static PLACES: LazyLock<Vec<Place>> = LazyLock::new(|| {
         ps::PLACES,
         pt::PLACES,
         qa::PLACES,
+        ro::PLACES,
         rs::PLACES,
         si::PLACES,
         th::PLACES,
@@ -339,6 +341,7 @@ pub fn cases() -> Vec<crate::Case> {
         ps::cases(),
         pt::cases(),
         qa::cases(),
+        ro::cases(),
         rs::cases(),
         si::cases(),
         th::cases(),
@@ -404,6 +407,7 @@ pub static STREETS: LazyLock<Vec<Street>> = LazyLock::new(|| {
         pl::MEMBERSHIP_STREETS,
         ps::STREETS,
         pt::STREETS,
+        ro::STREETS,
         rs::STREETS,
         si::STREETS,
         th::STREETS,
@@ -747,6 +751,7 @@ pub fn write_release(dir: &Path) {
                 && !pl::MEMBERSHIP_POINT_ONLY.contains(&p.id)
                 && !us::REVERSE_POINT_ONLY.contains(&p.id)
                 && !kr::POINT_ONLY.contains(&p.id)
+                && !ro::POINT_ONLY.contains(&p.id)
         })
         .map(|p| {
             let r = if p.id == "li-vaduz" { 0.05 } else { 0.2 };
@@ -761,6 +766,7 @@ pub fn write_release(dir: &Path) {
         .chain(us::REVERSE_AREAS.iter().copied())
         .chain(kr::AREAS.iter().copied())
         .chain(id::AREAS.iter().copied())
+        .chain(ro::AREAS.iter().copied())
         .collect();
     write(
         dir,
