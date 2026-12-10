@@ -1,5 +1,5 @@
 use crate::index::country::{
-    au, ca, ca_us, de, dk, ee, es, gb, gr, hk_mo, id, ie, r#in, is, it, jp, ps, pt, si, tw,
+    au, ca, ca_us, de, dk, ee, es, gb, gr, hk_mo, id, ie, r#in, is, it, jp, ps, pt, ro, si, tw,
     us_search,
 };
 use crate::{
@@ -197,7 +197,15 @@ impl Resolver {
                     return Ok(found);
                 }
                 // only the query as written: `resolve` also answers the forms it rewrites it to
-                let found = core.resolve(&query)?;
+                let mut found = core.resolve(&query)?;
+                match ro::other_sector(&core.index, &query, &found) {
+                    Some(Some(hit)) => {
+                        found = format_response(&core.index.render(&hit, true))?;
+                        found.good_match = true;
+                    }
+                    Some(None) => found.good_match = false,
+                    None => {}
+                }
                 let mut found = core.named_locality(&query, found)?;
                 if let Some(hit) = r#in::habitation(&core.index, &query, &found) {
                     found = format_response(&core.index.render(&hit, true))?;
@@ -929,6 +937,14 @@ impl Core {
         let query = eircode.as_deref().unwrap_or(query);
         let house_first = ee::county_first(query);
         let query = house_first.as_deref().unwrap_or(query);
+        if let Some((hit, good)) = ro::place(&self.index, query) {
+            let mut found = format_response(&self.index.render(&hit, true))?;
+            found.good_match = good;
+            METRICS.tiers.with_label_values(&["romanian_place"]).inc();
+            return Ok(found);
+        }
+        let unlabelled = ro::plain(query);
+        let query = unlabelled.as_deref().unwrap_or(query);
         // "Palestine" is the country, not Palestine, Texas
         let cc = country_named(query);
         if !cc.is_empty()
