@@ -656,12 +656,22 @@ impl Core {
             a.shift_remove("state_district");
             a
         };
-        let stated_region = Some(part(address, "state"))
-            .filter(|s| !s.is_empty() && !country.is_empty())
-            .and_then(|s| self.index.region_named(s, country));
+        // With no country stated, the state is read in each candidate's own country: Bihor's
+        // Sânmartin is not the one in "Strada Principală 120, Sânmartin, Harghita".
+        let stated_region = |d: &AddressDetails| {
+            let cc = if country.is_empty() {
+                d.country_code.as_str()
+            } else {
+                country
+            };
+            Some(part(address, "state"))
+                .filter(|s| !s.is_empty() && !cc.is_empty())
+                .and_then(|s| self.index.region_named(s, cc))
+        };
         let other_region = |details: Option<&AddressDetails>| {
-            stated_region.as_deref().is_some_and(|code| {
-                details.is_some_and(|d| {
+            details.is_some_and(|d| {
+                stated_region(d).is_some_and(|code| {
+                    let code: &str = &code;
                     let cc = code.split('-').next().unwrap_or("");
                     let own: Vec<_> = d
                         .region_codes
