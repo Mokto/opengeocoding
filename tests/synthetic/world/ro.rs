@@ -452,8 +452,6 @@ fn nth_house(name: &str, nth: usize, number: &str) -> Want {
 
 pub fn cases() -> Vec<Case> {
     const MISSING: &str = "resolver: a number the street lacks falls back to the city's point in another sector, not the street";
-    const COUNTY: &str =
-        "resolver: with no country stated, Bihor's Strada Principală outranks the stated Harghita";
     let hurezani = town("ro-gj-hurezani", true);
     let unnumbered = |name: &str| Want::At(house(street(name), "47"), 300.0, false);
     vec![
@@ -571,14 +569,17 @@ pub fn cases() -> Vec<Case> {
             MISSING,
         ),
         // the stated county holds, even where only another county's commune has the street
-        failing(
+        case(
+            "Strada Principală 12, Sânmartin, Bihor",
+            at_house("Strada Principală", "12"),
+        ),
+        case(
             "Strada Principală 120, Sânmartin, Harghita",
             Want::At(
                 (place("ro-hr-sanmartin").lon, place("ro-hr-sanmartin").lat),
                 1000.0,
                 false,
             ),
-            COUNTY,
         ),
         case(
             "Strada Principală 120, Sânmartin, Harghita, Romania",
