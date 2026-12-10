@@ -2,7 +2,7 @@ use anyhow::{Context, Result, ensure};
 use arrow_array::{Array, RecordBatch, cast::AsArray};
 use opengeocoding::index::country::br;
 use std::{
-    collections::HashMap,
+    collections::HashSet,
     fs::File,
     io::{BufRead, BufReader},
     path::Path,
@@ -18,17 +18,66 @@ pub fn archives() -> impl Iterator<Item = (&'static str, &'static str)> {
         (file, sha256)
     })
 }
-pub const CREDIT: &str = "IBGE, Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE), Censo Demográfico 2022, https://www.ibge.gov.br/estatisticas/sociais/populacao/38734-cadastro-nacional-de-enderecos-para-fins-estatisticos.html (Brazilian Decree 8.777/2016). Used to restore civic number suffixes in OpenAddresses statewide exports.";
+pub const CREDIT: &str = "IBGE, Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE), Censo Demográfico 2022, https://www.ibge.gov.br/estatisticas/sociais/populacao/38734-cadastro-nacional-de-enderecos-para-fins-estatisticos.html (Brazilian Decree 8.777/2016). Used to restore civic number suffixes in OpenAddresses statewide exports and to rank numbers the register qualifies (a kilometre, a health-agency or utility number, a unit) after the same unqualified number.";
 
+/// What a statewide number at a register point becomes: its civic suffix, or the bare number it
+/// already is, ranked after any address that gives that number without a modifier.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Fix {
+    Suffix(u8),
+    Last,
+}
+
+/// `rows` is sorted by key once read; about 10 million keys for all of Brazil, so they hold
+/// hashes and integers rather than strings. `points` spares the 111 million register rows a
+/// binary search each.
 #[derive(Default)]
-pub struct Repairs(HashMap<(u32, u32), Vec<Repair>>);
+pub struct Repairs {
+    rows: Vec<Repair>,
+    points: HashSet<(u32, u32)>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct Key {
+    point: (u32, u32),
+    street: u64,
+    cep: u32,
+    base: u32,
+    uf: u16,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Modifier {
+    Letter(u8),
+    Other,
+    Plain,
+}
 
 struct Repair {
-    uf: String,
-    street: String,
-    cep: u32,
-    base: String,
-    number: String,
+    key: Key,
+    modifier: Modifier,
+}
+
+fn key(uf: &str, street: &str, cep: u32, base: &str, point: (u32, u32)) -> Option<Key> {
+    use std::hash::{Hash, Hasher};
+    let mut hash = std::hash::DefaultHasher::new();
+    street.hash(&mut hash);
+    let [a, b] = uf.as_bytes().try_into().ok()?;
+    Some(Key {
+        point,
+        street: hash.finish(),
+        cep,
+        base: br::cnefe_base(base).then(|| base.parse().ok())??,
+        uf: u16::from_be_bytes([a, b]),
+    })
+}
+
+fn modifier(text: &str) -> Modifier {
+    match text.as_bytes() {
+        [] => Modifier::Plain,
+        [letter] if br::cnefe_suffix(text) => Modifier::Letter(*letter),
+        _ => Modifier::Other,
+    }
 }
 
 fn cep(raw: &str) -> Option<u32> {
@@ -80,7 +129,7 @@ impl Repairs {
             "no pinned CNEFE archives in {}",
             dir.display()
         );
-        fixes.0.retain(|_, rows| !rows.is_empty());
+        fixes.rows.retain(|r| r.modifier != Modifier::Plain);
         Ok((fixes, notice))
     }
 
@@ -105,6 +154,7 @@ impl Repairs {
         let mut line = String::new();
         let mut street = String::new();
         // Scan twice to find conflicts with every row without keeping 111 million keys in memory.
+        let start = self.rows.len();
         for collect in [true, false] {
             let mut input = open()?;
             line.clear();
@@ -148,8 +198,7 @@ impl Repairs {
                     anyhow::bail!("short CNEFE row {row}");
                 };
                 ensure!(state == code, "unexpected state in CNEFE row {row}");
-                if (collect && !(br::cnefe_suffix(suffix) && matches!(level, "1" | "2")))
-                    || !br::cnefe_base(base)
+                if (collect && (suffix.is_empty() || !matches!(level, "1" | "2")))
                     || pc.len() != 8
                     || name.is_empty()
                     || name.starts_with("SEM DENOMINACA")
@@ -164,13 +213,9 @@ impl Repairs {
                     continue;
                 }
                 let xy = point(x, y);
-                let repairs = if collect {
-                    self.0.entry(xy).or_default()
-                } else if let Some(repairs) = self.0.get_mut(&xy) {
-                    repairs
-                } else {
+                if !collect && !self.at(xy) {
                     continue;
-                };
+                }
                 street.clear();
                 for part in [kind, title, name].into_iter().filter(|p| !p.is_empty()) {
                     if !street.is_empty() {
@@ -181,25 +226,41 @@ impl Repairs {
                 if street.contains(['\t', '\r', '\n']) {
                     continue;
                 }
-                let same =
-                    |r: &Repair| r.uf == uf && r.street == street && r.cep == pc && r.base == base;
+                let Some(key) = key(uf, &street, pc, base, xy) else {
+                    continue;
+                };
+                let modifier = modifier(suffix);
                 if collect {
-                    if !repairs.iter().any(same) {
-                        repairs.push(Repair {
-                            uf: uf.into(),
-                            street: street.clone(),
-                            cep: pc,
-                            base: base.into(),
-                            number: format!("{base}{suffix}"),
-                        });
+                    self.rows.push(Repair { key, modifier });
+                } else if let Ok(i) = self.rows.binary_search_by_key(&key, |r| r.key) {
+                    let kept = &mut self.rows[i].modifier;
+                    if modifier == Modifier::Plain {
+                        *kept = Modifier::Plain;
+                    } else if *kept != modifier && *kept != Modifier::Plain {
+                        *kept = Modifier::Other;
                     }
-                } else {
-                    repairs.retain(|r| !same(r) || r.number.get(base.len()..) == Some(suffix));
                 }
+            }
+            if collect {
+                self.points
+                    .extend(self.rows[start..].iter().map(|r| r.key.point));
+                // stable, so the rows sorted for earlier states merge as one run
+                self.rows.sort_by_key(|r| r.key);
+                self.rows.dedup_by(|later, kept| {
+                    let same = later.key == kept.key;
+                    if same && later.modifier != kept.modifier {
+                        kept.modifier = Modifier::Other;
+                    }
+                    same
+                });
             }
             ensure!(row > 1, "empty CNEFE CSV");
         }
         Ok(())
+    }
+
+    fn at(&self, point: (u32, u32)) -> bool {
+        self.points.contains(&point)
     }
 
     pub fn read(path: &Path) -> Result<Self> {
@@ -215,9 +276,16 @@ impl Repairs {
                 .add_line(&line)
                 .with_context(|| format!("{}:{}", path.display(), i + 2))?;
         }
+        fixes.rows.sort_unstable_by_key(|r| r.key);
+        fixes.points = fixes.rows.iter().map(|r| r.key.point).collect();
+        ensure!(
+            fixes.rows.windows(2).all(|w| w[0].key != w[1].key),
+            "duplicate or conflicting CNEFE repair"
+        );
         Ok(fixes)
     }
 
+    /// `suffix` is the civic letter to append, or empty to rank the bare number last.
     fn add_line(&mut self, line: &str) -> Result<()> {
         let fields: Vec<_> = line.split('\t').collect();
         let [uf, street, postcode, base, lon, lat, suffix] = fields.as_slice() else {
@@ -225,31 +293,22 @@ impl Repairs {
         };
         let (lon, lat) = (lon.parse::<f64>()?, lat.parse::<f64>()?);
         let cep = cep(postcode).context("invalid repair CEP")?;
+        let modifier = match modifier(suffix) {
+            Modifier::Plain => Modifier::Other,
+            Modifier::Letter(l) => Modifier::Letter(l),
+            Modifier::Other => anyhow::bail!("invalid CNEFE repair suffix"),
+        };
         ensure!(
             br::state(uf)
                 && uf.bytes().all(|b| b.is_ascii_lowercase())
                 && !street.is_empty()
                 && *street == street.trim()
-                && br::cnefe_base(base)
-                && br::cnefe_suffix(suffix)
                 && (-74.0..=-28.0).contains(&lon)
                 && (-34.0..=6.0).contains(&lat),
             "invalid CNEFE repair"
         );
-        let entries = self.0.entry(point(lon, lat)).or_default();
-        ensure!(
-            !entries
-                .iter()
-                .any(|r| r.uf == *uf && r.street == *street && r.cep == cep && r.base == *base),
-            "duplicate or conflicting CNEFE repair"
-        );
-        entries.push(Repair {
-            uf: (*uf).into(),
-            street: (*street).into(),
-            cep,
-            base: (*base).into(),
-            number: format!("{base}{suffix}"),
-        });
+        let key = key(uf, street, cep, base, point(lon, lat)).context("invalid repair number")?;
+        self.rows.push(Repair { key, modifier });
         Ok(())
     }
 
@@ -261,8 +320,11 @@ impl Repairs {
         street: Option<&str>,
         number: Option<&str>,
         postcode: Option<&str>,
-    ) -> Option<&str> {
-        let repairs = self.0.get(&point(xy.0, xy.1))?;
+    ) -> Option<Fix> {
+        let point = point(xy.0, xy.1);
+        if !self.at(point) {
+            return None;
+        }
         let (street, number, postcode) = (street?, number?, cep(postcode?)?);
         let list = b.column_by_name("sources")?.as_list::<i32>();
         if list.is_null(row) {
@@ -283,11 +345,13 @@ impl Repairs {
                 return None;
             }
         }
-        let uf = uf?;
-        repairs
-            .iter()
-            .find(|r| r.uf == uf && r.street == street && r.cep == postcode && r.base == number)
-            .map(|r| r.number.as_str())
+        let key = key(uf?, street, postcode, number, point)?;
+        let i = self.rows.binary_search_by_key(&key, |r| r.key).ok()?;
+        match self.rows[i].modifier {
+            Modifier::Letter(l) => Some(Fix::Suffix(l)),
+            Modifier::Other => Some(Fix::Last),
+            Modifier::Plain => None,
+        }
     }
 }
 
@@ -296,7 +360,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn archive_rows_require_an_unambiguous_high_quality_suffix() {
+    fn archive_rows_give_a_civic_suffix_or_rank_a_qualified_number_last() {
         let mut fields = ["unused"; 28];
         for (i, name) in [
             (1, "COD_UF"),
@@ -321,6 +385,11 @@ mod tests {
             ("56", "A", "-40.12000", "3"),
             ("57", "C", "-40.12000", "1"),
             ("57", "KM", "-40.12000", "6"),
+            ("58", "KM", "-40.12000", "1"),
+            ("59", "SUCAM", "-40.12000", "2"),
+            ("59", "", "-40.12000", "3"),
+            ("60", "A", "-40.12000", "1"),
+            ("60", "FNS", "-40.12000", "1"),
         ] {
             for (i, value) in [
                 (1, "32"),
@@ -343,9 +412,21 @@ mod tests {
         repairs
             .read_state("32", "es", || Ok(csv.as_bytes()))
             .unwrap();
-        let kept: Vec<_> = repairs.0.values().flatten().collect();
-        assert_eq!(kept.len(), 1);
-        assert_eq!((&*kept[0].number, &*kept[0].street), ("55B", "RUA IPE"));
+        repairs.rows.retain(|r| r.modifier != Modifier::Plain);
+        let at = point(-40.12, -20.12);
+        let fix = |base| {
+            let key = key("es", "RUA IPE", 29169000, base, at).unwrap();
+            let i = repairs.rows.binary_search_by_key(&key, |r| r.key).ok()?;
+            Some(repairs.rows[i].modifier)
+        };
+        assert_eq!(repairs.rows.len(), 4);
+        assert!(fix("55") == Some(Modifier::Letter(b'B')));
+        // a kilometre, a unit or a second modifier: the number stays and ranks last
+        assert!(fix("57") == Some(Modifier::Other));
+        assert!(fix("58") == Some(Modifier::Other));
+        assert!(fix("60") == Some(Modifier::Other));
+        // the register also has the number without a modifier at that point
+        assert!(fix("59").is_none());
         assert!(
             repairs
                 .read_state("33", "rj", || Ok(csv.as_bytes()))
@@ -360,7 +441,6 @@ mod tests {
             .add_line("es\tRUA UM\t29026-013\t55\t-40.351458\t-20.302838\tA")
             .unwrap();
         for row in [
-            "es\tRUA UM\t29026013\t55\t-40.351458\t-20.302838\tB",
             "xx\tRUA UM\t29026013\t55\t-40.351458\t-20.302838\tA",
             "es\tRUA UM\t00000000\t56\t-40.351458\t-20.302838\tA",
             "es\tRUA UM\t29026013\t56\tNaN\t-20.302838\tB",
@@ -369,5 +449,15 @@ mod tests {
         ] {
             assert!(fixes.add_line(row).is_err(), "{row}");
         }
+        let dir = std::env::temp_dir().join(format!("cnefe-repairs-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let tsv = dir.join("repairs.tsv");
+        let row = "es\tRUA UM\t29026013\t55\t-40.351458\t-20.302838";
+        std::fs::write(&tsv, format!("{HEADER}\n{row}\tA\n{row}\tB\n")).unwrap();
+        assert!(Repairs::read(&tsv).is_err());
+        std::fs::write(&tsv, format!("{HEADER}\n{row}\t\n")).unwrap();
+        let ranked = Repairs::read(&tsv).unwrap();
+        assert!(ranked.rows[0].modifier == Modifier::Other);
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }
