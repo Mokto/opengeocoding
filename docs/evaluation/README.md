@@ -138,6 +138,8 @@ On the local world index (builder `8db6cb726aab01df`, older than `main`'s), Sear
 | town | 0/40 | 0/40 | 0/40 | 39/39 |
 | village | 0/120 | 0/120 | 0/120 | 111/112 |
 
+With the Romanian labels read (`src/index/country/ro.rs`), the same index passes 922 of the 946: 233 of 240 in each Romanian form and 223 of 226 English ones (communes 301/315, towns 159/159, villages 462/472). A labelled commune or village is looked up under its county and commune; one the index lacks answers its commune, or the county when the commune is missing or named twice there (Stoenești in Giurgiu), with goodMatch false. Across the rest of the gold suite no other answer changes.
+
 Limitations: the corpus checks places, not streets or houses. Wikidata's points are vetted against ANCPI's 2020 unit boundaries, not surveyed; a village's point is only known to be inside its commune. The Romanian GLEIF records in the pinned Golden Copy give no more cases than the two in `tests/gold.gleif.jsonl`: 9 addresses are shared by three or more entities, and 7 of those are in Bucharest, whose name the settlement query only finds as a village in Suceava.
 
 ### GLEIF addresses at town level

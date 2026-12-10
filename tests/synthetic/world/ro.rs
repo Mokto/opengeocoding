@@ -451,12 +451,6 @@ fn nth_house(name: &str, nth: usize, number: &str) -> Want {
 }
 
 pub fn cases() -> Vec<Case> {
-    const NR: &str =
-        "parse: libpostal keeps \"nr.\" in the house number, and the resolver drops the house";
-    const BD: &str = "index: \"Bd.\" folds to blvd, the map's \"Bulevardul\" does not";
-    const JUD: &str = "parse: libpostal reads \"jud.\"/\"județul\" into the town";
-    const UNITS: &str = "parse: libpostal reads \"bl. 1\" into the house number";
-    const LABELS: &str = "parse: libpostal reads the com./sat/oraș/mun. labels into names";
     const MISSING: &str = "resolver: a number the street lacks falls back to the city's point in another sector, not the street";
     const COUNTY: &str =
         "resolver: with no country stated, Bihor's Strada Principală outranks the stated Harghita";
@@ -486,97 +480,84 @@ pub fn cases() -> Vec<Case> {
             town("ro-gj-totea-de-hurezani", true),
         ),
         // "nr." before the number
-        failing(
+        case(
             "Bulevardul Regina Elisabeta nr. 47, București",
             at_house("Bulevardul Regina Elisabeta", "47"),
-            NR,
         ),
         case(
             "Calea Victoriei nr. 12, sector 1, București",
             at_house("Calea Victoriei", "12"),
         ),
         // abbreviated street types
-        failing(
+        case(
             "Bd. Regina Elisabeta 47, București",
             at_house("Bulevardul Regina Elisabeta", "47"),
-            BD,
         ),
-        failing(
+        case(
             "B-dul Regina Elisabeta 47, București",
             at_house("Bulevardul Regina Elisabeta", "47"),
-            BD,
         ),
-        failing(
+        case(
             "Al. Teiului nr. 3, Cluj-Napoca, jud. Cluj",
             at_house("Aleea Teiului", "3"),
-            JUD,
         ),
         // the county labelled, with and without diacritics
-        failing(
+        case(
             "Strada Memorandumului 28, Cluj-Napoca, jud. Cluj",
             at_house("Strada Memorandumului", "28"),
-            JUD,
         ),
-        failing(
+        case(
             "Strada Memorandumului 28, Cluj-Napoca, județul Cluj",
             at_house("Strada Memorandumului", "28"),
-            JUD,
         ),
         case(
             "Strada Memorandumului 28, Cluj-Napoca, judeţul Cluj",
             at_house("Strada Memorandumului", "28"),
         ),
-        failing(
+        case(
             "Comuna Hurezani, judetul Gorj",
             town("ro-gj-hurezani", true),
-            JUD,
         ),
         // bloc, scară, etaj, apartament
-        failing(
+        case(
             "Bulevardul Iuliu Maniu 7, bl. 1, sc. A, ap. 12, București",
             at_house("Bulevardul Iuliu Maniu", "7"),
-            UNITS,
         ),
-        failing(
+        case(
             "Bd. Iuliu Maniu nr. 7, bl. 1, sc. A, et. 3, ap. 12, sector 6, Bucuresti",
             at_house("Bulevardul Iuliu Maniu", "7"),
-            UNITS,
         ),
         // the place labels
-        failing(
+        case(
             "sat Totea de Hurezani, com. Hurezani, jud. Gorj",
             town("ro-gj-totea-de-hurezani", true),
-            LABELS,
         ),
-        failing(
+        case(
             "sat Plopu, com. Licurici, jud. Gorj",
             town("ro-gj-plopu-licurici", true),
-            LABELS,
         ),
-        failing(
+        case(
             "Sat Plopu, Comuna Hurezani, Județul Gorj",
             town("ro-gj-plopu-hurezani", true),
-            LABELS,
         ),
-        failing(
-            "mun. Cluj-Napoca, jud. Cluj",
-            town("ro-cluj-napoca", true),
-            LABELS,
-        ),
-        failing(
+        case("mun. Cluj-Napoca, jud. Cluj", town("ro-cluj-napoca", true)),
+        case(
             "Orașul Vlăhița, județul Harghita",
             town("ro-hr-vlahita", true),
-            LABELS,
         ),
         // the stated sector picks among a street's namesakes
-        failing(
+        case(
             "Strada Gării nr. 10, sectorul 5, București",
             nth_house("Strada Gării", 1, "10"),
-            NR,
         ),
         case(
             "Strada Gării 10, sector 1, București",
             nth_house("Strada Gării", 0, "10"),
+        ),
+        // a sector that has no such house leaves the house, but not as a good match
+        case(
+            "Bulevardul Iuliu Maniu 7, sector 1, București",
+            Want::At(house(street("Bulevardul Iuliu Maniu"), "7"), 25.0, false),
         ),
         // a number the street lacks is never a good house
         failing(
@@ -587,7 +568,7 @@ pub fn cases() -> Vec<Case> {
         failing(
             "Bd. Regina Elisabeta nr. 99, bl. 1, ap. 12, București",
             unnumbered("Bulevardul Regina Elisabeta"),
-            BD,
+            MISSING,
         ),
         // the stated county holds, even where only another county's commune has the street
         failing(
