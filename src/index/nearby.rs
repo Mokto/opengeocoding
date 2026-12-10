@@ -61,6 +61,10 @@ impl Index {
                 let (segment, doc) = reverse::unpack_doc(packed);
                 let a = DocAddress::new(segment, doc);
                 let sid = self.fast(a, "id") as u32;
+                let cz_sk = self
+                    .places
+                    .get(self.fast(a, "place") as usize)
+                    .is_some_and(|p| matches!(&*p.cc, "cz" | "sk"));
                 for (far, slack) in [(false, 0.0), (true, FAR_COPY_SLACK_M)] {
                     self.each_house(sid, far, |number, x, y, own| {
                         let m = meters(x, y);
@@ -71,9 +75,9 @@ impl Index {
                             let rank = found.partition_point(|p| {
                                 p.0.total_cmp(&(m + slack))
                                     .then_with(|| {
-                                        (p.1, order(&p.3), p.3.as_str()).cmp(&(
+                                        (p.1, order(cz_sk, &p.3), p.3.as_str()).cmp(&(
                                             sid,
-                                            order(&number),
+                                            order(cz_sk, &number),
                                             number.as_ref(),
                                         ))
                                     })
