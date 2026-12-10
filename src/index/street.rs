@@ -338,12 +338,15 @@ impl Index {
                 }
             }
         }
-        // A misspelt street ("Tarilwood Dr, Clinton"): only inside a stated town or postcode, and
-        // only a house that exists there answers.
+        // A misspelt street ("Tarilwood Dr, Clinton"): only inside a stated town or postcode. Without
+        // the house, another word typed as the street has it must agree: libpostal reads the
+        // district of "Bardagoriya-05 5, Kailali, 10900, Nepal" as the road, a letter off "Kailai
+        // pool".
         if hits.is_empty()
             && number.is_some_and(|n| !n.trim().is_empty())
             && let Some(name) = self.respelt(road, city, &named, postcode, cc)
         {
+            let several_words = fold(road).split(' ').filter(|w| !w.is_empty()).count() > 1;
             return self
                 .streets_by(
                     &name, number, city, &named, postcode, cc, false, false, near,
@@ -351,10 +354,13 @@ impl Index {
                 .into_iter()
                 .filter(|h| match h {
                     Hit::Street {
-                        number: Some(_),
+                        number: house,
                         postcode: own,
                         ..
-                    } => postcode_not_contradicted(own.as_deref(), postcode),
+                    } => {
+                        (house.is_some() || several_words)
+                            && postcode_not_contradicted(own.as_deref(), postcode)
+                    }
                     _ => false,
                 })
                 .collect();
@@ -431,18 +437,45 @@ impl Index {
             .filter(|t| !t.is_empty())
             .map(String::from)
             .collect();
-        let mut missing = words.iter().enumerate().filter(|(_, w)| {
-            !self.any_of(Kind::Street, cc, scoped(vec![must(term(self.f.names, w))]))
-        });
-        let (wrong, word) = missing.next()?;
-        if missing.next().is_some() || !fuzzable(word) {
+        let holds_all_but = |skip: usize| {
+            let cl = (words.iter().enumerate())
+                .filter(|&(i, _)| i != skip)
+                .map(|(_, w)| must(term(self.f.names, w)))
+                .collect();
+            self.any_of(Kind::Street, cc, scoped(cl))
+        };
+        let missing: Vec<_> = (0..words.len())
+            .filter(|&i| {
+                !self.any_of(
+                    Kind::Street,
+                    cc,
+                    scoped(vec![must(term(self.f.names, &words[i]))]),
+                )
+            })
+            .take(2)
+            .collect();
+        let wrong = match missing[..] {
+            [i] => i,
+            // every word is on some street there, but none has them all: Caetité has fourteen
+            // streets with "Teixeira" and its "Praça Doutor Deocleciano Texeira"
+            [] if words.len() > 2 => {
+                let mut apart = (0..words.len()).filter(|&i| holds_all_but(i));
+                let (Some(i), None) = (apart.next(), apart.next()) else {
+                    return None;
+                };
+                i
+            }
+            _ => return None,
+        };
+        let word = &words[wrong];
+        if !fuzzable(word) {
             return None;
         }
         // a street type or direction, or a name ("adlee" is near "allee" and "adele"); the
         // words themselves, not tantivy's FuzzyTermQuery: that marks every document holding any
         // of them in a bitset per segment before the scope narrows anything
         let mut alternatives = misspelt_kind(word);
-        alternatives.extend(self.terms_near(word).iter().cloned());
+        alternatives.extend(self.terms_near(word).iter().filter(|w| *w != word).cloned());
         if alternatives.is_empty() {
             return None;
         }
