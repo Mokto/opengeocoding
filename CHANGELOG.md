@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.4](https://github.com/Mokto/opengeocoding/compare/v1.16.3...v1.16.4) (2026-12-11)
+
+
+### Bug Fixes
+
+* find Brazilian houses behind any number of bairros without cutting the retry loop ([#654](https://github.com/Mokto/opengeocoding/issues/654)) ([bbf9878](https://github.com/Mokto/opengeocoding/commit/bbf9878cac16544f98759786b2441159a4331a19))
+
 ## [1.16.3](https://github.com/Mokto/opengeocoding/compare/v1.16.2...v1.16.3) (2026-12-10)
 
 
