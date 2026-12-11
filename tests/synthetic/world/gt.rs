@@ -77,35 +77,13 @@ fn address_rewrites_end_without_reconsuming_numbers_or_postcodes() {
         "Missing Road 9, Zona 13, Zona 13, Zona 13, Zona 13, Zona 13, Zona 13, Zona 13, Zona 13, Zona 13, Zona 13",
         "Missing Road, 1, 2, 3, 4, 5, Zona 13, Zona 13, Zona 13, Zona 13, Zona 13",
     ] {
-        let events = std::sync::Arc::new(std::sync::Mutex::new(vec![]));
-        let captured = events.clone();
-        let mut options = sentry::ClientOptions::new();
-        options.transport = Some(std::sync::Arc::new(
-            sentry::transports::DefaultTransportFactory,
-        ));
-        options.before_send = Some(std::sync::Arc::new(move |event| {
-            captured.lock().unwrap().push(event.message);
-            None
-        }));
-        let client = sentry::Client::from_config(("https://public@example.invalid/1", options));
-        assert!(client.is_enabled());
-        let hub = sentry::Hub::new(
-            Some(std::sync::Arc::new(client)),
-            std::sync::Arc::new(sentry::Scope::default()),
-        );
-        let (tx, rx) = std::sync::mpsc::channel();
-        std::thread::spawn(move || {
-            sentry::Hub::run(hub.into(), || {
-                let mut found = index().suggest(typed, 5, None, None, false);
-                found.extend(index().suggest_houses(typed, None, 5));
-                tx.send(found)
-            })
+        let (found, events) = reported(typed, move || {
+            let mut found = index().suggest(typed, 5, None, None, false);
+            found.extend(index().suggest_houses(typed, None, 5));
+            found
         });
-        let found = rx
-            .recv_timeout(std::time::Duration::from_secs(30))
-            .unwrap_or_else(|_| panic!("{typed} did not end"));
         assert!(found.iter().all(|s| s.kind != "address"), "{typed}");
-        assert!(events.lock().unwrap().is_empty(), "{typed}: {events:?}");
+        assert!(events.is_empty(), "{typed}: {events:?}");
     }
     for query in [
         "Avenida Hincapié, 5, Zona 13",

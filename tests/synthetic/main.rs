@@ -101,6 +101,30 @@ fn index() -> &'static Index {
     INDEX.get_or_init(|| Index::open(dir(), Arc::new(Parser::unloaded(0))).unwrap())
 }
 
+/// What `f` returns and the messages it sends to Sentry; panics when it runs past 30 seconds.
+fn reported<T: Send + 'static>(
+    what: &str,
+    f: impl FnOnce() -> T + Send + 'static,
+) -> (T, Vec<Option<String>>) {
+    let events = Arc::new(std::sync::Mutex::new(vec![]));
+    let captured = events.clone();
+    let mut options = sentry::ClientOptions::new();
+    options.transport = Some(Arc::new(sentry::transports::DefaultTransportFactory));
+    options.before_send = Some(Arc::new(move |event| {
+        captured.lock().unwrap().push(event.message);
+        None
+    }));
+    let client = sentry::Client::from_config(("https://public@example.invalid/1", options));
+    assert!(client.is_enabled());
+    let hub = sentry::Hub::new(Some(Arc::new(client)), Arc::new(sentry::Scope::default()));
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || sentry::Hub::run(hub.into(), || tx.send(f())));
+    let found = rx
+        .recv_timeout(std::time::Duration::from_secs(30))
+        .unwrap_or_else(|_| panic!("{what} did not end"));
+    (found, std::mem::take(&mut events.lock().unwrap()))
+}
+
 fn place(id: &str) -> &'static world::Place {
     PLACES.iter().find(|p| p.id == id).unwrap()
 }
