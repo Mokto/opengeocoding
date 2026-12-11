@@ -43,6 +43,7 @@ thread_local! {
 struct StreetRetries {
     parts: Vec<Vec<String>>,
     comma_number: bool,
+    bairro: bool,
 }
 
 /// A postcode the data holds without its separator, as it is written: "G1R2H1" is "G1R 2H1".
@@ -168,6 +169,7 @@ impl Index {
             &mut StreetRetries {
                 parts: vec![typed.parts.clone()],
                 comma_number: false,
+                bairro: false,
             },
         )
     }
@@ -950,13 +952,16 @@ impl Index {
                 return found;
             }
         }
-        // "Rua Santa Maria 02, Bairro Santa Maria, Godofredo Viana": a bairro the places do not
-        // hold between the street and its municipality or CEP, which still hold the house
+        // "Rua Santa Maria 02, Bairro Santa Maria, Godofredo Viana": bairros the places do not
+        // hold between the street and its municipality or CEP, which still hold the house. Each
+        // count of them dropped in turn, once per chain: dropped one per rewrite, a long address
+        // ran past `MAX_RETRIES`.
         if !out.iter().any(|s| s.kind == "address")
+            && !chain.bairro
             && cc.is_some_and(|c| c.eq_ignore_ascii_case("br"))
-            && let [road, bairro, rest @ ..] = typed.parts.as_slice()
-            && !has_digit(bairro)
-            && rest.iter().any(|p| {
+            && let [road, rest @ ..] = typed.parts.as_slice()
+            && rest.first().is_some_and(|bairro| !has_digit(bairro))
+            && let Some(last) = rest.iter().rposition(|p| {
                 br::cep(p.trim())
                     || self
                         .scope(&[br::municipality(p.clone())], false, cc, None, false)
@@ -969,11 +974,19 @@ impl Index {
                         })
             })
         {
-            let parts = [road.clone()].into_iter().chain(rest.to_vec()).collect();
-            let found = self.retry_streets(parts, typed.open, cc, focus, want, chain);
-            if found.iter().any(|s| s.kind == "address") {
-                return found;
+            chain.bairro = true;
+            for skip in (1..=last).take_while(|&skip| !has_digit(&rest[skip - 1])) {
+                let parts = [road.clone()]
+                    .into_iter()
+                    .chain(rest[skip..].to_vec())
+                    .collect();
+                let found = self.retry_streets(parts, typed.open, cc, focus, want, chain);
+                if found.iter().any(|s| s.kind == "address") {
+                    chain.bairro = false;
+                    return found;
+                }
             }
+            chain.bairro = false;
         }
         if out.is_empty() {
             out = street_fallback;

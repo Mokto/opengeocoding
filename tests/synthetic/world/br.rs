@@ -1,5 +1,5 @@
 use super::*;
-use crate::{index, metres, street};
+use crate::{index, metres, reported, street};
 
 pub const PLACES: &[Place] = &[
     place!(
@@ -560,4 +560,29 @@ fn a_wrong_street_type_still_finds_the_house() {
             house(street("Rua Alagoas"), "127")
         ) < 5.0
     );
+}
+
+#[test]
+fn bairros_the_places_lack_are_dropped_however_many_without_a_cut_retry_loop() {
+    let typed = "Rua Alagoas 127, A, B, C, D, E, F, G, H, I, J, Pedralva, Brazil";
+    let (found, events) = reported(typed, move || index().suggest(typed, 5, None, None, false));
+    assert!(events.is_empty(), "{events:?}");
+    assert_eq!(found.first().map(|s| s.kind), Some("address"));
+    assert!(
+        metres(
+            (found[0].x, found[0].y),
+            house(street("Rua Alagoas"), "127")
+        ) < 5.0
+    );
+    for typed in [
+        "Rua Alagoas 999, A, B, C, D, E, F, G, H, I, J, 68580-000",
+        "Rua Alagoas 999, Setor Central, Pedralva, Pedralva, Pedralva, Pedralva, Pedralva, Pedralva, Pedralva, Pedralva, Pedralva, Pedralva",
+    ] {
+        let (_, events) = reported(typed, move || {
+            let mut found = index().suggest(typed, 5, None, None, false);
+            found.extend(index().suggest_houses(typed, Some("br"), 5));
+            found
+        });
+        assert!(events.is_empty(), "{typed}: {events:?}");
+    }
 }
