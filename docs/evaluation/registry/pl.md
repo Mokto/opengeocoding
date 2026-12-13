@@ -37,6 +37,12 @@ The adapter balances province and mutually exclusive classes: complete compound 
 - The two-stage, province/pattern-balanced selection is diagnostic, not population-weighted national accuracy. PRG data can also feed OSM/OpenAddresses/index inputs, so agreement is not independent accuracy evidence. Keep held-out locations out of tuning.
 - No matching, parsing, fallback, builder, runtime dependency, scoring or wire-contract changes are included.
 
+## Warsaw compound numbers
+
+Use the complete registered number in SearchAddress, for example `Nowy Świat 15/17, 00-029 Warszawa` or `Marszałkowska 100/102, 00-026 Warszawa`. The October PRG archive lists neither `15` nor `100` separately on the respective streets. Overture 2026-11-18.0 carries the same records via OpenAddresses (`pl/mazowieckie`). With only the first number, a street result without `houseNumber` and with `goodMatch=false` is the expected fallback. Both full numbers resolve with the same English district label, Midtown (Śródmieście). See [#656](https://github.com/Mokto/opengeocoding/issues/656) for the source and index comparison.
+
+The sample includes five Warsaw addresses, three in Śródmieście. It tests registered numbers as written, not whether a shortened number identifies the same building.
+
 ## Validation
 
 The national archive contains **68,332 locality, 305,768 street/square and 8,622,284 address-point features**. There are **8,619,713 eligible numbered/postcoded points** before selected-point reference joins; 2,571 point records are excluded by the source attribute criteria. One locality has a blank name and cannot supply a query. Of 32,000 hash-selected points, three have unresolved or conflicting references and are not replaced. The normalized capture has **31,997 candidates**, **36,930,942 bytes**, SHA256 **fa29a9cc662ffc77cae3f15d87d36f11e56a883c13d2729b2ce76b94a64685ff**. Preparation, including the projection, replays to the same hash.

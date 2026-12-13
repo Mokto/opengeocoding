@@ -530,7 +530,19 @@ pub const PLACES: &[Place] = &[
         "Damnica",
         &[("pl", "Damnica")]
     ),
-    // a city whose streets the data files under its districts, themselves localities
+    // A district locality needs the city's name on a parent county to render as city_district.
+    place!(
+        "pl-stolica-county",
+        "county",
+        "",
+        "PL",
+        "",
+        0,
+        (18.0, 53.0),
+        "pl",
+        "Stolica",
+        &[("pl", "Stolica")]
+    ),
     place!(
         "pl-stolica",
         "locality",
@@ -539,7 +551,7 @@ pub const PLACES: &[Place] = &[
         "",
         1_800_000,
         (18.0, 53.0),
-        "pl",
+        "pl-stolica-county",
         "Stolica",
         &[("pl", "Stolica")]
     ),
@@ -553,7 +565,7 @@ pub const PLACES: &[Place] = &[
         (18.01, 53.0),
         "pl-stolica",
         "Centrum",
-        &[("pl", "Centrum")]
+        &[("pl", "Centrum"), ("en", "Midtown")]
     ),
 ];
 
@@ -591,7 +603,7 @@ pub const STREETS: &[Street] = &[
         cc: "PL",
         lon: 18.01,
         lat: 53.0,
-        numbers: &["7"],
+        numbers: &["7", "21/23"],
     },
     // libpostal leaves "20BS" in the road
     Street {
@@ -629,6 +641,19 @@ pub const STREETS: &[Street] = &[
         numbers: &["10"],
     },
 ];
+
+pub async fn check_search(resolver: &crate::Resolver) {
+    for (number, expected) in [("21/23", "21/23"), ("21", ""), ("23", "")] {
+        let query = format!("Szeroka {number}, Stolica");
+        let found = resolver.resolve(&query).await.unwrap();
+        let details = found.address_details.as_option().unwrap();
+        assert_eq!(details.road, "ulica Szeroka", "{query}");
+        assert_eq!(details.city, "Stolica", "{query}");
+        assert_eq!(details.city_district, "Midtown", "{query}");
+        assert_eq!(details.house_number, expected, "{query}");
+        assert_eq!(found.good_match, !expected.is_empty(), "{query}");
+    }
+}
 
 pub fn cases() -> Vec<Case> {
     vec![

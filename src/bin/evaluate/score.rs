@@ -978,6 +978,14 @@ mod tests {
     }
 
     #[test]
+    fn a_slash_number_is_not_either_endpoint() {
+        for endpoint in ["21", "23"] {
+            assert!(!agrees("house_number", "21/23", endpoint));
+            assert!(!agrees("house_number", endpoint, "21/23"));
+        }
+    }
+
+    #[test]
     fn scoring_classes() {
         let kyoto = expect(
             json!({"country": ["jp"], "level": "locality", "max_level": "house",
