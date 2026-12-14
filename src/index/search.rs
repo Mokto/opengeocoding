@@ -730,8 +730,9 @@ impl Index {
             };
             settled |= pl.subtype.as_ref() == "locality";
             if !a.contains_key(key) {
-                a.insert(key.into(), pl.name(en).into());
-                display.push(pl.name(en).into());
+                let name = pl.name(en);
+                a.insert(key.into(), name.into());
+                display.push(name.into());
             }
             if !pl.cc.is_empty() {
                 a.entry("country_code")

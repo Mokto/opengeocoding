@@ -1,12 +1,19 @@
 --- a/src/address_parser.c
 +++ b/src/address_parser.c
-@@ -288,3 +288,4 @@
+@@ -283,4 +283,5 @@
+
+-    parser->postal_codes = trie_read(postal_codes_file);
++    parser->postal_codes = trie_read_postcodes(postal_codes_file);
+     if (parser->postal_codes == NULL) {
++        fclose(postal_codes_file);
+         goto exit_address_parser_created;
+@@ -288,3 +289,4 @@
 
 -    parser->postal_code_contexts = graph_read(postal_codes_file);
 +    parser->postal_code_contexts = graph_read_postcodes(postal_codes_file);
 +    fclose(postal_codes_file);
 
-@@ -294,4 +295,2 @@
+@@ -294,4 +296,2 @@
 
 -    fclose(postal_codes_file);
 -
@@ -140,3 +147,184 @@
 +            file_write_chars(f, (const char *)self->mapped_indices, count * sizeof(uint32_t));
 +    }
      uint64_t len_indices = (uint64_t)self->indices->n;
+--- a/src/trie.h
++++ b/src/trie.h
+@@ -78,2 +78,6 @@
+     uint32_t num_keys;
++    unsigned char *mapping;
++    size_t mapping_len;
++    unsigned char *mapped_nodes;
++    unsigned char *mapped_data;
+ } trie_t;
+@@ -146,2 +150,3 @@
+ trie_t *trie_read(FILE *file);
++trie_t *trie_read_postcodes(FILE *file);
+ trie_t *trie_load(char *path);
+--- a/src/trie.c
++++ b/src/trie.c
+@@ -2,2 +2,4 @@
+ #include <math.h>
++#include <sys/mman.h>
++#include <sys/stat.h>
+
+@@ -108,2 +110,6 @@
+     if ((index >= self->nodes->n) || index < ROOT_NODE_ID) return self->null_node;
++    if (self->mapped_nodes) {
++        unsigned char *p = self->mapped_nodes + (size_t)index * 8;
++        return (trie_node_t){(int32_t)file_deserialize_uint32(p), (int32_t)file_deserialize_uint32(p + 4)};
++    }
+     return self->nodes->a[index];
+@@ -123,3 +129,3 @@
+ inline trie_node_t trie_get_root(trie_t *self) {
+-    return self->nodes->a[ROOT_NODE_ID];
++    return trie_get_node(self, ROOT_NODE_ID);
+ }
+@@ -389,10 +395,5 @@
+ inline trie_node_t trie_get_transition(trie_t *self, trie_node_t node, unsigned char c) {
+-   uint32_t index = trie_get_transition_index(self, node, c);
+-
+-    if (index >= self->nodes->n) {
+-        return self->null_node;
+-    } else {
+-        return self->nodes->a[index];
+-    }
+-
++    uint32_t index = trie_get_transition_index(self, node, c);
++    if (self->mapped_nodes) return trie_get_node(self, index);
++    return index < self->nodes->n ? self->nodes->a[index] : self->null_node;
+ }
+@@ -734,5 +735,11 @@
+     }
+-    int32_t data_index = -1*node.base;
+-    trie_data_node_t data_node = self->data->a[data_index];
+-    return data_node;
++    uint32_t index = 0u - (uint32_t)node.base;
++    if (index >= self->data->n) return NULL_DATA_NODE;
++    if (self->mapped_data) {
++        unsigned char *p = self->mapped_data + (size_t)index * 8;
++        uint32_t tail = file_deserialize_uint32(p);
++        if (tail >= self->tail->n) return NULL_DATA_NODE;
++        return (trie_data_node_t){tail, file_deserialize_uint32(p + 4)};
++    }
++    return self->data->a[index];
+ }
+@@ -905,2 +912,6 @@
+
++    if (self->mapping) {
++        munmap(self->mapping, self->mapping_len);
++        self->tail->a = NULL;
++    }
+     if (self->alphabet)
+@@ -923,2 +934,3 @@
+ bool trie_write(trie_t *self, FILE *file) {
++    if (self->mapping) return file_write_chars(file, (char *)self->mapping, self->mapping_len);
+     if (!file_write_uint32(file, TRIE_SIGNATURE) ||
+@@ -978,3 +990,3 @@
+
+-trie_t *trie_read(FILE *file) {
++static trie_t *trie_read_internal(FILE *file, bool postcodes) {
+     uint32_t i;
+@@ -1025,2 +1037,44 @@
+         goto exit_trie_created;
++    }
++
++    // The postcode trie starts at byte zero. Its two big-endian arrays each
++    // store pairs of uint32s, followed by a byte string table and then the graph.
++    if (postcodes && save_pos == 0) {
++        int fd = fileno(file);
++        struct stat st;
++        off_t nodes = ftello(file);
++        if (fd >= 0 && nodes >= 0 && fstat(fd, &st) == 0 && S_ISREG(st.st_mode)) {
++            uint32_t count, tails;
++            if (num_nodes <= ROOT_NODE_ID || nodes > st.st_size ||
++                num_nodes > (st.st_size - nodes) / 8 ||
++                fseeko(file, (off_t)num_nodes * 8, SEEK_CUR) ||
++                !file_read_uint32(file, &count)) goto exit_trie_created;
++            off_t data = ftello(file);
++            if (data < 0 || count == 0 || count > (st.st_size - data) / 8 ||
++                fseeko(file, (off_t)count * 8, SEEK_CUR) ||
++                !file_read_uint32(file, &tails)) goto exit_trie_created;
++            off_t tail = ftello(file);
++            if (tail < 0 || tails == 0 || tails > st.st_size - tail ||
++                (uint64_t)tail + tails > SIZE_MAX) goto exit_trie_created;
++            size_t len = tail + tails;
++            unsigned char *map = mmap(NULL, len, PROT_READ, MAP_PRIVATE, fd, 0);
++            if (map != MAP_FAILED) {
++                madvise(map, len, MADV_RANDOM);
++                if (map[tail] || map[len - 1] || fseeko(file, len, SEEK_SET)) {
++                    munmap(map, len);
++                    goto exit_trie_created;
++                }
++                trie->mapping = map;
++                trie->mapping_len = len;
++                trie->mapped_nodes = map + nodes;
++                trie->nodes->n = num_nodes;
++                trie->mapped_data = map + data;
++                trie->data->n = count;
++                free(trie->tail->a);
++                trie->tail->a = map + tail;
++                trie->tail->n = tails;
++                return trie;
++            }
++            if (fseeko(file, nodes, SEEK_SET)) goto exit_trie_created;
++        }
+     }
+@@ -1109,2 +1163,10 @@
+
++trie_t *trie_read(FILE *file) {
++    return trie_read_internal(file, false);
++}
++
++trie_t *trie_read_postcodes(FILE *file) {
++    return trie_read_internal(file, true);
++}
++
+ trie_t *trie_load(char *path) {
+--- a/src/trie_search.c
++++ b/src/trie_search.c
+@@ -100,4 +100,3 @@
+                 if (node.base < 0) {
+-                    int32_t data_index = -1*node.base;
+-                    trie_data_node_t data_node = self->data->a[data_index];
++                    trie_data_node_t data_node = trie_get_data_node(self, node);
+                     unsigned char *current_tail = self->tail->a + data_node.tail;
+@@ -144,4 +143,3 @@
+                         if (terminal_node.base < 0) {
+-                            int32_t data_index = -1*terminal_node.base;
+-                            trie_data_node_t data_node = self->data->a[data_index];
++                            trie_data_node_t data_node = trie_get_data_node(self, terminal_node);
+                             data = data_node.data;
+@@ -189,4 +187,3 @@
+ int trie_node_search_tail_tokens(trie_t *self, trie_node_t node, char *str, token_array *tokens, size_t tail_index, int token_index) {
+-    int32_t data_index = -1*node.base;
+-    trie_data_node_t old_data_node = self->data->a[data_index];
++    trie_data_node_t old_data_node = trie_get_data_node(self, node);
+     uint32_t current_tail_pos = old_data_node.tail;
+@@ -195,2 +192,3 @@
+
++    if (tail_index >= self->tail->n - current_tail_pos) return -1;
+     unsigned char *tail_ptr = self->tail->a + current_tail_pos + tail_index;
+@@ -287,4 +285,3 @@
+
+-                    uint32_t data_index = -1*node.base;
+-                    trie_data_node_t data_node = self->data->a[data_index];
++                    trie_data_node_t data_node = trie_get_data_node(self, node);
+                     uint32_t current_tail_pos = data_node.tail;
+@@ -383,4 +380,3 @@
+                 state = SEARCH_STATE_MATCH;
+-                int32_t data_index = -1*terminal_node.base;
+-                trie_data_node_t data_node = self->data->a[data_index];
++                trie_data_node_t data_node = trie_get_data_node(self, terminal_node);
+                 data = data_node.data;
+@@ -539,4 +535,3 @@
+
+-                uint32_t data_index = -1*node.base;
+-                trie_data_node_t data_node = self->data->a[data_index];
++                trie_data_node_t data_node = trie_get_data_node(self, node);
+                 uint32_t current_tail_pos = data_node.tail;
+@@ -575,4 +570,3 @@
+                 if (terminal_node.check == node_id) {
+-                    int32_t data_index = -1 * terminal_node.base;
+-                    trie_data_node_t data_node = self->data->a[data_index];
++                    trie_data_node_t data_node = trie_get_data_node(self, terminal_node);
+                     value = data_node.data;
