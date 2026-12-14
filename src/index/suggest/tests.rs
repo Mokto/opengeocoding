@@ -32,10 +32,7 @@ fn typed_words_and_digraphs() {
 #[test]
 fn a_place_added_from_geonames_weighs_a_localitys_unknown_size() {
     let place = |class: &str, population| Place {
-        subtype: "locality".into(),
-        class: class.into(),
-        cc: "vn".into(),
-        region: "".into(),
+        metadata: Arc::new(PlaceMetadata::new("locality", class, "vn", "")),
         population,
         x: 0.0,
         y: 0.0,

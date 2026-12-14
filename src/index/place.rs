@@ -1,10 +1,25 @@
 use super::*;
 
-pub(super) struct Place {
+pub(super) struct PlaceMetadata {
     pub(super) subtype: Box<str>,
     pub(super) class: Box<str>,
     pub(super) cc: Box<str>,
     pub(super) region: Box<str>,
+}
+
+impl PlaceMetadata {
+    pub(super) fn new(subtype: &str, class: &str, cc: &str, region: &str) -> Self {
+        Self {
+            subtype: subtype.into(),
+            class: class.into(),
+            cc: cc.to_lowercase().into(),
+            region: region.into(),
+        }
+    }
+}
+
+pub(super) struct Place {
+    pub(super) metadata: Arc<PlaceMetadata>,
     pub(super) population: u32,
     pub(super) x: f32,
     pub(super) y: f32,
@@ -27,6 +42,14 @@ pub(super) struct Place {
     /// Tarragona in English, Plano Piloto Brasília).
     pub(super) agglomeration: bool,
     pub(super) settlement_twin: bool,
+}
+
+impl std::ops::Deref for Place {
+    type Target = PlaceMetadata;
+
+    fn deref(&self) -> &Self::Target {
+        &self.metadata
+    }
 }
 
 impl Place {
@@ -177,15 +200,19 @@ pub(super) fn load_places(
         .collect();
     let places: Vec<Place> = lines
         .par_iter()
-        .map(|l| {
+        // Rayon creates a fresh pool per job, not per thread. Tiny jobs defeat sharing.
+        .with_min_len(250_000)
+        .map_init(HashMap::new, |pool, l| {
             let c: Vec<&str> = l.split('\t').collect();
             let f = |i: usize| c.get(i).copied().unwrap_or("");
             let num = |i: usize| f(i).parse::<f32>().unwrap_or(f32::NAN);
+            let metadata = pool.entry((f(0), f(1), f(2), f(3))).or_insert_with_key(
+                |&(subtype, class, cc, region)| {
+                    Arc::new(PlaceMetadata::new(subtype, class, cc, region))
+                },
+            );
             let mut place = Place {
-                subtype: f(0).into(),
-                class: f(1).into(),
-                cc: f(2).to_lowercase().into(),
-                region: f(3).into(),
+                metadata: metadata.clone(),
                 population: f(5).parse().unwrap_or(0),
                 x: num(6),
                 y: num(7),

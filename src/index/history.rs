@@ -424,7 +424,8 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::index::NONE;
+    use crate::index::{NONE, PlaceMetadata};
+    use std::sync::Arc;
 
     fn bind_text(places: &[Place], lines: &[&str], text: &str) -> Result<History> {
         History::bind(places, lines, observations(text)?)
@@ -459,10 +460,7 @@ mod tests {
             .into_iter()
             .map(|(kind, cc, name, _, parent, names)| {
                 let mut p = Place {
-                    subtype: kind.into(),
-                    class: "town".into(),
-                    cc: cc.into(),
-                    region: "".into(),
+                    metadata: Arc::new(PlaceMetadata::new(kind, "town", cc, "")),
                     population: 100,
                     x: 1.,
                     y: 2.,
@@ -656,7 +654,7 @@ mod tests {
             Some(1)
         );
         // Norway's municipalities are counties in the index.
-        places[1].subtype = "county".into();
+        Arc::get_mut(&mut places[1].metadata).unwrap().subtype = "county".into();
         assert_eq!(
             bind(&places, &lines).find(&places, "Green District", "Former Coast", "fr"),
             Some(1)
@@ -667,7 +665,7 @@ mod tests {
             None
         );
         // A county cannot bind by its name and parents alone, as an unlinked settlement can.
-        places[0].subtype = "county".into();
+        Arc::get_mut(&mut places[0].metadata).unwrap().subtype = "county".into();
         let refs: Vec<_> = lines.iter().map(String::as_str).collect();
         assert_eq!(
             bind_text(&places, &refs, &evidence().to_string())
