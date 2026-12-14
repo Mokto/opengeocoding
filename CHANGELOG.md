@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.17.0](https://github.com/Mokto/opengeocoding/compare/v1.16.4...v1.17.0) (2026-12-14)
+
+
+### Features
+
+* find named UAE buildings in SearchAddress ([#660](https://github.com/Mokto/opengeocoding/issues/660)) ([9f19d68](https://github.com/Mokto/opengeocoding/commit/9f19d68e546289c916e2d19ef48e86a3a632b4d3))
+
+
+### Performance Improvements
+
+* compact place names, map the postcode trie and avoid place reads in reverse geocoding ([#665](https://github.com/Mokto/opengeocoding/issues/665)) ([d19f9ff](https://github.com/Mokto/opengeocoding/commit/d19f9ff36aa9c41609bd40267adecfe5de2a69ae))
+* inline single place name hashes and reserve room for synthetic provinces ([#663](https://github.com/Mokto/opengeocoding/issues/663)) ([60b9ea0](https://github.com/Mokto/opengeocoding/commit/60b9ea0a8234e2b5e445f2a3902a137f15d40edd))
+* map libpostal postcode graph entries to cut private serving memory ([#664](https://github.com/Mokto/opengeocoding/issues/664)) ([e032274](https://github.com/Mokto/opengeocoding/commit/e0322746bc4ef246e224975364066861293e8b9f))
+* map places.tsv and compact place names to cut private serving memory ([#662](https://github.com/Mokto/opengeocoding/issues/662)) ([a6fb208](https://github.com/Mokto/opengeocoding/commit/a6fb2085563102eafd273747a57b1765d1d9de80))
+* share repeated place metadata to cut private serving memory ([#659](https://github.com/Mokto/opengeocoding/issues/659)) ([fd5c3f1](https://github.com/Mokto/opengeocoding/commit/fd5c3f1de41062caa1eb373d0eb96e8635e4fc62))
+
 ## [1.16.4](https://github.com/Mokto/opengeocoding/compare/v1.16.3...v1.16.4) (2026-12-11)
 
 
