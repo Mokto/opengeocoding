@@ -424,7 +424,7 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::index::{NONE, PlaceMetadata};
+    use crate::index::{NONE, PlaceMetadata, PlaceName};
     use std::sync::Arc;
 
     fn bind_text(places: &[Place], lines: &[&str], text: &str) -> Result<History> {
@@ -466,8 +466,7 @@ mod tests {
                     y: 2.,
                     bbox: [1., 2., 1., 2.],
                     parent,
-                    primary: name.into(),
-                    names: names.into(),
+                    primary: PlaceName::owned(name, names),
                     en: NONE,
                     keys: Box::default(),
                     city_like: false,

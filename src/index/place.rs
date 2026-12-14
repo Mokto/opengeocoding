@@ -1,4 +1,5 @@
 use super::*;
+use tantivy::directory::OwnedBytes;
 
 pub(super) struct PlaceMetadata {
     pub(super) subtype: Box<str>,
@@ -18,6 +19,39 @@ impl PlaceMetadata {
     }
 }
 
+pub(super) struct PlaceName {
+    // Primary and language-name columns share one handle to the mapped TSV.
+    columns: OwnedBytes,
+    primary_len: usize,
+}
+
+impl PlaceName {
+    pub(super) fn owned(primary: &str, translations: &str) -> Self {
+        Self {
+            columns: OwnedBytes::new(format!("{primary}\t{translations}").into_bytes()),
+            primary_len: primary.len(),
+        }
+    }
+
+    fn translations(&self) -> &[u8] {
+        self.columns.get(self.primary_len + 1..).unwrap_or_default()
+    }
+}
+
+impl std::ops::Deref for PlaceName {
+    type Target = str;
+
+    fn deref(&self) -> &str {
+        std::str::from_utf8(&self.columns[..self.primary_len]).unwrap()
+    }
+}
+
+impl AsRef<str> for PlaceName {
+    fn as_ref(&self) -> &str {
+        self
+    }
+}
+
 pub(super) struct Place {
     pub(super) metadata: Arc<PlaceMetadata>,
     pub(super) population: u32,
@@ -25,10 +59,8 @@ pub(super) struct Place {
     pub(super) y: f32,
     pub(super) bbox: [f32; 4],
     pub(super) parent: u32,
-    pub(super) primary: Box<str>,
-    /// `language=name` pairs joined by SEP.
-    pub(super) names: Box<str>,
-    /// Where the English name starts in `names` (NONE: none): a country's names run to
+    pub(super) primary: PlaceName,
+    /// Where the English name starts in the translations (NONE: none): a country's names run to
     /// thousands of bytes, and every rendered address names its country.
     pub(super) en: u32,
     /// Sorted `name_key` hashes of all names, so exact-name checks don't re-fold them.
@@ -58,9 +90,14 @@ impl Place {
     }
 
     pub(super) fn name(&self, en: bool) -> &str {
-        match self.en {
-            at if en && at != NONE => self.names[at as usize..].split(SEP).next().unwrap_or(""),
-            _ => &self.primary,
+        if en && self.en != NONE {
+            let name = self.primary.translations()[self.en as usize..]
+                .split(|&b| b == SEP as u8)
+                .next()
+                .unwrap();
+            std::str::from_utf8(name).unwrap()
+        } else {
+            &self.primary
         }
     }
 
@@ -76,7 +113,10 @@ impl Place {
     }
 
     pub(super) fn pairs(&self) -> impl Iterator<Item = (&str, &str)> {
-        self.names.split(SEP).filter_map(|p| p.split_once('='))
+        std::str::from_utf8(self.primary.translations())
+            .unwrap()
+            .split(SEP)
+            .filter_map(|p| p.split_once('='))
     }
 
     pub(super) fn all_names(&self) -> impl Iterator<Item = &str> {
@@ -164,12 +204,12 @@ pub(super) fn iso_by_name(reference: &Value) -> HashMap<(&str, &str), &str> {
 /// names as it goes, and the places whose Wikidata item (the last column) has an ISO 3166-2
 /// code in `iso`, or the counties `named` codes by country and primary name, by place number.
 pub(super) fn load_places(
-    path: &Path,
+    bytes: OwnedBytes,
     iso: &HashMap<&str, &str>,
     named: &HashMap<(&str, &str), &str>,
 ) -> Result<(Vec<Place>, OwnCodes, history::History)> {
     use rayon::prelude::*;
-    let text = fs::read_to_string(path).with_context(|| path.display().to_string())?;
+    let text = std::str::from_utf8(&bytes).context("invalid UTF-8 in places.tsv")?;
     let lines: Vec<&str> = text.lines().collect();
     let settlements: std::collections::HashSet<(&str, &str, &str)> = lines
         .par_iter()
@@ -211,6 +251,10 @@ pub(super) fn load_places(
                     Arc::new(PlaceMetadata::new(subtype, class, cc, region))
                 },
             );
+            let start = c
+                .get(13)
+                .map_or(0, |p| p.as_ptr().addr() - text.as_ptr().addr());
+            let end = start + f(13).len() + c.get(14).map_or(0, |pairs| 1 + pairs.len());
             let mut place = Place {
                 metadata: metadata.clone(),
                 population: f(5).parse().unwrap_or(0),
@@ -218,8 +262,10 @@ pub(super) fn load_places(
                 y: num(7),
                 bbox: [num(8), num(9), num(10), num(11)],
                 parent: f(12).parse().unwrap_or(NONE),
-                primary: f(13).into(),
-                names: f(14).into(),
+                primary: PlaceName {
+                    columns: bytes.slice(start..end),
+                    primary_len: f(13).len(),
+                },
                 en: Place::english(f(14)),
                 keys: Box::default(),
                 city_like: false,

@@ -61,7 +61,7 @@ pub(in crate::index) fn irish_provinces(
                         b[3].max(p.bbox[3]),
                     ]
                 });
-            let names: Box<str> = format!("en={en}{SEP}ga={ga}").into();
+            let names = format!("en={en}{SEP}ga={ga}");
             let mut keys = vec![name_key(en), name_key(ga)];
             keys.sort_unstable();
             Some((
@@ -73,9 +73,8 @@ pub(in crate::index) fn irish_provinces(
                     y: members.iter().map(|p| p.y).sum::<f32>() / n,
                     bbox,
                     parent: first.parent,
-                    primary: en.into(),
+                    primary: PlaceName::owned(en, &names),
                     en: Place::english(&names),
-                    names,
                     keys: keys.into(),
                     city_like: false,
                     agglomeration: false,

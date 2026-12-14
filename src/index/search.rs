@@ -1242,7 +1242,7 @@ impl Index {
             "place_id": id,
             "country_code": pl.cc,
             "admin_level": pl.admin_level(),
-            "localname": pl.primary,
+            "localname": &*pl.primary,
             "names": names,
             "addresstype": pl.key(),
             "centroid": {"type": "Point", "coordinates": [pl.x, pl.y]},
