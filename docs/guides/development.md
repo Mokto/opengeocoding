@@ -10,6 +10,8 @@ Run commands from the repository root. For measurements, comparisons and load te
 
 Local builds require Rust 1.99+, Buf and a compiled libpostal installation. Native library/model paths are determined by libpostal's configure options. Nonstandard linker paths can be supplied through `RUSTFLAGS="-L native=/path/to/lib"`.
 
+Docker and CI apply [the postcode graph patch](../../src/libpostal/postcodes.patch) to the libpostal revision pinned in the Dockerfile. Stock libpostal still works, but loads the whole graph into heap memory. For comparable memory measurements, apply `patch -p1 < /path/to/opengeocoding/src/libpostal/postcodes.patch` in that revision's source directory before building libpostal. Keep the model files immutable while serving: the parser reads graph entries directly from a read-only mapping and falls back to heap storage if mapping fails.
+
 ```sh
 cargo build --locked --bin opengeocoding
 cargo test --locked

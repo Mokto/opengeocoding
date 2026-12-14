@@ -1,0 +1,142 @@
+--- a/src/address_parser.c
++++ b/src/address_parser.c
+@@ -288,3 +288,4 @@
+
+-    parser->postal_code_contexts = graph_read(postal_codes_file);
++    parser->postal_code_contexts = graph_read_postcodes(postal_codes_file);
++    fclose(postal_codes_file);
+
+@@ -294,4 +295,2 @@
+
+-    fclose(postal_codes_file);
+-
+     parser->context = address_parser_context_new();
+--- a/src/graph.h
++++ b/src/graph.h
+@@ -44,2 +44,5 @@
+     uint32_array *indices;
++    void *mapping;
++    size_t mapping_len;
++    unsigned char *mapped_indices;
+ } graph_t;
+@@ -66,2 +69,3 @@
+ graph_t *graph_read(FILE *f);
++graph_t *graph_read_postcodes(FILE *f);
+ graph_t *graph_load(char *path);
+--- a/src/graph.c
++++ b/src/graph.c
+@@ -2,2 +2,4 @@
+ #include "klib/ksort.h"
++#include <sys/mman.h>
++#include <sys/stat.h>
+
+@@ -48,2 +50,5 @@
+
++    if (self->mapped_indices != NULL) {
++        munmap(self->mapping, self->mapping_len);
++    }
+     free(self);
+@@ -95,3 +100,2 @@
+     uint32_t *indptr = self->indptr->a;
+-    uint32_t *indices = self->indices->a;
+
+@@ -110,3 +114,5 @@
+         size_t mid = (lo + hi) / 2;
+-        uint64_t val = indices[mid];
++        uint32_t val = self->mapped_indices != NULL
++            ? file_deserialize_uint32(self->mapped_indices + mid * sizeof(uint32_t))
++            : self->indices->a[mid];
+         if (val < j) {
+@@ -138,9 +144,6 @@
+
+-graph_t *graph_read(FILE *f) {
+-    graph_t *g = malloc(sizeof(graph_t));
++static graph_t *graph_read_internal(FILE *f, bool postcodes) {
++    graph_t *g = calloc(1, sizeof(graph_t));
+     if (g == NULL) return NULL;
+
+-    g->indptr = NULL;
+-    g->indices = NULL;
+-
+     if (!file_read_uint32(f, &g->m) ||
+@@ -153,3 +156,5 @@
+
+-    if (!file_read_uint64(f, &len_indptr)) {
++    if (!file_read_uint64(f, &len_indptr) || len_indptr == 0 ||
++        len_indptr > SIZE_MAX / sizeof(uint32_t) ||
++        (postcodes && len_indptr != (uint64_t)g->m + 1)) {
+         goto exit_graph_allocated;
+@@ -162,4 +167,6 @@
+
+-    for (int i = 0; i < len_indptr; i++) {
+-        if (!file_read_uint32(f, indptr->a + i)) {
++    g->indptr = indptr;
++    for (size_t i = 0; i < len_indptr; i++) {
++        if (!file_read_uint32(f, indptr->a + i) ||
++            (i == 0 ? indptr->a[i] != 0 : indptr->a[i] < indptr->a[i - 1])) {
+             goto exit_graph_allocated;
+@@ -169,8 +176,28 @@
+
+-    g->indptr = indptr;
+-
+     uint64_t len_indices;
+-
+-    if (!file_read_uint64(f, &len_indices)) {
++    if (!file_read_uint64(f, &len_indices) || len_indices != indptr->a[len_indptr - 1]) {
+         goto exit_graph_allocated;
++    }
++
++    if (postcodes && len_indices > 0) {
++        struct stat st;
++        off_t offset = ftello(f);
++        int fd = fileno(f);
++        if (offset >= 0 && fd >= 0 && fstat(fd, &st) == 0 && S_ISREG(st.st_mode)) {
++            if (offset > st.st_size || len_indices > (st.st_size - offset) / sizeof(uint32_t)) {
++                goto exit_graph_allocated;
++            }
++            // The trie before the graph ends at an arbitrary byte offset. Map from zero
++            // and decode only probed big-endian entries, without unaligned loads.
++            g->mapping_len = offset + len_indices * sizeof(uint32_t);
++            g->mapping = mmap(NULL, g->mapping_len, PROT_READ, MAP_PRIVATE, fd, 0);
++            if (g->mapping != MAP_FAILED) {
++                // Each query probes a few entries in scattered rows; sequential readahead
++                // otherwise brings in hundreds of MiB on the first thousand parses.
++                madvise(g->mapping, g->mapping_len, MADV_RANDOM);
++                g->mapped_indices = (unsigned char *)g->mapping + offset;
++                if (fseeko(f, g->mapping_len, SEEK_SET) != 0) goto exit_graph_allocated;
++                return g;
++            }
++        }
+     }
+@@ -182,4 +209,5 @@
+
+-    for (int i = 0; i < len_indices; i++) {
++    for (size_t i = 0; i < len_indices; i++) {
+         if (!file_read_uint32(f, indices->a + i)) {
++            uint32_array_destroy(indices);
+             goto exit_graph_allocated;
+@@ -200,2 +228,10 @@
+
++graph_t *graph_read(FILE *f) {
++    return graph_read_internal(f, false);
++}
++
++graph_t *graph_read_postcodes(FILE *f) {
++    return graph_read_internal(f, true);
++}
++
+ graph_t *graph_load(char *path) {
+@@ -213,3 +249,4 @@
+ bool graph_write(graph_t *self, FILE *f) {
+-    if (self == NULL || self->indptr == NULL || self->indices == NULL) {
++    if (self == NULL || self->indptr == NULL ||
++        (self->indices == NULL && self->mapped_indices == NULL)) {
+         return false;
+@@ -235,2 +272,7 @@
+
++    if (self->mapped_indices != NULL) {
++        uint64_t count = self->indptr->a[len_indptr - 1];
++        return file_write_uint64(f, count) &&
++            file_write_chars(f, (const char *)self->mapped_indices, count * sizeof(uint32_t));
++    }
+     uint64_t len_indices = (uint64_t)self->indices->n;

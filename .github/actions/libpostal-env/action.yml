@@ -13,18 +13,22 @@ runs:
       id: libpostal
       with:
         path: ${{ env.LIBPOSTAL_PREFIX }}
-        key: libpostal-datadir-${{ runner.os }}-${{ runner.arch }}-${{ env.LIBPOSTAL_COMMIT }}
+        key: libpostal-datadir-${{ runner.os }}-${{ runner.arch }}-${{ env.LIBPOSTAL_COMMIT }}-${{ hashFiles('src/libpostal/**') }}
     - name: Build libpostal
       if: steps.libpostal.outputs.cache-hit != 'true'
       shell: bash
       run: |
-        sudo apt-get update && sudo apt-get install -y --no-install-recommends autoconf automake libtool pkg-config
+        sudo apt-get update && sudo apt-get install -y --no-install-recommends autoconf automake libtool pkg-config patch
         mkdir /tmp/libpostal
         curl -fsSL --retry 3 "https://github.com/openvenues/libpostal/archive/${LIBPOSTAL_COMMIT}.tar.gz" \
           | tar -xz --strip-components=1 -C /tmp/libpostal
-        cd /tmp/libpostal && ./bootstrap.sh
+        cd /tmp/libpostal
+        patch -p1 --fuzz=0 < "$GITHUB_WORKSPACE/src/libpostal/postcodes.patch"
+        ./bootstrap.sh
         CFLAGS="-std=gnu99" ./configure --prefix="$LIBPOSTAL_PREFIX" --datadir="$LIBPOSTAL_MODELS" --disable-data-download ${{ runner.arch == 'ARM64' && '--disable-sse2' || '' }}
         make -j4 && make install
+        cc -iquote src -I. -DHAVE_CONFIG_H -DLIBPOSTAL_DATA_DIR='""' "$GITHUB_WORKSPACE/src/libpostal/test.c" -L"$LIBPOSTAL_PREFIX/lib" -lpostal -o test-postcodes
+        ./test-postcodes
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       id: models
       if: inputs.models == 'true'
