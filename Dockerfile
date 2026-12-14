@@ -1,12 +1,13 @@
 FROM rust:1.100.1-bookworm AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    autoconf automake libtool pkg-config curl ca-certificates \
+    autoconf automake libtool pkg-config patch curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 ARG LIBPOSTAL_COMMIT=25099c506612b34b23b1bfe286ca6321fcf06f35
+COPY src/libpostal/postcodes.patch /tmp/postcodes.patch
 RUN mkdir /tmp/libpostal && curl -fsSL --retry 3 \
     "https://github.com/openvenues/libpostal/archive/${LIBPOSTAL_COMMIT}.tar.gz" \
     | tar -xz --strip-components=1 -C /tmp/libpostal \
-    && cd /tmp/libpostal && ./bootstrap.sh \
+    && cd /tmp/libpostal && patch -p1 --fuzz=0 < /tmp/postcodes.patch && ./bootstrap.sh \
     && flags="" && case "$(uname -m)" in aarch64|arm64) flags="--disable-sse2";; esac \
     && CFLAGS="-std=gnu99" ./configure --prefix=/usr/local --datadir=/data --disable-data-download $flags \
     && make -j"$(nproc)" && make install \
