@@ -1189,6 +1189,7 @@ fn place_keys_inline_a_single_distinct_hash() {
 
 #[test]
 fn place_names_borrow_only_their_columns() {
+    assert!(size_of::<PlaceName>() <= 24);
     let text = "locality\ttown\tDE\t\t\t1\t1\t2\t1\t2\t1\t2\t\tKöln\tde=Köln\u{1f}en=Cologne\u{1f}fr=Cologne\tQ365\r\n\
                 locality\ttown\tDE\t\t\t1\t1\t2\t1\t2\t1\t2\t\tBonn";
     let bytes = OwnedBytes::new(text.as_bytes());

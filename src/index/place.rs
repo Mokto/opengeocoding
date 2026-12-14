@@ -20,21 +20,27 @@ impl PlaceMetadata {
 }
 
 pub(super) struct PlaceName {
-    // Primary and language-name columns share one handle to the mapped TSV.
-    columns: OwnedBytes,
-    primary_len: usize,
+    bytes: Arc<OwnedBytes>,
+    start: usize,
+    primary_len: u32,
+    columns_len: u32,
 }
 
 impl PlaceName {
     pub(super) fn owned(primary: &str, translations: &str) -> Self {
+        let bytes = format!("{primary}\t{translations}").into_bytes();
         Self {
-            columns: OwnedBytes::new(format!("{primary}\t{translations}").into_bytes()),
-            primary_len: primary.len(),
+            start: 0,
+            primary_len: primary.len().try_into().unwrap(),
+            columns_len: bytes.len().try_into().unwrap(),
+            bytes: Arc::new(OwnedBytes::new(bytes)),
         }
     }
 
     fn translations(&self) -> &[u8] {
-        self.columns.get(self.primary_len + 1..).unwrap_or_default()
+        self.bytes[self.start..self.start + self.columns_len as usize]
+            .get(self.primary_len as usize + 1..)
+            .unwrap_or_default()
     }
 }
 
@@ -42,7 +48,8 @@ impl std::ops::Deref for PlaceName {
     type Target = str;
 
     fn deref(&self) -> &str {
-        std::str::from_utf8(&self.columns[..self.primary_len]).unwrap()
+        std::str::from_utf8(&self.bytes[self.start..self.start + self.primary_len as usize])
+            .unwrap()
     }
 }
 
@@ -239,8 +246,13 @@ pub(super) fn load_places(
     named: &HashMap<(&str, &str), &str>,
 ) -> Result<(Vec<Place>, OwnCodes, history::History)> {
     use rayon::prelude::*;
+    let bytes = Arc::new(bytes);
     let text = std::str::from_utf8(&bytes).context("invalid UTF-8 in places.tsv")?;
     let lines: Vec<&str> = text.lines().collect();
+    anyhow::ensure!(
+        lines.iter().all(|line| u32::try_from(line.len()).is_ok()),
+        "oversized row in places.tsv"
+    );
     let settlements: std::collections::HashSet<(&str, &str, &str)> = lines
         .par_iter()
         .filter_map(|line| {
@@ -285,7 +297,7 @@ pub(super) fn load_places(
             let start = c
                 .get(13)
                 .map_or(0, |p| p.as_ptr().addr() - text.as_ptr().addr());
-            let end = start + f(13).len() + c.get(14).map_or(0, |pairs| 1 + pairs.len());
+            let columns_len = f(13).len() + c.get(14).map_or(0, |pairs| 1 + pairs.len());
             Place {
                 metadata: metadata.clone(),
                 population: f(5).parse().unwrap_or(0),
@@ -294,8 +306,10 @@ pub(super) fn load_places(
                 bbox: [num(8), num(9), num(10), num(11)],
                 parent: f(12).parse().unwrap_or(NONE),
                 primary: PlaceName {
-                    columns: bytes.slice(start..end),
-                    primary_len: f(13).len(),
+                    bytes: bytes.clone(),
+                    start,
+                    primary_len: f(13).len() as u32,
+                    columns_len: columns_len as u32,
                 },
                 en: Place::english(f(14)),
                 keys: NameKeys::new(f(13), f(14)),
