@@ -147,6 +147,7 @@ pub struct Index {
     /// Read only by a suggestion that asks for landmarks.
     landmarks: landmark::Landmarks,
     buildings: std::collections::BTreeMap<String, country::gl::Building>,
+    ae_buildings: HashMap<String, Option<country::ae::Building>>,
     /// `region_spelt`'s region names of a country as words, made when first asked for.
     region_words: Mutex<HashMap<String, RegionWords>>,
     region_named: Mutex<HashMap<String, Option<Box<str>>>>,
@@ -903,6 +904,7 @@ impl Index {
                 .iter()
                 .map(|byte| format!("{byte:02x}"))
                 .collect();
+        let ae_buildings = country::ae::load(&dir.join(country::ae::FILE), &places)?;
         let buildings = country::gl::load(&dir.join(country::gl::FILE), places.len())?;
         Ok(Index {
             searcher,
@@ -945,6 +947,7 @@ impl Index {
             suggest: Default::default(),
             landmarks,
             buildings,
+            ae_buildings,
             region_words: Mutex::default(),
             region_named: Mutex::default(),
         })

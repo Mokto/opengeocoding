@@ -18,6 +18,7 @@ fn builder_hash() -> String {
                 "src/index/reverse.rs",
                 "src/index/landmark.rs",
                 "src/index/ranges.rs",
+                "src/index/country/ae.rs",
                 "src/index/country/au.rs",
                 "src/index/country/br.rs",
                 "src/index/country/ca_us.rs",

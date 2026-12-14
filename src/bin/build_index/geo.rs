@@ -8,6 +8,66 @@ use std::{
 };
 use tantivy::directory::{Directory, MmapDirectory, OwnedBytes};
 
+pub(super) fn valid_ring(ring: &[(f64, f64)]) -> bool {
+    if !(4..=64).contains(&ring.len()) || ring.first() != ring.last() {
+        return false;
+    }
+    let (x0, y0) = ring[0];
+    if !ring.iter().all(|&(x, y)| {
+        (-180.0..=180.0).contains(&x)
+            && (-90.0..=90.0).contains(&y)
+            && (x - x0).abs() <= 0.006
+            && (y - y0).abs() <= 0.003
+    }) {
+        return false;
+    }
+    let fixed: Vec<_> = ring
+        .iter()
+        .map(|&(x, y)| {
+            (
+                ((x - x0) * 1e7).round() as i64,
+                ((y - y0) * 1e7).round() as i64,
+            )
+        })
+        .collect();
+    let cross = |(ax, ay), (bx, by), (cx, cy)| (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    let edges: Vec<_> = fixed.windows(2).map(|w| (w[0], w[1])).collect();
+    if edges.iter().map(|&(a, b)| cross((0, 0), a, b)).sum::<i64>() == 0 {
+        return false;
+    }
+    let overlaps = |a: i64, b: i64, c: i64, d: i64| a.min(b) <= c.max(d) && c.min(d) <= a.max(b);
+    for (i, &(a, b)) in edges.iter().enumerate() {
+        if a == b {
+            return false;
+        }
+        for &(c, d) in edges
+            .iter()
+            .take(if i == 0 { edges.len() - 1 } else { edges.len() })
+            .skip(i + 2)
+        {
+            if overlaps(a.0, b.0, c.0, d.0)
+                && overlaps(a.1, b.1, c.1, d.1)
+                && cross(a, b, c).signum() * cross(a, b, d).signum() <= 0
+                && cross(c, d, a).signum() * cross(c, d, b).signum() <= 0
+            {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+pub(super) fn ring_contains(ring: &[(f64, f64)], (x, y): (f64, f64)) -> bool {
+    ring.windows(2)
+        .filter(|w| {
+            let [(ax, ay), (bx, by)] = [w[0], w[1]];
+            (ay > y) != (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)
+        })
+        .count()
+        % 2
+        == 1
+}
+
 /// Vertices are stored as 1e-7 degree integers (about 1 cm), half the size of f64 pairs.
 const FIXED: f64 = 1e7;
 

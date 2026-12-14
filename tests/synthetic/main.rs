@@ -1590,6 +1590,7 @@ async fn resolve_follows_the_authored_facts() {
     let resolver = Resolver::open(dir()).unwrap();
     an_address_range_answers_a_number_the_index_lacks_but_never_a_good_match(&resolver).await;
     world::lv::check_search(&resolver).await;
+    world::ae::check_search(&resolver).await;
     world::gl::check_search(&resolver).await;
     world::kr::check_short_provinces(&resolver).await;
     world::kr::check_licensing_search(&resolver).await;

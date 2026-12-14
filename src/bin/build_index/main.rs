@@ -32,7 +32,7 @@ use arrow_array::{
 use geo::{Assigner, KINDS, Poly, PolyFile, wkb_line, wkb_point, wkb_polygons};
 use hashbrown::HashTable;
 use opengeocoding::index::{
-    country::{au, br, kr, nc},
+    country::{ae, au, br, kr, nc},
     reverse::{self, StreetSpill, street_edges},
     schema::{
         self, Bucket, Num, NumberSpill, TOWN_CITY, fold, fold_into, held_slot, pack, pc_norm,
@@ -1312,6 +1312,7 @@ struct Shared<'a> {
     covered: Mutex<HashMap<[u8; 2], u64>>,
     // ponytail: global folded pairs preserve old houses across places; place-aware alias identity would admit more homonyms.
     korea_lots: Mutex<korea_lots::Pending>,
+    ae_buildings: Mutex<Vec<ae::Building>>,
     /// Address rows without a country and with no place, per country of their region.
     placeless: Mutex<HashMap<[u8; 2], u64>>,
 }
@@ -1337,6 +1338,7 @@ impl<'a> Shared<'a> {
             rows: AtomicU64::new(0),
             covered: Mutex::default(),
             korea_lots: Mutex::default(),
+            ae_buildings: Mutex::default(),
             placeless: Mutex::default(),
         }
     }
@@ -2637,6 +2639,17 @@ fn build(args: &[String]) {
             "osm {d} ({files} files, {} rows)",
             shared.rows.swap(0, Relaxed)
         ));
+    }
+    let mut buildings = std::mem::take(&mut *shared.ae_buildings.lock().unwrap());
+    if !buildings.is_empty() {
+        buildings.sort_unstable_by(|a, b| (a.way, &a.name).cmp(&(b.way, &b.name)));
+        buildings.dedup();
+        std::fs::write(
+            Path::new(out).join(ae::FILE),
+            serde_json::to_vec(&buildings).unwrap(),
+        )
+        .unwrap();
+        lap(&format!("UAE building names ({})", buildings.len()));
     }
     let mut placeless: Vec<_> = shared.placeless.lock().unwrap().drain().collect();
     placeless.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));

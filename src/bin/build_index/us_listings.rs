@@ -1,4 +1,8 @@
-use super::{Assigner, Place, col, read, tasks, text, wkb_point};
+use super::{
+    Assigner, Place, col,
+    geo::{ring_contains, valid_ring},
+    read, tasks, text, wkb_point,
+};
 use arrow_array::{Array, cast::AsArray};
 use opengeocoding::index::country::us::{
     LISTED_FOOTPRINT_SUFFIX, LISTED_HOUSES, listed_civic, listed_house_key, municipal_listing_key,
@@ -243,66 +247,8 @@ fn municipality_from_listings<'a>(
     best
 }
 
-fn valid_ring(ring: &[(f64, f64)]) -> bool {
-    if !(4..=64).contains(&ring.len()) || ring.first() != ring.last() {
-        return false;
-    }
-    let (x0, y0) = ring[0];
-    if !ring.iter().all(|&(x, y)| {
-        (-180.0..=180.0).contains(&x)
-            && (-90.0..=90.0).contains(&y)
-            && (x - x0).abs() <= 0.006
-            && (y - y0).abs() <= 0.003
-    }) {
-        return false;
-    }
-    let fixed: Vec<_> = ring
-        .iter()
-        .map(|&(x, y)| {
-            (
-                ((x - x0) * 1e7).round() as i64,
-                ((y - y0) * 1e7).round() as i64,
-            )
-        })
-        .collect();
-    let cross = |(ax, ay), (bx, by), (cx, cy)| (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-    let edges: Vec<_> = fixed.windows(2).map(|w| (w[0], w[1])).collect();
-    if edges.iter().map(|&(a, b)| cross((0, 0), a, b)).sum::<i64>() == 0 {
-        return false;
-    }
-    let overlaps = |a: i64, b: i64, c: i64, d: i64| a.min(b) <= c.max(d) && c.min(d) <= a.max(b);
-    for (i, &(a, b)) in edges.iter().enumerate() {
-        if a == b {
-            return false;
-        }
-        for &(c, d) in edges
-            .iter()
-            .take(if i == 0 { edges.len() - 1 } else { edges.len() })
-            .skip(i + 2)
-        {
-            if overlaps(a.0, b.0, c.0, d.0)
-                && overlaps(a.1, b.1, c.1, d.1)
-                && cross(a, b, c).signum() * cross(a, b, d).signum() <= 0
-                && cross(c, d, a).signum() * cross(c, d, b).signum() <= 0
-            {
-                return false;
-            }
-        }
-    }
-    true
-}
-
 fn inside_building(ring: &[(f64, f64)], points: &[Point<'_>]) -> Option<u64> {
-    let contains = |(x, y)| {
-        ring.windows(2)
-            .filter(|w| {
-                let [(ax, ay), (bx, by)] = [w[0], w[1]];
-                (ay > y) != (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)
-            })
-            .count()
-            % 2
-            == 1
-    };
+    let contains = |p| ring_contains(ring, p);
     let inside: Vec<_> = points.iter().filter(|p| contains((p.x, p.y))).collect();
     inside
         .iter()

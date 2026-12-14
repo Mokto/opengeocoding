@@ -2,7 +2,7 @@
 //! extracts. Both feed the same `Sink` as Overture rows, so a house number that several sources
 //! hold on the same street collapses to one FST key.
 use super::{
-    Shared, Sink, country,
+    Shared, Sink, ae, country, geo,
     landmarks::{self, Landmark},
     numbers_with_unit,
     progress::{self, Progress},
@@ -1175,6 +1175,8 @@ pub fn osm(dir: &Path, shared: &Shared, first: u32) -> (usize, Vec<Landmark>) {
         member_ways.par_sort_unstable();
         member_ways.dedup();
 
+        let uae = ae::extract(path);
+        let buildings = Mutex::new(vec![]);
         let (refs, firsts, interps, packed) = (
             Mutex::new(vec![]),
             Mutex::new(vec![]),
@@ -1201,6 +1203,14 @@ pub fn osm(dir: &Path, shared: &Shared, first: u32) -> (usize, Vec<Landmark>) {
                     if let Some(i) = Interp::from(&w, kinds.tags(table, w.raw_tags())) {
                         mine.0.extend(&i.refs);
                         interp.0.push(i);
+                    }
+                    if uae {
+                        let names = ae::names(w.tags());
+                        if !names.is_empty() {
+                            let nodes: Vec<_> = w.refs().collect();
+                            mine.0.extend(&nodes);
+                            buildings.lock().unwrap().push((w.id(), names, nodes));
+                        }
                     }
                     let member = member_ways.binary_search(&w.id()).is_ok();
                     let addr = Addr::from(kinds.tags(table, w.raw_tags()));
@@ -1313,6 +1323,41 @@ pub fn osm(dir: &Path, shared: &Shared, first: u32) -> (usize, Vec<Landmark>) {
             let v = coords[k].load(Relaxed);
             (v != u64::MAX).then(|| unpack(v))
         };
+        for (way, names, nodes) in buildings.into_inner().unwrap() {
+            let Some(ring) = nodes.into_iter().map(coord).collect::<Option<Vec<_>>>() else {
+                continue;
+            };
+            if !geo::valid_ring(&ring) {
+                continue;
+            }
+            let Some((x, y)) = centroid(vec![ring.clone()]) else {
+                continue;
+            };
+            let point = [x as f32, y as f32];
+            if !geo::ring_contains(&ring, (point[0] as f64, point[1] as f64))
+                || !shared.assigner.within(x, y)
+            {
+                continue;
+            }
+            // Coastal buildings can fall outside the land mask. Search also checks the territorial polygon.
+            if let Some(place) = shared
+                .assigner
+                .place(x, y)
+                .or_else(|| shared.assigner.region(x, y, *b"AE"))
+                && shared.countries[place as usize] == *b"AE"
+            {
+                shared
+                    .ae_buildings
+                    .lock()
+                    .unwrap()
+                    .extend(names.into_iter().map(|name| ae::Building {
+                        way,
+                        name,
+                        place,
+                        point,
+                    }));
+            }
+        }
         interps.par_iter().for_each_init(
             || Sink::new(shared).ranked(2),
             |sink, i| {
