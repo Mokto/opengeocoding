@@ -4,7 +4,7 @@ use std::sync::LazyLock;
 
 /// ISO 3166-2:IE's four provinces, above the counties that are Overture's Irish regions: code,
 /// English and Irish name, and counties.
-const IRISH_PROVINCES: [(&str, &str, &str, &[&str]); 4] = [
+pub(in crate::index) const IRISH_PROVINCES: [(&str, &str, &str, &[&str]); 4] = [
     (
         "IE-C",
         "Connacht",
@@ -62,8 +62,6 @@ pub(in crate::index) fn irish_provinces(
                     ]
                 });
             let names = format!("en={en}{SEP}ga={ga}");
-            let mut keys = vec![name_key(en), name_key(ga)];
-            keys.sort_unstable();
             Some((
                 code.to_string(),
                 Place {
@@ -75,7 +73,7 @@ pub(in crate::index) fn irish_provinces(
                     parent: first.parent,
                     primary: PlaceName::owned(en, &names),
                     en: Place::english(&names),
-                    keys: keys.into(),
+                    keys: NameKeys::new(en, &names),
                     city_like: false,
                     agglomeration: false,
                     settlement_twin: false,

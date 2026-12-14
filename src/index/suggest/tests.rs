@@ -40,7 +40,7 @@ fn a_place_added_from_geonames_weighs_a_localitys_unknown_size() {
         parent: NONE,
         primary: PlaceName::owned("Huyện Lâm Hà", ""),
         en: Place::english(""),
-        keys: Box::default(),
+        keys: NameKeys::new("Huyện Lâm Hà", ""),
         city_like: false,
         agglomeration: false,
         settlement_twin: false,
