@@ -67,6 +67,7 @@ pub const WIKIDATA: &[(&str, &str)] = &[
 ];
 
 mod ad;
+pub(super) mod ae;
 mod al;
 mod at;
 mod au;
@@ -133,6 +134,7 @@ mod za;
 pub static PLACES: LazyLock<Vec<Place>> = LazyLock::new(|| {
     [
         ad::PLACES,
+        ae::PLACES,
         al::PLACES,
         at::PLACES,
         au::PLACES,
@@ -758,6 +760,7 @@ pub fn write_release(dir: &Path) {
             (p.id, p.subtype, true, true, p.lon, p.lat, r)
         })
         .chain(AREAS.iter().copied())
+        .chain(ae::AREAS.iter().copied())
         .chain(au::AREAS.iter().copied())
         .chain(dk::AREAS.iter().copied())
         .chain(ca::AREAS.iter().copied())
@@ -1205,6 +1208,7 @@ pub fn write_osm(dir: &Path) {
     };
     for f in FEATURES
         .iter()
+        .chain(ae::FEATURES)
         .chain(uy::FEATURES)
         .chain(au::FEATURES)
         .chain(br::FEATURES)
@@ -1277,5 +1281,5 @@ pub fn write_osm(dir: &Path) {
     blob(&mut file, "OSMData", &block(3, &way_messages, &table));
     blob(&mut file, "OSMData", &block(4, &relations, &table));
     std::fs::create_dir_all(dir).unwrap();
-    std::fs::write(dir.join("landmarks.osm.pbf"), file).unwrap();
+    std::fs::write(dir.join("gcc-states.osm.pbf"), file).unwrap();
 }

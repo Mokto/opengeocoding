@@ -1,5 +1,5 @@
 use crate::index::country::{
-    au, ca, ca_us, de, dk, ee, es, gb, gr, hk_mo, id, ie, r#in, is, it, jp, ps, pt, ro, si, tw,
+    ae, au, ca, ca_us, de, dk, ee, es, gb, gr, hk_mo, id, ie, r#in, is, it, jp, ps, pt, ro, si, tw,
     us_search,
 };
 use crate::{
@@ -253,6 +253,17 @@ impl Resolver {
                 {
                     found = format_response(&core.index.render(&hit, true))?;
                     METRICS.tiers.with_label_values(&["korean_locality"]).inc();
+                }
+                if found.address_details.as_option().is_none_or(|d| {
+                    d.road.is_empty()
+                        && d.house_number.is_empty()
+                        && d.house_name.is_empty()
+                        && (d.country_code.is_empty() || d.country_code == "ae")
+                }) && let Some((value, exact)) = ae::address(&core.index, &query)
+                {
+                    found = format_response(&value)?;
+                    found.good_match = exact;
+                    METRICS.tiers.with_label_values(&["uae_building"]).inc();
                 }
                 own_regions(&mut found);
                 // Rewrites and direct fallbacks must also respect the original geographic context.

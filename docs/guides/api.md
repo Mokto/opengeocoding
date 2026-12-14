@@ -86,6 +86,12 @@ curl http://localhost:11121/opengeocoding.OpenGeocoding/RetrieveSuggestion \
 
 Empty IDs, NUL characters and IDs over 256 bytes return `invalid_argument`. Unknown, malformed or stale nonempty IDs return `not_found`. IDs are opaque references, not authorization tokens. The service still requires an authenticated proxy or a trusted network.
 
+### UAE named buildings
+
+`SearchAddress` can return a mapped building for `Liberty House, Dubai, UAE`. Use a complete building name, one or more matching locality or emirate names and an explicit UAE country, separated by commas. Arabic commas are accepted. Names are compared ignoring case and repeated whitespace, not by fuzzy or partial matching. A name shared by multiple indexed buildings does not select one, even if a qualifier could distinguish them.
+
+The point is inside the mapped footprint, not a verified entrance. The result sets `houseName`, not a road or house number. A leading numeric unit or floor label (`Unit 709, Level 7, Liberty House, Dubai, UAE`) leaves `goodMatch` false: only the building is located. An unrecognized district, free zone or other extra component prevents the building match. Existing street and house answers take precedence. This lookup does not add suggestions or reverse results.
+
 ### Greenland building references
 
 `B-123, Nuuk, Greenland` and `Nuuk, B-123, Greenland` address a building reference, not postal house 123. The pinned Asiaq basemap source covers Qaqortoq, Nuuk, Sisimiut, Aasiaat, Ilulissat and Tasiilaq. Search returns the verified identifier in `house_name`; `house_number` and `road` remain empty. The point is an interior roof-outline anchor, not a dwelling or entrance. In a covered town, an absent identifier abstains rather than falling through to a numeric house lookup. Other query forms and towns retain the ordinary lookup path.
