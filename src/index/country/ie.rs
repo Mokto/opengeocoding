@@ -67,10 +67,7 @@ pub(in crate::index) fn irish_provinces(
             Some((
                 code.to_string(),
                 Place {
-                    subtype: "macroregion".into(),
-                    class: "".into(),
-                    cc: first.cc.clone(),
-                    region: "".into(),
+                    metadata: Arc::new(PlaceMetadata::new("macroregion", "", &first.cc, "")),
                     population: members.iter().map(|p| p.population).sum(),
                     x: members.iter().map(|p| p.x).sum::<f32>() / n,
                     y: members.iter().map(|p| p.y).sum::<f32>() / n,

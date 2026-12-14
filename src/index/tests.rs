@@ -1195,7 +1195,11 @@ fn an_administrative_settlement_twin_needs_the_same_source_identity_and_geograph
     std::fs::write(&path, text).unwrap();
     let (places, _, _) = load_places(&path, &HashMap::new(), &HashMap::new()).unwrap();
     std::fs::remove_file(path).unwrap();
+    assert!(Arc::ptr_eq(&places[1].metadata, &places[5].metadata));
     for (place, row) in places.iter().zip(rows) {
+        assert_eq!(&*place.subtype, row.0);
+        assert_eq!(&*place.cc, row.1.to_lowercase());
+        assert_eq!(&*place.region, row.2);
         assert_eq!(place.settlement_twin, row.4, "{row:?}");
     }
 }
