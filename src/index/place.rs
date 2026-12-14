@@ -52,6 +52,39 @@ impl AsRef<str> for PlaceName {
     }
 }
 
+fn name_pairs(names: &str) -> impl Iterator<Item = (&str, &str)> {
+    names.split(SEP).filter_map(|p| p.split_once('='))
+}
+
+pub(super) enum NameKeys {
+    One(u64),
+    Many(Box<[u64]>),
+}
+
+impl NameKeys {
+    pub(super) fn new(primary: &str, names: &str) -> Self {
+        let first = name_key(primary);
+        let mut keys: Vec<_> = name_pairs(names)
+            .map(|(_, name)| name_key(name))
+            .filter(|&key| key != first)
+            .collect();
+        if keys.is_empty() {
+            return Self::One(first);
+        }
+        keys.push(first);
+        keys.sort_unstable();
+        keys.dedup();
+        Self::Many(keys.into())
+    }
+
+    pub(super) fn as_slice(&self) -> &[u64] {
+        match self {
+            Self::One(key) => std::slice::from_ref(key),
+            Self::Many(keys) => keys,
+        }
+    }
+}
+
 pub(super) struct Place {
     pub(super) metadata: Arc<PlaceMetadata>,
     pub(super) population: u32,
@@ -64,7 +97,7 @@ pub(super) struct Place {
     /// thousands of bytes, and every rendered address names its country.
     pub(super) en: u32,
     /// Sorted `name_key` hashes of all names, so exact-name checks don't re-fold them.
-    pub(super) keys: Box<[u64]>,
+    pub(super) keys: NameKeys,
     /// A county that is a city in all but name: Overture has Birmingham only as a county with
     /// a same-named neighbourhood inside, and no locality.
     pub(super) city_like: bool,
@@ -86,7 +119,7 @@ impl std::ops::Deref for Place {
 
 impl Place {
     pub(super) fn named(&self, key: u64) -> bool {
-        self.keys.binary_search(&key).is_ok()
+        self.keys.as_slice().binary_search(&key).is_ok()
     }
 
     pub(super) fn name(&self, en: bool) -> &str {
@@ -113,10 +146,7 @@ impl Place {
     }
 
     pub(super) fn pairs(&self) -> impl Iterator<Item = (&str, &str)> {
-        std::str::from_utf8(self.primary.translations())
-            .unwrap()
-            .split(SEP)
-            .filter_map(|p| p.split_once('='))
+        name_pairs(std::str::from_utf8(self.primary.translations()).unwrap())
     }
 
     pub(super) fn all_names(&self) -> impl Iterator<Item = &str> {
@@ -238,7 +268,8 @@ pub(super) fn load_places(
             Some((i as u32, code.to_string()))
         })
         .collect();
-    let places: Vec<Place> = lines
+    let mut places = Vec::with_capacity(lines.len() + ie::IRISH_PROVINCES.len());
+    lines
         .par_iter()
         // Rayon creates a fresh pool per job, not per thread. Tiny jobs defeat sharing.
         .with_min_len(250_000)
@@ -255,7 +286,7 @@ pub(super) fn load_places(
                 .get(13)
                 .map_or(0, |p| p.as_ptr().addr() - text.as_ptr().addr());
             let end = start + f(13).len() + c.get(14).map_or(0, |pairs| 1 + pairs.len());
-            let mut place = Place {
+            Place {
                 metadata: metadata.clone(),
                 population: f(5).parse().unwrap_or(0),
                 x: num(6),
@@ -267,19 +298,14 @@ pub(super) fn load_places(
                     primary_len: f(13).len(),
                 },
                 en: Place::english(f(14)),
-                keys: Box::default(),
+                keys: NameKeys::new(f(13), f(14)),
                 city_like: false,
                 agglomeration: false,
                 settlement_twin: matches!(f(0), "county" | "region" | "macroregion")
                     && settlements.contains(&(f(2), f(3), f(15))),
-            };
-            let mut keys: Vec<u64> = place.all_names().map(name_key).collect();
-            keys.sort_unstable();
-            keys.dedup();
-            place.keys = keys.into();
-            place
+            }
         })
-        .collect();
+        .collect_into_vec(&mut places);
     let history = history::History::load(&places, &lines)?;
     Ok((places, own, history))
 }

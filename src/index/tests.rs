@@ -1175,11 +1175,25 @@ fn names_and_codes() {
 }
 
 #[test]
+fn place_keys_inline_a_single_distinct_hash() {
+    assert!(size_of::<NameKeys>() <= size_of::<Box<[u64]>>());
+    for names in ["", "de=Bonn\u{1f}en=BONN"] {
+        let keys = NameKeys::new("Bonn", names);
+        assert!(matches!(keys, NameKeys::One(key) if key == name_key("Bonn")));
+    }
+    let keys = NameKeys::new("Köln", "de=Köln\u{1f}en=Cologne\u{1f}fr=Cologne");
+    let mut expected = [name_key("Köln"), name_key("Cologne")];
+    expected.sort_unstable();
+    assert_eq!(keys.as_slice(), expected);
+}
+
+#[test]
 fn place_names_borrow_only_their_columns() {
     let text = "locality\ttown\tDE\t\t\t1\t1\t2\t1\t2\t1\t2\t\tKöln\tde=Köln\u{1f}en=Cologne\u{1f}fr=Cologne\tQ365\r\n\
                 locality\ttown\tDE\t\t\t1\t1\t2\t1\t2\t1\t2\t\tBonn";
     let bytes = OwnedBytes::new(text.as_bytes());
     let (places, _, _) = load_places(bytes, &HashMap::new(), &HashMap::new()).unwrap();
+    assert!(places.capacity() >= places.len() + ie::IRISH_PROVINCES.len());
     let city = &places[0];
     assert_eq!(
         city.primary.as_ptr(),

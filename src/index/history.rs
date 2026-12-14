@@ -323,7 +323,7 @@ impl History {
             if !settlement && place.subtype.as_ref() != "county" {
                 continue;
             }
-            for key in &place.keys {
+            for key in place.keys.as_slice() {
                 for &r in names.get(key).into_iter().flatten() {
                     let record = &records[r];
                     let mut at = i as u32;
@@ -424,7 +424,7 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::index::{NONE, PlaceMetadata, PlaceName};
+    use crate::index::{NONE, NameKeys, PlaceMetadata, PlaceName};
     use std::sync::Arc;
 
     fn bind_text(places: &[Place], lines: &[&str], text: &str) -> Result<History> {
@@ -458,26 +458,19 @@ mod tests {
         let lines = rows.iter().map(|r| format!("{}\t{}", r.2, r.3)).collect();
         let places = rows
             .into_iter()
-            .map(|(kind, cc, name, _, parent, names)| {
-                let mut p = Place {
-                    metadata: Arc::new(PlaceMetadata::new(kind, "town", cc, "")),
-                    population: 100,
-                    x: 1.,
-                    y: 2.,
-                    bbox: [1., 2., 1., 2.],
-                    parent,
-                    primary: PlaceName::owned(name, names),
-                    en: NONE,
-                    keys: Box::default(),
-                    city_like: false,
-                    agglomeration: false,
-                    settlement_twin: false,
-                };
-                let mut keys: Vec<_> = p.all_names().map(name_key).collect();
-                keys.sort_unstable();
-                keys.dedup();
-                p.keys = keys.into();
-                p
+            .map(|(kind, cc, name, _, parent, names)| Place {
+                metadata: Arc::new(PlaceMetadata::new(kind, "town", cc, "")),
+                population: 100,
+                x: 1.,
+                y: 2.,
+                bbox: [1., 2., 1., 2.],
+                parent,
+                primary: PlaceName::owned(name, names),
+                en: NONE,
+                keys: NameKeys::new(name, names),
+                city_like: false,
+                agglomeration: false,
+                settlement_twin: false,
             })
             .collect();
         (places, lines)
