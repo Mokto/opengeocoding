@@ -764,7 +764,11 @@ impl Index {
         let mut iso = iso_by_item(&reference, "iso3166_2");
         iso.extend(&below);
         let named = iso_by_name(&reference);
-        let (mut places, own, history) = load_places(&dir.join("places.tsv"), &iso, &named)?;
+        let (mut places, own, history) = {
+            use tantivy::directory::Directory;
+            let file = mmap.open_read(Path::new("places.tsv"))?;
+            load_places(file.read_bytes()?, &iso, &named)?
+        };
         let (below_region, own): (Vec<_>, Vec<_>) = own.into_iter().partition(|(_, code)| {
             reference["iso3166_2_lvl6"].get(code).is_some()
                 || reference["iso3166_2_lvl6_names"].get(code).is_some()

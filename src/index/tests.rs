@@ -1,4 +1,5 @@
 use super::*;
+use tantivy::directory::OwnedBytes;
 
 #[test]
 fn refuses_another_builders_index() {
@@ -1174,6 +1175,35 @@ fn names_and_codes() {
 }
 
 #[test]
+fn place_names_borrow_only_their_columns() {
+    let text = "locality\ttown\tDE\t\t\t1\t1\t2\t1\t2\t1\t2\t\tKöln\tde=Köln\u{1f}en=Cologne\u{1f}fr=Cologne\tQ365\r\n\
+                locality\ttown\tDE\t\t\t1\t1\t2\t1\t2\t1\t2\t\tBonn";
+    let bytes = OwnedBytes::new(text.as_bytes());
+    let (places, _, _) = load_places(bytes, &HashMap::new(), &HashMap::new()).unwrap();
+    let city = &places[0];
+    assert_eq!(
+        city.primary.as_ptr(),
+        text[text.find("Köln").unwrap()..].as_ptr()
+    );
+    assert_eq!(&*city.primary, "Köln");
+    assert_eq!(city.name(true), "Cologne");
+    assert_eq!(
+        city.all_names().collect::<Vec<_>>(),
+        ["Köln", "Köln", "Cologne", "Cologne"]
+    );
+    assert_eq!(places[1].name(true), "Bonn");
+    assert_eq!(places[1].pairs().count(), 0);
+    assert!(
+        load_places(
+            OwnedBytes::new(vec![0xff]),
+            &HashMap::new(),
+            &HashMap::new()
+        )
+        .is_err()
+    );
+}
+
+#[test]
 fn an_administrative_settlement_twin_needs_the_same_source_identity_and_geography() {
     let rows = [
         ("locality", "GB", "GB-WLS", "Q999900001", false),
@@ -1191,10 +1221,12 @@ fn an_administrative_settlement_twin_needs_the_same_source_identity_and_geograph
             format!("{kind}\t\t{cc}\t{region}\t0\t100\t1\t2\t1\t2\t1\t2\t\tTwinport\t\t{item}\n")
         })
         .collect();
-    let path = std::env::temp_dir().join(format!("settlement-twins-{}.tsv", std::process::id()));
-    std::fs::write(&path, text).unwrap();
-    let (places, _, _) = load_places(&path, &HashMap::new(), &HashMap::new()).unwrap();
-    std::fs::remove_file(path).unwrap();
+    let (places, _, _) = load_places(
+        OwnedBytes::new(text.into_bytes()),
+        &HashMap::new(),
+        &HashMap::new(),
+    )
+    .unwrap();
     assert!(Arc::ptr_eq(&places[1].metadata, &places[5].metadata));
     for (place, row) in places.iter().zip(rows) {
         assert_eq!(&*place.subtype, row.0);
@@ -1225,19 +1257,13 @@ fn subdivisions_are_named_by_the_item_in_the_last_column() {
                 .is_some_and(|(cc, rest)| cc.len() == 2 && !rest.is_empty())
         );
     }
-    let path = std::env::temp_dir().join(format!("places-test-{}.tsv", std::process::id()));
     let (item, code) = iso.iter().next().unwrap();
-    // 15 columns, then the item; a place with no names still has its names column
-    std::fs::write(
-        &path,
-        format!(
-            "county\t\tUG\tUG-C\t2\t0\t1\t2\t1\t2\t1\t2\t\tKampala\t\t{item}\n\
-                 county\t\tUG\tUG-C\t2\t0\t1\t2\t1\t2\t1\t2\t\tMpigi\ten=Mpigi\tQ0\n"
-        ),
-    )
-    .unwrap();
-    let (places, own, _) = load_places(&path, &iso, &HashMap::new()).unwrap();
-    std::fs::remove_file(&path).unwrap();
+    let text = format!(
+        "county\t\tUG\tUG-C\t2\t0\t1\t2\t1\t2\t1\t2\t\tKampala\t\t{item}\n\
+         county\t\tUG\tUG-C\t2\t0\t1\t2\t1\t2\t1\t2\t\tMpigi\ten=Mpigi\tQ0\n"
+    );
+    let (places, own, _) =
+        load_places(OwnedBytes::new(text.into_bytes()), &iso, &HashMap::new()).unwrap();
     assert_eq!(places.len(), 2);
     assert_eq!(own, [(0, code.to_string())]);
 }
@@ -1248,16 +1274,11 @@ fn counties_without_an_item_are_coded_by_country_and_name() {
     let named = iso_by_name(&reference);
     assert_eq!(named[&("GB", "Kent")], "GB-KEN");
     assert_eq!(named[&("GB", "Westminster")], "GB-WSM");
-    let path = std::env::temp_dir().join(format!("places-named-{}.tsv", std::process::id()));
-    std::fs::write(
-        &path,
-        "county\t\tGB\tGB-ENG\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\ten=Kent\t\n\
+    let text = "county\t\tGB\tGB-ENG\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\ten=Kent\t\n\
          locality\ttown\tGB\tGB-ENG\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\t\t\n\
-         county\t\tUS\tUS-WA\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\t\t\n",
-    )
-    .unwrap();
-    let (_, own, _) = load_places(&path, &HashMap::new(), &named).unwrap();
-    std::fs::remove_file(&path).unwrap();
+         county\t\tUS\tUS-WA\t2\t0\t1\t2\t1\t2\t1\t2\t\tKent\t\t\n";
+    let (_, own, _) =
+        load_places(OwnedBytes::new(text.as_bytes()), &HashMap::new(), &named).unwrap();
     assert_eq!(own, [(0, "GB-KEN".to_string())]);
 }
 
