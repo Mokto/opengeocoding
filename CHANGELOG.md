@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.1](https://github.com/Mokto/opengeocoding/compare/v1.17.0...v1.17.1) (2026-12-15)
+
+
+### Performance Improvements
+
+* compact CRF class IDs and map CRF tries and weights to cut private serving memory ([#666](https://github.com/Mokto/opengeocoding/issues/666)) ([ff124db](https://github.com/Mokto/opengeocoding/commit/ff124db886393436ce5b0926834d4aed12e3a733))
+
 ## [1.17.0](https://github.com/Mokto/opengeocoding/compare/v1.16.4...v1.17.0) (2026-12-14)
 
 
