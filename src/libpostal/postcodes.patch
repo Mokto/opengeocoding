@@ -3,7 +3,7 @@
 @@ -283,4 +283,5 @@
 
 -    parser->postal_codes = trie_read(postal_codes_file);
-+    parser->postal_codes = trie_read_postcodes(postal_codes_file);
++    parser->postal_codes = trie_read_mapped(postal_codes_file);
      if (parser->postal_codes == NULL) {
 +        fclose(postal_codes_file);
          goto exit_address_parser_created;
@@ -149,37 +149,35 @@
      uint64_t len_indices = (uint64_t)self->indices->n;
 --- a/src/trie.h
 +++ b/src/trie.h
-@@ -78,2 +78,6 @@
+@@ -78,2 +78,5 @@
      uint32_t num_keys;
-+    unsigned char *mapping;
-+    size_t mapping_len;
++    file_mapping_t mapping;
 +    unsigned char *mapped_nodes;
 +    unsigned char *mapped_data;
  } trie_t;
-@@ -146,2 +150,3 @@
+@@ -146,2 +149,3 @@
  trie_t *trie_read(FILE *file);
-+trie_t *trie_read_postcodes(FILE *file);
++trie_t *trie_read_mapped(FILE *file);
  trie_t *trie_load(char *path);
 --- a/src/trie.c
 +++ b/src/trie.c
-@@ -2,2 +2,4 @@
+@@ -2,2 +2,3 @@
  #include <math.h>
-+#include <sys/mman.h>
 +#include <sys/stat.h>
 
-@@ -108,2 +110,6 @@
+@@ -108,2 +109,6 @@
      if ((index >= self->nodes->n) || index < ROOT_NODE_ID) return self->null_node;
 +    if (self->mapped_nodes) {
 +        unsigned char *p = self->mapped_nodes + (size_t)index * 8;
-+        return (trie_node_t){(int32_t)file_deserialize_uint32(p), (int32_t)file_deserialize_uint32(p + 4)};
++        return (trie_node_t){(int32_t)mapped_uint32(p), (int32_t)mapped_uint32(p + 4)};
 +    }
      return self->nodes->a[index];
-@@ -123,3 +129,3 @@
+@@ -123,3 +128,3 @@
  inline trie_node_t trie_get_root(trie_t *self) {
 -    return self->nodes->a[ROOT_NODE_ID];
 +    return trie_get_node(self, ROOT_NODE_ID);
  }
-@@ -389,10 +395,5 @@
+@@ -389,10 +394,5 @@
  inline trie_node_t trie_get_transition(trie_t *self, trie_node_t node, unsigned char c) {
 -   uint32_t index = trie_get_transition_index(self, node, c);
 -
@@ -193,7 +191,7 @@
 +    if (self->mapped_nodes) return trie_get_node(self, index);
 +    return index < self->nodes->n ? self->nodes->a[index] : self->null_node;
  }
-@@ -734,5 +735,11 @@
+@@ -734,5 +734,11 @@
      }
 -    int32_t data_index = -1*node.base;
 -    trie_data_node_t data_node = self->data->a[data_index];
@@ -202,35 +200,32 @@
 +    if (index >= self->data->n) return NULL_DATA_NODE;
 +    if (self->mapped_data) {
 +        unsigned char *p = self->mapped_data + (size_t)index * 8;
-+        uint32_t tail = file_deserialize_uint32(p);
++        uint32_t tail = mapped_uint32(p);
 +        if (tail >= self->tail->n) return NULL_DATA_NODE;
-+        return (trie_data_node_t){tail, file_deserialize_uint32(p + 4)};
++        return (trie_data_node_t){tail, mapped_uint32(p + 4)};
 +    }
 +    return self->data->a[index];
  }
-@@ -905,2 +912,6 @@
+@@ -905,2 +911,6 @@
 
-+    if (self->mapping) {
-+        munmap(self->mapping, self->mapping_len);
++    if (self->mapping.data) {
++        file_unmap(&self->mapping);
 +        self->tail->a = NULL;
 +    }
      if (self->alphabet)
-@@ -923,2 +934,3 @@
+@@ -923,2 +933,3 @@
  bool trie_write(trie_t *self, FILE *file) {
-+    if (self->mapping) return file_write_chars(file, (char *)self->mapping, self->mapping_len);
++    if (self->mapping.data) return file_write_chars(file, (char *)self->mapping.data, self->mapping.size);
      if (!file_write_uint32(file, TRIE_SIGNATURE) ||
-@@ -978,3 +990,3 @@
+@@ -978,3 +989,3 @@
 
 -trie_t *trie_read(FILE *file) {
-+static trie_t *trie_read_internal(FILE *file, bool postcodes) {
++static trie_t *trie_read_internal(FILE *file, bool mapped) {
      uint32_t i;
-@@ -1025,2 +1037,44 @@
-         goto exit_trie_created;
-+    }
-+
-+    // The postcode trie starts at byte zero. Its two big-endian arrays each
-+    // store pairs of uint32s, followed by a byte string table and then the graph.
-+    if (postcodes && save_pos == 0) {
+@@ -1027,2 +1038,38 @@
+
++    // Each trie has two arrays of big-endian uint32 pairs followed by a byte string table.
++    if (mapped && save_pos >= 0) {
 +        int fd = fileno(file);
 +        struct stat st;
 +        off_t nodes = ftello(file);
@@ -247,35 +242,32 @@
 +            off_t tail = ftello(file);
 +            if (tail < 0 || tails == 0 || tails > st.st_size - tail ||
 +                (uint64_t)tail + tails > SIZE_MAX) goto exit_trie_created;
-+            size_t len = tail + tails;
-+            unsigned char *map = mmap(NULL, len, PROT_READ, MAP_PRIVATE, fd, 0);
-+            if (map != MAP_FAILED) {
-+                madvise(map, len, MADV_RANDOM);
-+                if (map[tail] || map[len - 1] || fseeko(file, len, SEEK_SET)) {
-+                    munmap(map, len);
-+                    goto exit_trie_created;
-+                }
-+                trie->mapping = map;
-+                trie->mapping_len = len;
-+                trie->mapped_nodes = map + nodes;
-+                trie->nodes->n = num_nodes;
-+                trie->mapped_data = map + data;
-+                trie->data->n = count;
++            size_t len = tail + tails - save_pos;
++            if (file_map_range(&trie->mapping, fd, save_pos, len)) {
++                unsigned char *map = trie->mapping.data;
 +                free(trie->tail->a);
-+                trie->tail->a = map + tail;
++                trie->tail->a = map + (tail - save_pos);
++                if (trie->tail->a[0] || map[len - 1] || fseeko(file, tail + tails, SEEK_SET))
++                    goto exit_trie_created;
++                trie->mapped_nodes = map + (nodes - save_pos);
++                trie->nodes->n = num_nodes;
++                trie->mapped_data = map + (data - save_pos);
++                trie->data->n = count;
 +                trie->tail->n = tails;
 +                return trie;
 +            }
 +            if (fseeko(file, nodes, SEEK_SET)) goto exit_trie_created;
 +        }
-     }
-@@ -1109,2 +1163,10 @@
++    }
++
+     log_debug("num_nodes=%d\n", num_nodes);
+@@ -1109,2 +1156,10 @@
 
 +trie_t *trie_read(FILE *file) {
 +    return trie_read_internal(file, false);
 +}
 +
-+trie_t *trie_read_postcodes(FILE *file) {
++trie_t *trie_read_mapped(FILE *file) {
 +    return trie_read_internal(file, true);
 +}
 +
@@ -328,3 +320,318 @@
 -                    trie_data_node_t data_node = self->data->a[data_index];
 +                    trie_data_node_t data_node = trie_get_data_node(self, terminal_node);
                      value = data_node.data;
+--- a/src/file_utils.h
++++ b/src/file_utils.h
+@@ -54,2 +54,33 @@
+
++typedef struct {
++    void *base;
++    size_t length;
++    unsigned char *data;
++    size_t size;
++} file_mapping_t;
++
++// Serialized trie nodes and weights are big-endian and may start between words.
++static inline uint32_t mapped_uint32(const unsigned char *p) {
++    uint32_t value;
++    memcpy(&value, p, sizeof(value));
++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
++    value = __builtin_bswap32(value);
++#endif
++    return value;
++}
++
++static inline double mapped_double(const unsigned char *p) {
++    uint64_t bits;
++    memcpy(&bits, p, sizeof(bits));
++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
++    bits = __builtin_bswap64(bits);
++#endif
++    double value;
++    memcpy(&value, &bits, sizeof(value));
++    return value;
++}
++
++bool file_map_range(file_mapping_t *view, int fd, off_t start, size_t size);
++void file_unmap(file_mapping_t *view);
++
+ char *file_getline(FILE * f);
+--- a/src/file_utils.c
++++ b/src/file_utils.c
+@@ -1,3 +1,22 @@
+ #include "file_utils.h"
++#include <sys/mman.h>
++#include <unistd.h>
+
++bool file_map_range(file_mapping_t *view, int fd, off_t start, size_t size) {
++    long page = sysconf(_SC_PAGESIZE);
++    if (page <= 0 || start < 0 || !size) return false;
++    size_t skip = start % page;
++    if (size > SIZE_MAX - skip) return false;
++    size_t length = skip + size;
++    void *base = mmap(NULL, length, PROT_READ, MAP_PRIVATE, fd, start - skip);
++    if (base == MAP_FAILED) return false;
++    madvise(base, length, MADV_RANDOM);
++    *view = (file_mapping_t){base, length, (unsigned char *)base + skip, size};
++    return true;
++}
++
++void file_unmap(file_mapping_t *view) {
++    if (view->length) munmap(view->base, view->length);
++}
++
+ char *file_getline(FILE * f)
+--- a/src/sparse_matrix.h
++++ b/src/sparse_matrix.h
+@@ -54,5 +54,14 @@
+     double_array *data;
++    uint8_t *ids8;
++    uint16_t *ids16;
++    file_mapping_t mapped_weights;
+ } sparse_matrix_t;
+
++static inline uint32_t sparse_matrix_class(sparse_matrix_t *sp, size_t i) {
++    if (sp->ids8) return sp->ids8[i];
++    if (sp->ids16) return sp->ids16[i];
++    return sp->indices->a[i];
++}
+
++
+ sparse_matrix_t *sparse_matrix_new(void);
+@@ -85,2 +94,3 @@
+ sparse_matrix_t *sparse_matrix_read(FILE *f);
++sparse_matrix_t *sparse_matrix_read_crf(FILE *f, uint64_t classes);
+
+--- a/src/sparse_matrix.c
++++ b/src/sparse_matrix.c
+@@ -1,2 +1,3 @@
+ #include "sparse_matrix.h"
++#include <sys/stat.h>
+ #include "klib/ksort.h"
+@@ -51,2 +52,5 @@
+
++    file_unmap(&self->mapped_weights);
++    free(self->ids8);
++    free(self->ids16);
+     free(self);
+@@ -317,10 +321,29 @@
+
+-sparse_matrix_t *sparse_matrix_read(FILE *f) {
+-    sparse_matrix_t *sp = malloc(sizeof(sparse_matrix_t));
+-    if (sp == NULL) return NULL;
++static bool read_class_ids(FILE *f, sparse_matrix_t *sp, size_t n) {
++    if (sp->n <= UINT8_MAX + 1u) {
++        sp->ids8 = malloc(n);
++        if (!sp->ids8) return false;
++    } else {
++        sp->ids16 = malloc(n * sizeof(uint16_t));
++        if (!sp->ids16) return false;
++    }
+
+-    sp->indptr = NULL;
+-    sp->indices = NULL;
+-    sp->data = NULL;
++    unsigned char buf[4096];
++    for (size_t i = 0; i < n;) {
++        size_t count = n - i < sizeof(buf) / 4 ? n - i : sizeof(buf) / 4;
++        if (fread(buf, 4, count, f) != count) return false;
++        for (size_t j = 0; j < count; j++, i++) {
++            uint32_t id = mapped_uint32(buf + j * 4);
++            if (id >= sp->n) return false;
++            if (sp->ids8) sp->ids8[i] = (uint8_t)id;
++            else sp->ids16[i] = (uint16_t)id;
++        }
++    }
++    return true;
++}
+
++static sparse_matrix_t *read_matrix(FILE *f, uint64_t classes) {
++    sparse_matrix_t *sp = calloc(1, sizeof(sparse_matrix_t));
++    if (sp == NULL) return NULL;
++
+     if (!file_read_uint32(f, &sp->m) ||
+@@ -332,3 +355,4 @@
+
+-    if (!file_read_uint64(f, &len_indptr)) {
++    if (!file_read_uint64(f, &len_indptr) || len_indptr > SIZE_MAX / sizeof(uint32_t) ||
++        (classes && (sp->n > classes || len_indptr != (uint64_t)sp->m + 1))) {
+         goto exit_sparse_matrix_allocated;
+@@ -351,22 +375,29 @@
+
+-    if (!file_read_uint64(f, &len_indices)) {
++    if (!file_read_uint64(f, &len_indices) || len_indices > SIZE_MAX / sizeof(uint32_t))
+         goto exit_sparse_matrix_allocated;
++    if (classes) {
++        if (indptr->a[0] || indptr->a[sp->m] != len_indices) goto exit_sparse_matrix_allocated;
++        for (size_t i = 0; i < sp->m; i++) {
++            if (indptr->a[i] > indptr->a[i + 1]) goto exit_sparse_matrix_allocated;
++        }
+     }
+
+-    uint32_array *indices = uint32_array_new_size(len_indices);
+-    if (indices == NULL) {
+-        goto exit_sparse_matrix_allocated;
++    if (classes && len_indices && sp->n <= UINT16_MAX + 1u) {
++        if (!read_class_ids(f, sp, len_indices)) goto exit_sparse_matrix_allocated;
++    } else {
++        sp->indices = uint32_array_new_size(len_indices);
++        if (!sp->indices || !file_read_uint32_array(f, sp->indices->a, len_indices))
++            goto exit_sparse_matrix_allocated;
++        sp->indices->n = len_indices;
++        if (classes) {
++            for (size_t i = 0; i < len_indices; i++) {
++                if (sp->indices->a[i] >= sp->n) goto exit_sparse_matrix_allocated;
++            }
++        }
+     }
+
+-    if (!file_read_uint32_array(f, indices->a, len_indices)) {
+-        uint32_array_destroy(indices);
+-        goto exit_sparse_matrix_allocated;
+-    }
+-
+-    indices->n = (size_t)len_indices;
+-    sp->indices = indices;
+-
+     uint64_t len_data;
+
+-    if (!file_read_uint64(f, &len_data)) {
++    if (!file_read_uint64(f, &len_data) || len_data > SIZE_MAX / sizeof(double) ||
++        (classes && len_data != len_indices)) {
+         goto exit_sparse_matrix_allocated;
+@@ -374,2 +405,17 @@
+
++    if (classes && len_data) {
++        struct stat st;
++        off_t pos = ftello(f);
++        int fd = fileno(f);
++        if (pos >= 0 && fd >= 0 && fstat(fd, &st) == 0 && S_ISREG(st.st_mode)) {
++            size_t bytes = len_data * sizeof(double);
++            if (pos > st.st_size || bytes > (uint64_t)(st.st_size - pos))
++                goto exit_sparse_matrix_allocated;
++            if (file_map_range(&sp->mapped_weights, fd, pos, bytes)) {
++                if (fseeko(f, bytes, SEEK_CUR)) goto exit_sparse_matrix_allocated;
++                return sp;
++            }
++        }
++    }
++
+     double_array *data = double_array_new_size(len_data);
+@@ -394,4 +440,13 @@
+
++sparse_matrix_t *sparse_matrix_read(FILE *f) {
++    return read_matrix(f, 0);
++}
++
++sparse_matrix_t *sparse_matrix_read_crf(FILE *f, uint64_t classes) {
++    return read_matrix(f, classes);
++}
++
+ bool sparse_matrix_write(sparse_matrix_t *self, FILE *f) {
+-    if (self == NULL || self->indptr == NULL || self->indices == NULL || self->data == NULL) {
++    if (!self || !self->indptr || (!self->indices && !self->ids8 && !self->ids16) ||
++        (!self->data && !self->mapped_weights.data)) {
+         return false;
+@@ -416,3 +471,3 @@
+
+-    uint64_t len_indices = (uint64_t)self->indices->n;
++    uint64_t len_indices = self->indices ? self->indices->n : self->indptr->a[self->m];
+
+@@ -422,4 +477,4 @@
+
+-    for (int i = 0; i < len_indices; i++) {
+-        if (!file_write_uint32(f, self->indices->a[i])) {
++    for (size_t i = 0; i < len_indices; i++) {
++        if (!file_write_uint32(f, sparse_matrix_class(self, i))) {
+             return false;
+@@ -428,2 +483,6 @@
+
++    if (self->mapped_weights.data) {
++        return file_write_uint64(f, len_indices) &&
++            file_write_chars(f, (char *)self->mapped_weights.data, self->mapped_weights.size);
++    }
+     uint64_t len_data = (uint64_t)self->data->n;
+--- a/src/crf.c
++++ b/src/crf.c
+@@ -1,2 +1,4 @@
+ #include "crf.h"
++#include <fcntl.h>
++#include <sys/stat.h>
+ #include "log/log.h"
+@@ -6,2 +8,13 @@
+
++static inline bool score_row(sparse_matrix_t *sp, uint32_t row, double *scores) {
++    if (row >= sp->m) return false;
++    for (size_t i = sp->indptr->a[row]; i < sp->indptr->a[row + 1]; i++) {
++        double weight = sp->mapped_weights.data
++            ? mapped_double(sp->mapped_weights.data + i * sizeof(double))
++            : sp->data->a[i];
++        scores[sparse_matrix_class(sp, i)] += weight;
++    }
++    return true;
++}
++
+ static inline bool crf_get_feature_id(crf_t *self, char *feature, uint32_t *feature_id) {
+@@ -62,6 +75,2 @@
+
+-        uint32_t *indptr = self->weights->indptr->a;
+-        uint32_t *indices = self->weights->indices->a;
+-        double *data = self->weights->data->a;
+-
+         cstring_array_foreach(features, fidx, feature, {
+@@ -71,6 +80,3 @@
+
+-            for (int col = indptr[feature_id]; col < indptr[feature_id + 1]; col++) {
+-                uint32_t class_id = indices[col];
+-                state_scores[class_id] += data[col];
+-            }
++            if (!score_row(self->weights, feature_id, state_scores)) return false;
+         })
+@@ -79,6 +85,2 @@
+
+-        indptr = self->state_trans_weights->indptr->a;
+-        indices = self->state_trans_weights->indices->a;
+-        data = self->state_trans_weights->data->a;
+-
+         cstring_array_foreach(prev_tag_features, fidx, feature, {
+@@ -88,7 +90,3 @@
+
+-            for (int col = indptr[feature_id]; col < indptr[feature_id + 1]; col++) {
+-                // Note: here there are L * L classes
+-                uint32_t class_id = indices[col];
+-                state_trans_scores[class_id] += data[col];
+-            }
++            if (!score_row(self->state_trans_weights, feature_id, state_trans_scores)) return false;
+         })
+@@ -242,3 +240,3 @@
+
+-    crf->state_features = trie_read(f);
++    crf->state_features = trie_read_mapped(f);
+     if (crf->state_features == NULL) {
+@@ -247,3 +245,3 @@
+
+-    crf->weights = sparse_matrix_read(f);
++    crf->weights = sparse_matrix_read_crf(f, crf->num_classes);
+     if (crf->weights == NULL) {
+@@ -252,3 +250,3 @@
+
+-    crf->state_trans_features = trie_read(f);
++    crf->state_trans_features = trie_read_mapped(f);
+     if (crf->state_trans_features == NULL) {
+@@ -257,3 +255,3 @@
+
+-    crf->state_trans_weights = sparse_matrix_read(f);
++    crf->state_trans_weights = sparse_matrix_read_crf(f, (uint64_t)crf->num_classes * crf->num_classes);
+     if (crf->state_trans_weights == NULL) {
+@@ -288,2 +286,11 @@
+     if (f == NULL) return NULL;
++#ifdef POSIX_FADV_WILLNEED
++    // Cold CRF lookups scatter across most of the file. Linux caps each readahead request.
++    struct stat st;
++    if (fstat(fileno(f), &st) == 0 && S_ISREG(st.st_mode)) {
++        const off_t chunk = 1 << 20;
++        for (off_t pos = 0; pos < st.st_size; pos += chunk)
++            posix_fadvise(fileno(f), pos, chunk, POSIX_FADV_WILLNEED);
++    }
++#endif
+     crf_t *crf = crf_read(f);
