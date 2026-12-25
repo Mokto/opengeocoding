@@ -470,10 +470,15 @@ impl Index {
             .collect()
     }
 
-    /// The streets named `road` that hold house `number`, if given, and lie in the most local
-    /// place stated and within reach of the others; nearest that place first.
-    fn streets_stated(&self, stated: &Stated, road: &str, number: Option<&str>) -> Vec<Candidate> {
-        let local = self.local(stated);
+    /// The streets named `road` that hold house `number`, if given, and lie in the first of the
+    /// places `local` and within reach of the others; nearest that place first.
+    fn streets_stated(
+        &self,
+        stated: &Stated,
+        local: &[&[u32]],
+        road: &str,
+        number: Option<&str>,
+    ) -> Vec<Candidate> {
         // ponytail: the 1000 most important streets of the name; a commoner one is looked for
         // again among the streets filed under the places stated
         const MAX: usize = 1000;
@@ -522,7 +527,7 @@ impl Index {
                     ids.iter()
                         .any(|&id| chain.contains(&id) || km(self.at(id), (x, y)) < self.reach(id))
                 };
-                let nearest = match &local[..] {
+                let nearest = match local {
                     [] => 0.0,
                     [first, rest @ ..] => {
                         let reached = |ids: &&[u32]| within(ids) || away(ids) < POST_TOWN_KM;
@@ -616,7 +621,8 @@ impl Index {
             let road = fold(road);
             !road.starts_with("the ") && road.split(' ').any(significant)
         };
-        let local = self.local(stated).len();
+        let near = self.local(stated);
+        let local = near.len();
         let placed = stated.others.is_empty() && local == stated.places.len();
         let metropolis = |ids: &[u32]| ids.iter().any(|&id| self.metropolis(id));
         if stated.places.iter().any(|ids| metropolis(ids))
@@ -625,10 +631,18 @@ impl Index {
             return None;
         }
         if let Some((number, road)) = &stated.street {
-            if let Some(c) = one(
-                self.streets_stated(stated, road, Some(number)),
-                SAME_HOUSE_KM,
-            ) {
+            let housed = self.streets_stated(stated, &near, road, Some(number));
+            // the number is on the town's other street of the name
+            let elsewhere = || {
+                near.split_first().is_some_and(|(_, town)| {
+                    !town.is_empty()
+                        && !self
+                            .streets_stated(stated, town, road, Some(number))
+                            .is_empty()
+                })
+            };
+            let other_street = housed.is_empty() && elsewhere();
+            if let Some(c) = one(housed, SAME_HOUSE_KM) {
                 let vouched = local == stated.places.len()
                     && local > 0
                     && stated.others.iter().all(|part| beside(&c, part));
@@ -641,7 +655,11 @@ impl Index {
             // the house may be on the street's part under another postcode
             if stated.postcode.is_empty()
                 && (placed || distinctive(road))
-                && let Some(c) = one(self.streets_stated(stated, road, None), SAME_STREET_KM)
+                && !other_street
+                && let Some(c) = one(
+                    self.streets_stated(stated, &near, road, None),
+                    SAME_STREET_KM,
+                )
             {
                 return Some((self.street_hit(&c, road)?, false));
             }
@@ -660,7 +678,10 @@ impl Index {
                     && !part.contains(|c: char| c.is_ascii_digit())
             })
             .find_map(|part| {
-                let c = one(self.streets_stated(stated, part, None), SAME_STREET_KM)?;
+                let c = one(
+                    self.streets_stated(stated, &near, part, None),
+                    SAME_STREET_KM,
+                )?;
                 Some((self.street_hit(&c, part)?, false))
             })
     }

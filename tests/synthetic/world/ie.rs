@@ -171,6 +171,29 @@ pub const STREETS: &[Street] = &[
         lat: 53.325,
         numbers: &["67"],
     },
+    // two apart from each other: the number is on the one out of Quarrymount's reach
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Plover Walk",
+        postcode: "",
+        city: "Quarrymount",
+        cc: "IE",
+        lon: -6.34,
+        lat: 53.31,
+        numbers: &["9"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Plover Walk",
+        postcode: "",
+        city: "Dublin",
+        cc: "IE",
+        lon: -6.262,
+        lat: 53.349,
+        numbers: &["41"],
+    },
     // one in each Millbrack
     Street {
         class: "residential",
@@ -258,6 +281,11 @@ pub fn cases() -> Vec<Case> {
         case(
             "67 INISHGLASS, QUARRYMOUNT VILLAGE, DUBLIN 12, Ireland",
             at_house("Inishglass", "67"),
+        ),
+        // the number is on the city's other Plover Walk, so the one in Quarrymount isn't meant
+        case(
+            "41 PLOVER WALK, QUARRYMOUNT VILLAGE, DUBLIN 12, Ireland",
+            town("ie-quarrymount", false),
         ),
         // with no country written, the answer's own or the Eircode's
         case(
