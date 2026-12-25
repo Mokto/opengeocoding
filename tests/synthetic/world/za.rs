@@ -100,5 +100,10 @@ pub fn cases() -> Vec<Case> {
             "8 Literal Straat, 9991 Veldhaven, South Africa",
             at_house("Literal Straat", "8"),
         ),
+        // a second road and a quarter the street isn't filed under, each near the house
+        case(
+            "7 Acacia Street, Literal Straat, Kloofdal, Veldhaven, South Africa",
+            at_house("Acacia Street", "7"),
+        ),
     ]
 }

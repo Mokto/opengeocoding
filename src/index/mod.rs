@@ -34,6 +34,7 @@ mod parse;
 mod place;
 mod postcode;
 mod search;
+pub(crate) mod stated;
 mod street;
 use collect::*;
 use country::{
