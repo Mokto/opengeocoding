@@ -51,6 +51,68 @@ pub const PLACES: &[Place] = &[
         "Swords",
         &[("en", "Swords")],
     ),
+    // near Dublin, filed under a district of its own rather than the city
+    place!(
+        "ie-quarrymount",
+        "macrohood",
+        "",
+        "IE",
+        "IE-D",
+        0,
+        (-6.32, 53.32),
+        "ie-d",
+        "Quarrymount",
+        &[("en", "Quarrymount")],
+    ),
+    place!(
+        "ie-g",
+        "region",
+        "",
+        "IE",
+        "IE-G",
+        280_000,
+        (-8.9, 53.6),
+        "ie",
+        "County Galway",
+        &[("en", "County Galway"), ("ga", "Contae na Gaillimhe")],
+    ),
+    place!(
+        "ie-ce",
+        "region",
+        "",
+        "IE",
+        "IE-CE",
+        90_000,
+        (-7.5, 53.6),
+        "ie",
+        "County Clare",
+        &[("en", "County Clare")],
+    ),
+    // the larger of two namesakes, so the one a search without the county finds
+    place!(
+        "ie-millbrack-ce",
+        "locality",
+        "village",
+        "IE",
+        "IE-CE",
+        4_000,
+        (-7.5, 53.6),
+        "ie-ce",
+        "Millbrack",
+        &[("en", "Millbrack")],
+    ),
+    place!(
+        "ie-millbrack-g",
+        "locality",
+        "village",
+        "IE",
+        "IE-G",
+        300,
+        (-8.9, 53.6),
+        "ie-g",
+        "Millbrack",
+        &[("en", "Millbrack")],
+    ),
 ];
 
 pub const STREETS: &[Street] = &[
@@ -76,6 +138,74 @@ pub const STREETS: &[Street] = &[
         lat: 52.66,
         numbers: &["18"],
     },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Tanner Street",
+        postcode: "",
+        city: "Dublin",
+        cc: "IE",
+        lon: -6.285,
+        lat: 53.33,
+        numbers: &["28"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "North Orbital Road",
+        postcode: "",
+        city: "Dublin",
+        cc: "IE",
+        lon: -6.286,
+        lat: 53.331,
+        numbers: &["300"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Inishglass",
+        postcode: "",
+        city: "Dublin",
+        cc: "IE",
+        lon: -6.315,
+        lat: 53.325,
+        numbers: &["67"],
+    },
+    // two apart from each other: the number is on the one out of Quarrymount's reach
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Plover Walk",
+        postcode: "",
+        city: "Quarrymount",
+        cc: "IE",
+        lon: -6.34,
+        lat: 53.31,
+        numbers: &["9"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Plover Walk",
+        postcode: "",
+        city: "Dublin",
+        cc: "IE",
+        lon: -6.262,
+        lat: 53.349,
+        numbers: &["41"],
+    },
+    // one in each Millbrack
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Heron Lane",
+        postcode: "",
+        city: "Millbrack",
+        cc: "IE",
+        lon: -7.501,
+        lat: 53.6,
+        numbers: &["5"],
+    },
 ];
 
 #[test]
@@ -90,8 +220,8 @@ fn an_irish_county_names_its_province_which_is_listed_and_found_by_its_code() {
         .filter(|code| code.starts_with("IE-"))
         .collect();
     listed.sort();
-    // no county of the other provinces is in this world
-    assert_eq!(listed, ["IE-D", "IE-L"]);
+    // no county of Ulster is in this world
+    assert_eq!(listed, ["IE-C", "IE-CE", "IE-D", "IE-G", "IE-L", "IE-M"]);
     let found = index().search("ie, IE-L");
     let province = &index().render(&found[0], true)["address"];
     assert_eq!(province["state"], "Leinster");
@@ -128,6 +258,78 @@ pub fn cases() -> Vec<Case> {
         case(
             "18 Mallow Street, Swords K67 Y2E3, Ireland",
             Want::At(house(&STREETS[1], "18"), 25.0, true),
+        ),
+        // An Eircode the data lacks costs neither the street nor the house, spaced or not.
+        case(
+            "28 Tanner St, Quarrymount, Dublin 12, D12 WF4E, Ireland",
+            at_house("Tanner Street", "28"),
+        ),
+        case(
+            "28 Tanner St, Quarrymount, Dublin 12, D12WF4E, Ireland",
+            at_house("Tanner Street", "28"),
+        ),
+        // ... but one of another area than the house's own rules the house out
+        case(
+            "18 Mallow Street, Dublin, D04 Y123, Ireland",
+            town("ie-dublin", false),
+        ),
+        // libpostal joins a second road or a locality to the street's name
+        case(
+            "28 TANNER ST, NORTH ORBITAL ROAD, DUBLIN 8, Ireland",
+            at_house("Tanner Street", "28"),
+        ),
+        case(
+            "67 INISHGLASS, QUARRYMOUNT VILLAGE, DUBLIN 12, Ireland",
+            at_house("Inishglass", "67"),
+        ),
+        // the number is on the city's other Plover Walk, so the one in Quarrymount isn't meant
+        case(
+            "41 PLOVER WALK, QUARRYMOUNT VILLAGE, DUBLIN 12, Ireland",
+            town("ie-quarrymount", false),
+        ),
+        // with no country written, the answer's own or the Eircode's
+        case(
+            "28 Tanner St, North Orbital Road, Dublin 8",
+            at_house("Tanner Street", "28"),
+        ),
+        case(
+            "28 Tanner St, Quarrymount, Dublin 12, D12 WF4E",
+            at_house("Tanner Street", "28"),
+        ),
+        case("Millbrack, Co. Galway", town("ie-millbrack-g", true)),
+        // an estate the data lacks can't be checked: the house, not as a good match
+        case(
+            "67 INISHGLASS, ORCHARD DEMESNE, DUBLIN 12, Ireland",
+            Want::At(house(street("Inishglass"), "67"), 25.0, false),
+        ),
+        // the county stated, abbreviated or not, tells namesakes apart
+        case(
+            "MILLBRACK, CO GALWAY, Ireland",
+            town("ie-millbrack-g", true),
+        ),
+        case(
+            "Millbrack, Co. Galway, Ireland",
+            town("ie-millbrack-g", true),
+        ),
+        case(
+            "Millbrack, County Clare, Ireland",
+            town("ie-millbrack-ce", true),
+        ),
+        case(
+            "Rock Cottage, Doonbeg, Millbrack, Co. Galway, Ireland",
+            town("ie-millbrack-g", false),
+        ),
+        // no town, only a second road and the county
+        case(
+            "5 Heron Lane, Lough Avenue, Co. Clare, Ireland",
+            Want::At(house(street("Heron Lane"), "5"), 25.0, false),
+        ),
+        // the only Heron Lane is in another county: no answer rather than that one
+        case("Block 3, Heron Lane, Co. Galway, Ireland", Want::Abstain),
+        // Heron Lane is in the other county's Millbrack
+        case(
+            "5 Heron Lane, Millbrack, Co. Galway, Ireland",
+            town("ie-millbrack-g", false),
         ),
     ]
 }

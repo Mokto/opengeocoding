@@ -1063,6 +1063,13 @@ static UNIT_POSTCODE: LazyLock<Regex> = LazyLock::new(|| {
         .unwrap()
 });
 
+/// A [`UNIT_POSTCODE`] with letters, of which open data lacks most; one of digits alone may be
+/// another country's area.
+pub fn unit_postcode(postcode: &str) -> bool {
+    let code = normalize_postcode(postcode).to_uppercase();
+    code.contains(|c: char| c.is_ascii_uppercase()) && UNIT_POSTCODE.is_match(&code)
+}
+
 pub fn choose_candidate(
     address: &ParsedAddress,
     country: &str,

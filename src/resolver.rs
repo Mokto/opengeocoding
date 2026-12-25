@@ -197,7 +197,8 @@ impl Resolver {
                     return Ok(found);
                 }
                 // only the query as written: `resolve` also answers the forms it rewrites it to
-                let (query, mut found) = core.resolve_undotted(query)?;
+                let (query, found) = core.resolve_undotted(query)?;
+                let mut found = core.as_stated(&query, found)?;
                 match ro::other_sector(&core.index, &query, &found) {
                     Some(Some(hit)) => {
                         found = format_response(&core.index.render(&hit, true))?;
@@ -989,6 +990,10 @@ impl Core {
         let query = sar.as_deref().unwrap_or(query);
         let palestine = ps::as_palestine(query);
         let query = palestine.as_deref().unwrap_or(query);
+        let counties = self.index.with_counties(query);
+        let query = counties.as_deref().unwrap_or(query);
+        let irish = ie::with_country(query);
+        let query = irish.as_deref().unwrap_or(query);
         let eircode = ie::compact_eircode(query);
         let query = eircode.as_deref().unwrap_or(query);
         let house_first = ee::county_first(query);
@@ -1093,6 +1098,99 @@ impl Core {
             return Ok(mended);
         }
         self.named_settlement(query, found)
+    }
+
+    /// `found`, checked against the parts of the query as written: an answer above the street
+    /// gives way to the one without a postcode the data lacks, then to the street the parts name
+    /// (`index::stated`). An answer outside the region stated is never a good match, and one
+    /// above the street gives way to the place or region stated.
+    fn as_stated(&self, query: &str, mut found: FullAddress) -> Result<FullAddress> {
+        let above_street = |f: &FullAddress| {
+            f.address_details
+                .as_option()
+                .is_none_or(|d| d.road.is_empty() && d.house_number.is_empty())
+        };
+        let irish = ie::with_country(query);
+        let query = irish.as_deref().unwrap_or(query);
+        let counties = self.index.with_counties(query);
+        let query = counties.as_deref().unwrap_or(query);
+        if above_street(&found)
+            && let Some((kept, postcode)) = self.index.without_unknown_postcode(query)
+        {
+            let mut alt = self.as_stated(&kept, self.resolve(&kept)?)?;
+            // some sources write the postal district ("Dublin 5") as the postcode
+            if let Some(d) = alt.address_details.as_option_mut()
+                && !postcode_fits(&d.country_code, &d.postcode)
+            {
+                d.postcode.clear();
+            }
+            let details = alt.address_details.as_option();
+            if !alt.display_name.is_empty() && postcode_matches(&postcode, details) {
+                // another unit's postcode of the same area is not the one stated
+                let good = alt.good_match
+                    && !above_street(&alt)
+                    && details.is_some_and(|d| d.postcode.is_empty());
+                return Ok(accept(
+                    alt,
+                    &ParsedAddress::new(),
+                    &postcode,
+                    "unknown_postcode",
+                    good,
+                ));
+            }
+        }
+        let country = found
+            .address_details
+            .as_option()
+            .map_or("", |d| d.country_code.as_str());
+        let Some(stated) = self.index.stated(query, country) else {
+            return Ok(found);
+        };
+        let outside = |f: &FullAddress| {
+            f.address_details.as_option().is_some_and(|d| {
+                self.index.outside_region(
+                    &stated,
+                    d.region_codes.iter().map(|r| r.code.as_str()),
+                    &[&d.city, &d.town, &d.village, &d.municipality],
+                )
+            })
+        };
+        // the postcode written, when the answer holds it, places it better than a region does
+        let postcoded = |f: &FullAddress| {
+            f.address_details.as_option().is_some_and(|d| {
+                !d.postcode.is_empty()
+                    && normalize_postcode(&d.postcode) == normalize_postcode(stated.postcode())
+            })
+        };
+        let elsewhere = outside(&found) && !postcoded(&found);
+        // a place found with confidence stays unless a house is asked for
+        let street_missing = above_street(&found) && (!found.good_match || stated.numbered());
+        let refused = found.display_name.is_empty() && stated.unknown_place();
+        if (street_missing || elsewhere)
+            && !refused
+            && let Some((hit, good)) = self.index.street_stated(&stated)
+        {
+            let mut street = format_response(&self.index.render(&hit, true))?;
+            street.good_match = good && !outside(&street);
+            METRICS.tiers.with_label_values(&["stated_street"]).inc();
+            return Ok(street);
+        }
+        found.good_match &= !elsewhere;
+        let housed = found
+            .address_details
+            .as_option()
+            .is_some_and(|d| !d.house_number.is_empty());
+        if !found.good_match
+            && let Some(at) = found.geo_coordinates.as_option()
+            && let at = (at.lon as f64, at.lat as f64)
+            && (above_street(&found) || elsewhere && self.index.misplaced(&stated, at, housed))
+            && let name = found.display_name.split(',').next().unwrap_or("")
+            && let Some(hit) = self.index.place_stated(&stated, name, at, elsewhere)
+        {
+            found = format_response(&self.index.render(&hit, true))?;
+            METRICS.tiers.with_label_values(&["stated_place"]).inc();
+        }
+        Ok(found)
     }
 
     /// See [`id::regency`].
@@ -4333,7 +4431,10 @@ fn accept(
     let postcode_found = postcode_matches(postcode, found.address_details.as_option());
     if postcode.chars().any(|c| c.is_ascii_digit()) {
         let details = found.address_details.get_or_insert_default();
-        if details.postcode.is_empty() {
+        // libpostal files a numbered district ("Dublin 4") as the postcode
+        if details.postcode.is_empty()
+            && postcode_fits(filed_country(&details.country_code), postcode)
+        {
             details.postcode = postcode.into();
         }
     }

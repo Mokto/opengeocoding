@@ -100,6 +100,18 @@ pub fn eircode(query: &str) -> String {
         .unwrap_or_default()
 }
 
+/// `query` with the country only an Eircode states: "14 Cashel Avenue, Dublin 12, D12 WF4E".
+pub fn with_country(query: &str) -> Option<String> {
+    let last = query.rsplit(',').next()?;
+    (crate::matching::country_named(last).is_empty()
+        && query
+            .split(',')
+            .skip(1)
+            .map(str::trim)
+            .any(|part| !part.is_empty() && eircode(part) == part))
+    .then(|| format!("{query}, Ireland"))
+}
+
 /// `query` with an Eircode written as a part of its own ("…, Killarney, V93 RX97, Ireland")
 /// without its space: libpostal splits the spaced one, its routing key running into the road.
 pub fn compact_eircode(query: &str) -> Option<String> {

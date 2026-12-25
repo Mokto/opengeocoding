@@ -2421,6 +2421,28 @@ fn a_place_name_may_be_written_with_word_ends_cut_short() {
 }
 
 #[test]
+fn an_eircode_states_the_country() {
+    for query in [
+        "14 Cashel Avenue, Dublin 12, D12 WF4E",
+        "14 Cashel Avenue, Dublin 12, D12WF4E",
+    ] {
+        assert_eq!(
+            ie::with_country(query),
+            Some(format!("{query}, Ireland")),
+            "{query}"
+        );
+    }
+    for query in [
+        "14 Cashel Avenue, Dublin 12, D12 WF4E, Ireland",
+        "14 Cashel Avenue, Dublin 12",
+        "1 High Street, Leeds, LS1 4AP",
+        "D12WF4E",
+    ] {
+        assert_eq!(ie::with_country(query), None, "{query}");
+    }
+}
+
+#[test]
 fn a_spaced_eircode_part_is_written_compact_and_palestine_by_its_short_name() {
     assert_eq!(
         ie::compact_eircode("65 High Street, Killarney, V93 RX97, Ireland").as_deref(),
