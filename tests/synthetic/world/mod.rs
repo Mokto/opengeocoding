@@ -310,6 +310,7 @@ pub fn cases() -> Vec<crate::Case> {
         at::cases(),
         au::cases(),
         aw::cases(),
+        br::cases(),
         ca::cases(),
         cl::cases(),
         co::cases(),

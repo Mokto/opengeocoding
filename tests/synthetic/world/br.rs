@@ -1,5 +1,5 @@
 use super::*;
-use crate::{index, metres, reported, street};
+use crate::{Case, Want, case, index, metres, reported, street};
 
 pub const PLACES: &[Place] = &[
     place!(
@@ -254,6 +254,35 @@ pub const STREETS: &[Street] = &[
         numbers: &["21906"],
     },
 ];
+
+pub fn cases() -> Vec<Case> {
+    let road = street("Rua Alagoas");
+    let mut cases: Vec<Case> = [
+        "Rua Alagoas, 1715, Pedralva - PA, Brazil",
+        "Rua Alagoas, 1.715, Pedralva - PA, Brazil",
+        "Rua Alagoas 1.715, Pedralva, Brasil",
+        "1.715 Rua Alagoas, Pedralva, Brazil",
+        "Rua Alagoas, 1.715, Mutirão, Pedralva - PA, 68580-000, Brazil",
+        "Rua Alagoas, 1.715, Pedralva - PA",
+    ]
+    .into_iter()
+    .map(|query| case(query, Want::At(house(road, "1715"), 5.0, true)))
+    .collect();
+    cases.push(case(
+        "Rua Alagoas, 1.999, Pedralva - PA, Brazil",
+        Want::At((road.lon, road.lat), 25.0, false),
+    ));
+    // elsewhere a dotted number stays unread: the street answers, not its house 1194
+    let road = street("Roštýnská");
+    let middle = ((road.lon + road_end(road)) / 2.0, road.lat);
+    for query in [
+        "Roštýnská 1.194, 589 01 Třešť, Czechia",
+        "Roštýnská 1.194, 589 01 Třešť",
+    ] {
+        cases.push(case(query, Want::At(middle, 5.0, false)));
+    }
+    cases
+}
 
 const QUALIFIED_TEN: (f64, f64) = (-49.3318, -5.106);
 

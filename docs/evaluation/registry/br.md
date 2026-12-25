@@ -139,6 +139,10 @@ A Brazil-bounded index from Overture `2026-11-18.0`, Geofabrik's Brazil extract 
 
 SearchAddress still answers the CEP when the typed CEP and the house's disagree (Rua Treze de Maio 387, Santos Dumont, `36240-000` against `36240-057`; Rua Joinville 3670, `83020-000` against `83005-550`); the expected CEP comes from the OpenStreetMap node, so answering the house with its own CEP would score a wrong component.
 
+### House numbers with a thousands dot
+
+SearchAddress and SuggestAddress read a house number written with a thousands dot ("Avenida Augusto de Lima, 1.715") as the undotted number the index stores. SearchAddress has no country parameter: it does so when the query states Brazil, and otherwise only when the answer to the query as written is in Brazil without a house and the undotted number gives a good match on one. The register writes numbers without the dot, so no query of this corpus covers it; synthetic cases do (`tests/synthetic/world/br.rs`).
+
 ### Qualified numbers ranked last
 
 The same Brazil-only sources, built with main's builder (`4cd6dc11780a18a0`) and with the one that ranks qualified numbers last, served by one binary: 2,336,222 Overture rows got their suffix in both, and 7,108,659 were ranked last. Of the 437 Brazilian gold cases, SearchAddress went from 415 to 419, SuggestAddress from 430 to 432 and ReverseGeocode from 387 to 393, with no case newly failing: the four Jaguaré and Estrela Dalva queries above, and reverse lookups at RUA PRINCIPAL 39 (Lábrea) and RUA EDGAR FERREIRA DO NASCIMENTO 11 (Almirante Tamandaré), where a qualified number no longer stands in for the house. Reading the archives took about 46 s longer, single-threaded, in a build of a small window (369 s against 415 s for the whole build).

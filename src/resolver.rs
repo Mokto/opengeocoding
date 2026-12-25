@@ -1,6 +1,6 @@
 use crate::index::country::{
-    ae, au, ca, ca_us, de, dk, ee, es, gb, gr, hk_mo, id, ie, r#in, is, it, jp, ps, pt, ro, si, tw,
-    us_search,
+    ae, au, br, ca, ca_us, de, dk, ee, es, gb, gr, hk_mo, id, ie, r#in, is, it, jp, ps, pt, ro, si,
+    tw, us_search,
 };
 use crate::{
     index::{
@@ -197,7 +197,7 @@ impl Resolver {
                     return Ok(found);
                 }
                 // only the query as written: `resolve` also answers the forms it rewrites it to
-                let mut found = core.resolve(&query)?;
+                let (query, mut found) = core.resolve_undotted(query)?;
                 match ro::other_sector(&core.index, &query, &found) {
                     Some(Some(hit)) => {
                         found = format_response(&core.index.render(&hit, true))?;
@@ -947,6 +947,41 @@ impl Core {
         place.good_match = true;
         METRICS.tiers.with_label_values(&["named_locality"]).inc();
         Ok(place)
+    }
+
+    /// The answer, and the query it answers: a Brazilian address with a dotted house number
+    /// ("1.715") is read as the index stores it. The text is rewritten, not the parse: libpostal
+    /// also reads such a number as part of the road or as a house name. With no country stated,
+    /// only a house replaces an answer already in Brazil.
+    fn resolve_undotted(&self, query: String) -> Result<(String, FullAddress)> {
+        let Some(written) = br::undotted_number(&query).filter(|_| query.chars().count() <= 256)
+        else {
+            let found = self.resolve(&query)?;
+            return Ok((query, found));
+        };
+        let stated = self
+            .parser
+            .parse(&query)?
+            .iter()
+            .any(|(key, value)| key == "country" && country_named(value) == "br");
+        if stated {
+            let found = self.resolve(&written)?;
+            return Ok((written, found));
+        }
+        let found = self.resolve(&query)?;
+        let brazilian = |found: &FullAddress, housed: bool| {
+            found
+                .address_details
+                .as_option()
+                .is_some_and(|d| d.country_code == "br" && d.house_number.is_empty() != housed)
+        };
+        if brazilian(&found, false) {
+            let alt = self.resolve(&written)?;
+            if alt.good_match && brazilian(&alt, true) {
+                return Ok((written, alt));
+            }
+        }
+        Ok((query, found))
     }
 
     fn resolve(&self, query: &str) -> Result<FullAddress> {
