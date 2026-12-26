@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.17.2](https://github.com/Mokto/opengeocoding/compare/v1.17.1...v1.17.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* find Brazilian houses written with a thousands dot in SearchAddress ([#671](https://github.com/Mokto/opengeocoding/issues/671)) ([e5d3c9c](https://github.com/Mokto/opengeocoding/commit/e5d3c9ca7a78491cba979b74308ee189f7dbad34))
+* find streets past extra address parts and unknown postcodes, check county ([#670](https://github.com/Mokto/opengeocoding/issues/670)) ([4058a1d](https://github.com/Mokto/opengeocoding/commit/4058a1df1cc2bdb08779818f9aa0607d85b28952))
+
 ## [1.17.1](https://github.com/Mokto/opengeocoding/compare/v1.17.0...v1.17.1) (2026-12-15)
 
 
