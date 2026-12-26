@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.3](https://github.com/Mokto/opengeocoding/compare/v1.17.2...v1.17.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* index Overture release 2026-12-16.0 ([#668](https://github.com/Mokto/opengeocoding/issues/668)) ([86c18b9](https://github.com/Mokto/opengeocoding/commit/86c18b98d782f319418afca34ca6c28df455ffc5))
+
 ## [1.17.2](https://github.com/Mokto/opengeocoding/compare/v1.17.1...v1.17.2) (2026-12-25)
 
 
