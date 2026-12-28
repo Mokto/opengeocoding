@@ -1265,11 +1265,13 @@ fn denue_features(
             continue;
         }
         rows += 1;
-        let f = crate::sources::csv_fields(&line)?;
-        if f.len() != header.len() {
+        let Some(f) = crate::sources::csv_fields(&line)
+            .ok()
+            .filter(|f| f.len() == header.len())
+        else {
             bad += 1;
             continue;
-        }
+        };
         let get = |i: usize| f[i].trim();
         let (n, name, kind) = (get(number), get(street), get(kind));
         let digits = (1..=5).contains(&n.len())
@@ -1330,8 +1332,8 @@ fn denue_features(
         });
         writeln!(out, "{feature}")?;
     }
-    // ponytail: a row with a raw newline in a quoted field is miscounted, not repaired; INEGI's
-    // 05_2026 CSVs have none.
+    // ponytail: a row with a raw newline in a quoted field is skipped, not repaired; INEGI's
+    // 11_2026 CSVs have one.
     ensure!(
         rows > 0 && bad * 1000 <= rows,
         "{}: {bad} of {rows} rows have the wrong column count",
@@ -2303,6 +2305,9 @@ mod tests {
         ] {
             csv += &r;
         }
+        // enough rows that one split over two lines is within the share skipped
+        csv += &row("CALLE", "UNIÓN", "127", "", "2024-11", "Fijo").repeat(2000);
+        csv += &row("CALLE", "UNI\nÓN", "130", "", "2024-11", "Fijo");
         let latin1: Vec<u8> = csv.chars().map(|c| c as u32 as u8).collect();
         let meta = "Identifier: MEX-INEGI.EEC2.05-DENUE-2026\n\nTitle: Directorio Estadístico Nacional de Unidades Económicas (DENUE) 05_2026\n";
         write_zip(
@@ -2319,7 +2324,7 @@ mod tests {
         let mut out = vec![];
         assert_eq!(
             denue_features(&zip, "2025", None, &mut out).unwrap(),
-            (11, 3)
+            (2013, 3)
         );
         let features: Vec<serde_json::Value> = String::from_utf8(out)
             .unwrap()
@@ -2340,7 +2345,7 @@ mod tests {
         let mut none = vec![];
         assert_eq!(
             denue_features(&zip, "2010", None, &mut none).unwrap(),
-            (11, 0)
+            (2013, 0)
         );
         let mut outside = vec![];
         denue_features(&zip, "2025", Some([0.0, 0.0, 1.0, 1.0]), &mut outside).unwrap();
