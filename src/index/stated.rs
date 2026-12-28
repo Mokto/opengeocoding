@@ -17,6 +17,8 @@ const SPLIT_KM: f64 = 75.0;
 const SAME_HOUSE_KM: f64 = 0.3;
 /// The parts of one street, indexed apart, lie this near.
 const SAME_STREET_KM: f64 = 3.0;
+/// ... or this near in a town, which has one "Westport Road" however long.
+const TOWN_STREET_KM: f64 = 6.0;
 
 /// What the comma-separated parts of an address in a stated country say.
 pub(crate) struct Stated<'a> {
@@ -494,9 +496,17 @@ impl Index {
                 clauses.push(must(term(self.f.ids, &id.to_string())));
                 docs.extend(self.top_of(Kind::Street, cc, clauses, MAX));
             }
-            docs.sort_unstable();
-            docs.dedup();
         }
+        // "Usher's" is indexed as two words
+        for (at, pair) in road.as_bytes().windows(2).enumerate() {
+            if matches!(pair, b"s " | b"S ") {
+                let split = format!("{} {}", &road[..at], &road[at..]);
+                let clauses = self.musts(self.f.names, &split);
+                docs.extend(self.top_of(Kind::Street, cc, clauses, MAX));
+            }
+        }
+        docs.sort_unstable();
+        docs.dedup();
         let postcode = pc_norm(&stated.postcode);
         let mut found: Vec<(f64, Candidate)> = docs
             .into_iter()
@@ -625,6 +635,15 @@ impl Index {
         let local = near.len();
         let placed = stated.others.is_empty() && local == stated.places.len();
         let metropolis = |ids: &[u32]| ids.iter().any(|&id| self.metropolis(id));
+        let in_town = near.first().is_some_and(|ids| {
+            ids.iter()
+                .all(|&id| self.places[id as usize].key() == "town")
+        });
+        let span = if in_town {
+            TOWN_STREET_KM
+        } else {
+            SAME_STREET_KM
+        };
         if stated.places.iter().any(|ids| metropolis(ids))
             && (!placed || stated.places.first().is_some_and(|ids| metropolis(ids)))
         {
@@ -656,10 +675,7 @@ impl Index {
             if stated.postcode.is_empty()
                 && (placed || distinctive(road))
                 && !other_street
-                && let Some(c) = one(
-                    self.streets_stated(stated, &near, road, None),
-                    SAME_STREET_KM,
-                )
+                && let Some(c) = one(self.streets_stated(stated, &near, road, None), span)
             {
                 return Some((self.street_hit(&c, road)?, false));
             }
@@ -678,10 +694,7 @@ impl Index {
                     && !part.contains(|c: char| c.is_ascii_digit())
             })
             .find_map(|part| {
-                let c = one(
-                    self.streets_stated(stated, &near, part, None),
-                    SAME_STREET_KM,
-                )?;
+                let c = one(self.streets_stated(stated, &near, part, None), span)?;
                 Some((self.street_hit(&c, part)?, false))
             })
     }

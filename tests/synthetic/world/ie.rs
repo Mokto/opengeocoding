@@ -194,6 +194,51 @@ pub const STREETS: &[Street] = &[
         lat: 53.349,
         numbers: &["41"],
     },
+    // one long road, its two parts 5 km apart
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Gort Road",
+        postcode: "",
+        city: "Swords",
+        cc: "IE",
+        lon: -8.62,
+        lat: 52.668,
+        numbers: &["1"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Gort Road",
+        postcode: "",
+        city: "Swords",
+        cc: "IE",
+        lon: -8.62,
+        lat: 52.713,
+        numbers: &["90"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Bishop's Mill Avenue",
+        postcode: "Dublin 8",
+        city: "Swords",
+        cc: "IE",
+        lon: -8.6,
+        lat: 52.66,
+        numbers: &["2"],
+    },
+    Street {
+        class: "residential",
+        length: 0.0,
+        name: "Cooper Row",
+        postcode: "",
+        city: "Swords",
+        cc: "IE",
+        lon: -8.64,
+        lat: 52.66,
+        numbers: &["2", "4", "6", "8", "20"],
+    },
     // one in each Millbrack
     Street {
         class: "residential",
@@ -229,6 +274,18 @@ fn an_irish_county_names_its_province_which_is_listed_and_found_by_its_code() {
     assert!(province.get("ISO3166-2-lvl4").is_none());
     let (_, place) = index().region_places().find(|(c, _)| *c == "IE-L").unwrap();
     assert_eq!(index().details(place.into())["admin_level"], 5);
+}
+
+/// A postal district is not a postcode; "D6W" is the one routing key with a letter in the middle.
+pub async fn check_search(resolver: &opengeocoding::resolver::Resolver) {
+    let found = resolver
+        .resolve("2 Bishop's Mill Avenue, Swords, Ireland")
+        .await
+        .unwrap();
+    let details = found.address_details.as_option().unwrap();
+    assert_eq!(details.house_number, "2");
+    assert_eq!(details.postcode, "");
+    assert!(opengeocoding::matching::postcode_fits("ie", "D6W XY12"));
 }
 
 /// Eircodes fused with their town ("Dublin D02 Y123") garble libpostal's parse. One the data lacks
@@ -286,6 +343,26 @@ pub fn cases() -> Vec<Case> {
         case(
             "41 PLOVER WALK, QUARRYMOUNT VILLAGE, DUBLIN 12, Ireland",
             town("ie-quarrymount", false),
+        ),
+        // the parts of one long road are one street, not namesakes
+        case(
+            "3 ARDNEW VIEW, GORT ROAD, SWORDS, Ireland",
+            Want::At((-8.62, 52.668), 100.0, false),
+        ),
+        // a possessive written without its apostrophe
+        case(
+            "Bishops Mill Avenue, Bishops Mill, Swords, Ireland",
+            Want::At((-8.6, 52.66), 100.0, false),
+        ),
+        // libpostal reads "TOP APT" as more than the flat it is
+        case(
+            "18 MALLOW ST, TOP APT, SWORDS, Ireland",
+            Want::At(house(&STREETS[1], "18"), 25.0, true),
+        ),
+        // two neighbouring numbers: the first one's house, which is not the whole of them
+        case(
+            "20/21 Cooper Row, Swords, Ireland",
+            Want::At(house(street("Cooper Row"), "20"), 5.0, false),
         ),
         // with no country written, the answer's own or the Eircode's
         case(

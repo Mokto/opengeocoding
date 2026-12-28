@@ -197,8 +197,24 @@ impl Resolver {
                     return Ok(found);
                 }
                 // only the query as written: `resolve` also answers the forms it rewrites it to
+                let query = without_flat_part(&query).unwrap_or(query);
                 let (query, found) = core.resolve_undotted(query)?;
                 let mut found = core.as_stated(&query, found)?;
+                if let Some((first, number)) = ie::first_of_pair(&query)
+                    && let Some(d) = found.address_details.as_option()
+                    && d.country_code == "ie"
+                    && d.house_number.is_empty()
+                {
+                    let mut alt = core.resolve(&first)?;
+                    if alt.address_details.as_option().is_some_and(|a| {
+                        a.country_code == "ie"
+                            && a.house_number == number
+                            && (d.road.is_empty() || a.road == d.road)
+                    }) {
+                        alt.good_match = false;
+                        found = alt;
+                    }
+                }
                 match ro::other_sector(&core.index, &query, &found) {
                     Some(Some(hit)) => {
                         found = format_response(&core.index.render(&hit, true))?;
@@ -326,6 +342,9 @@ impl Resolver {
                     }
                 }
                 name_district_city(&core.index, &mut found);
+                if let Some(d) = found.address_details.as_option_mut() {
+                    ie::drop_district_postcode(&d.country_code, &d.road, &mut d.postcode);
+                }
                 Ok(found)
             })
         })

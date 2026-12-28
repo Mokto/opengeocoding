@@ -95,7 +95,7 @@ pub mod gl;
 mod gt;
 pub(super) mod hk;
 pub mod id;
-mod ie;
+pub mod ie;
 mod il;
 pub mod r#in;
 pub(super) mod is;

@@ -1480,6 +1480,43 @@ pub fn joined_house_range(query: &str) -> Option<(String, String)> {
     ))
 }
 
+/// `query` without a part that only says which flat on which floor ("TOP APT"), which the
+/// parser reads as more than that.
+pub fn without_flat_part(query: &str) -> Option<String> {
+    let flat = |w: &String| matches!(w.as_str(), "apt" | "apartment" | "flat");
+    let level = |w: &String| {
+        matches!(
+            w.as_str(),
+            "top"
+                | "ground"
+                | "first"
+                | "second"
+                | "third"
+                | "upper"
+                | "lower"
+                | "basement"
+                | "floor"
+        )
+    };
+    let parts: Vec<&str> = query.split(',').collect();
+    let kept: Vec<&str> = parts
+        .iter()
+        .enumerate()
+        .filter(|(i, part)| {
+            let words: Vec<String> = part
+                .split_whitespace()
+                .map(|w| w.trim_matches('.').to_lowercase())
+                .collect();
+            *i == 0
+                || !(words.iter().any(flat)
+                    && words.iter().any(level)
+                    && words.iter().all(|w| flat(w) || level(w)))
+        })
+        .map(|(_, part)| *part)
+        .collect();
+    (kept.len() < parts.len()).then(|| kept.join(","))
+}
+
 /// `query` without the whitespace-separated words equal to `word` (case and dots aside).
 pub fn without_word(query: &str, word: &str) -> String {
     let key = word.trim_matches('.').to_lowercase();
@@ -2236,7 +2273,7 @@ pub fn postcode_shape(country_code: &str, postcode: &str) -> Option<bool> {
             ("gb", r"^[A-Z]{1,2}\d[A-Z\d]?(\d[A-Z]{2})?$"),
             ("nl", r"^\d{4}([A-Z]{2})?$"),
             ("ca", r"^[A-Z]\d[A-Z](\d[A-Z]\d)?$"),
-            ("ie", r"^[A-Z]\d{2}([0-9A-Z]{4})?$"),
+            ("ie", r"^([A-Z]\d{2}|D6W)([0-9A-Z]{4})?$"),
             ("pt", r"^\d{4}(\d{3})?$"),
             ("br", r"^\d{5}(\d{3})?$"),
             ("jp", r"^\d{3}(\d{4})?$"),
