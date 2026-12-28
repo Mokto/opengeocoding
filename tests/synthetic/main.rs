@@ -1592,6 +1592,7 @@ async fn resolve_follows_the_authored_facts() {
     world::lv::check_search(&resolver).await;
     world::ae::check_search(&resolver).await;
     world::gl::check_search(&resolver).await;
+    world::ie::check_search(&resolver).await;
     world::kr::check_short_provinces(&resolver).await;
     world::kr::check_licensing_search(&resolver).await;
     world::pf::check_search(&resolver).await;

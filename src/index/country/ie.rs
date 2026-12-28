@@ -85,7 +85,7 @@ pub(in crate::index) fn irish_provinces(
 
 pub fn eircode(query: &str) -> String {
     static RE: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r"(?i)[ac-fhknprtv-y]\d{2}[\s\x1c-\x1f]?[0-9ac-fhknprtv-y]{4}").unwrap()
+        Regex::new(r"(?i)(?:[ac-fhknprtv-y]\d{2}|d6w)[\s\x1c-\x1f]?[0-9ac-fhknprtv-y]{4}").unwrap()
     });
     let alphanum = |ch: char| ch.is_ascii_alphanumeric() || "İıſK".contains(ch);
     RE.find_iter(query)
@@ -98,6 +98,28 @@ pub fn eircode(query: &str) -> String {
         })
         .map(|hit| hit.as_str().to_owned())
         .unwrap_or_default()
+}
+
+/// Clears a postal district ("Dublin 8"), which some sources file as a street's postcode. An
+/// answer off any street may be the district itself.
+pub fn drop_district_postcode(country_code: &str, road: &str, postcode: &mut String) {
+    if country_code == "ie" && !road.is_empty() && !crate::matching::postcode_fits("ie", postcode) {
+        postcode.clear();
+    }
+}
+
+/// "20/21 Arbutus Place" as "20 Arbutus Place", and that number: two neighbouring houses written
+/// as one, of which the first answers when the pair has none.
+pub fn first_of_pair(query: &str) -> Option<(String, &str)> {
+    let (pair, rest) = query.trim_start().split_once(' ')?;
+    let (first, second) = pair.split_once(['/', '-'])?;
+    let apart = second
+        .parse::<u32>()
+        .ok()?
+        .checked_sub(first.parse().ok()?)?;
+    (1..=2)
+        .contains(&apart)
+        .then(|| (format!("{first} {rest}"), first))
 }
 
 /// `query` with the country only an Eircode states: "14 Cashel Avenue, Dublin 12, D12 WF4E".
