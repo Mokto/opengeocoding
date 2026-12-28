@@ -1215,7 +1215,7 @@ fn denue_features(
     let col = |name: &str| {
         header
             .iter()
-            .position(|h| h == name)
+            .position(|h| h.eq_ignore_ascii_case(name))
             .with_context(|| format!("{}: no column {name}", zip.display()))
     };
     let [
@@ -2280,7 +2280,7 @@ mod tests {
                 "\"{kind}\",\"{street}\",\"{n}\",\"{letter}\",\"20000\",\"Aguascalientes (Centro)\",\"21.88\",\"-102.29\",\"{date}\",\"{fixed}\"\r\n"
             )
         };
-        let mut csv = "\"tipo_vial\",\"nom_vial\",\"numero_ext\",\"letra_ext\",\"cod_postal\",\"localidad\",\"latitud\",\"longitud\",\"fecha_alta\",\"tipoUniEco\"\r\n".to_string();
+        let mut csv = "\"TIPO_VIAL\",\"NOM_VIAL\",\"NUMERO_EXT\",\"LETRA_EXT\",\"COD_POSTAL\",\"LOCALIDAD\",\"LATITUD\",\"LONGITUD\",\"FECHA_ALTA\",\"TIPOUNIECO\"\r\n".to_string();
         for r in [
             row("CALLE", "UNIÓN", "127", "", "2024-11", "Fijo"),
             row("CALLE", "UNIÓN", "127", "", "2019-11", "Fijo"),
