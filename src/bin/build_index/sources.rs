@@ -750,6 +750,7 @@ struct Addr<'a> {
     block: Option<&'a str>,
     quarter: Option<&'a str>,
     neighbourhood: Option<&'a str>,
+    suburb: Option<&'a str>,
     building: bool,
 }
 
@@ -767,6 +768,7 @@ impl<'a> Addr<'a> {
                 "addr:block_number" => a.block = Some(v),
                 "addr:quarter" => a.quarter = Some(v),
                 "addr:neighbourhood" => a.neighbourhood = Some(v),
+                "addr:suburb" => a.suburb = Some(v),
                 "building" | "building:part" if !v.is_empty() && v != "no" => a.building = true,
                 _ => {}
             }
@@ -786,23 +788,36 @@ impl<'a> Addr<'a> {
             block: o(self.block),
             quarter: o(self.quarter),
             neighbourhood: o(self.neighbourhood),
+            suburb: o(self.suburb),
             building: self.building,
         }
     }
 
     fn add(&self, sink: &mut Sink, x: f64, y: f64) {
+        // an address with a street of its own stays as it is written
         let jp = self
             .block
-            .filter(|_| sink.country_at(x, y) == Some(*b"JP"))
-            .map(|block| jp::osm_block(self.quarter, self.neighbourhood, block, self.number));
-        let (street, number) = match &jp {
-            Some((area, number)) => (area.as_deref().or(self.street), Some(number.as_str())),
-            None => (self.street, self.number),
+            .filter(|_| self.street.is_none() && sink.country_at(x, y) == Some(*b"JP"))
+            .and_then(|block| {
+                jp::osm_block(
+                    self.quarter,
+                    self.neighbourhood,
+                    block,
+                    self.number,
+                    self.city,
+                    self.suburb,
+                )
+            });
+        let (street, number, city) = match &jp {
+            Some((street, number, city)) => (
+                Some(street.as_str()),
+                Some(number.as_str()),
+                city.as_deref(),
+            ),
+            // a block number alone says nothing elsewhere
+            None if self.block.is_some() && self.number.or(self.postcode).is_none() => return,
+            None => (self.street, self.number, self.city),
         };
-        // a block number alone says nothing outside Japan
-        if jp.is_none() && self.block.is_some() && self.number.or(self.postcode).is_none() {
-            return;
-        }
         sink.add(
             None,
             x,
@@ -810,7 +825,7 @@ impl<'a> Addr<'a> {
             street,
             number,
             self.postcode,
-            self.city.map(|name| (name, "addr:city")).as_slice(),
+            city.map(|name| (name, "addr:city")).as_slice(),
         );
     }
 }
@@ -928,6 +943,7 @@ struct OwnedAddr {
     block: Option<String>,
     quarter: Option<String>,
     neighbourhood: Option<String>,
+    suburb: Option<String>,
     building: bool,
 }
 
@@ -941,6 +957,7 @@ impl OwnedAddr {
             block: self.block.as_deref(),
             quarter: self.quarter.as_deref(),
             neighbourhood: self.neighbourhood.as_deref(),
+            suburb: self.suburb.as_deref(),
             building: self.building,
         }
     }
@@ -955,7 +972,7 @@ impl<T> Drop for Collect<'_, T> {
     }
 }
 
-const ADDR_KEYS: [&str; 11] = [
+const ADDR_KEYS: [&str; 12] = [
     "addr:housenumber",
     "addr:street",
     "addr:postcode",
@@ -964,6 +981,7 @@ const ADDR_KEYS: [&str; 11] = [
     "addr:block_number",
     "addr:quarter",
     "addr:neighbourhood",
+    "addr:suburb",
     "addr:interpolation",
     "building",
     "building:part",
@@ -1004,7 +1022,7 @@ impl Kinds {
 }
 
 /// Addresses of ways, kept from the first pass: a u32 node count (top bit set for a building),
-/// i64 node refs, then seven fields, each a u16 length (MAX for none) and its bytes.
+/// i64 node refs, then eight fields, each a u16 length (MAX for none) and its bytes.
 /// Dropping a buffer hands it to the shared list.
 struct Packed<'m>(Vec<u8>, &'m Mutex<Vec<Vec<u8>>>);
 
@@ -1025,6 +1043,7 @@ impl Packed<'_> {
             a.block,
             a.quarter,
             a.neighbourhood,
+            a.suburb,
         ] {
             match f.filter(|s| s.len() < usize::from(u16::MAX)) {
                 Some(s) => {
@@ -1064,7 +1083,7 @@ fn unpack_addrs(mut b: &[u8]) -> impl Iterator<Item = (&[u8], Addr<'_>)> {
             Some(std::str::from_utf8(s).ok())
         };
         let (number, street, postcode, city) = (field()?, field()?, field()?, field()?);
-        let (block, quarter, neighbourhood) = (field()?, field()?, field()?);
+        let (block, quarter, neighbourhood, suburb) = (field()?, field()?, field()?, field()?);
         let a = Addr {
             number,
             street,
@@ -1073,6 +1092,7 @@ fn unpack_addrs(mut b: &[u8]) -> impl Iterator<Item = (&[u8], Addr<'_>)> {
             block,
             quarter,
             neighbourhood,
+            suburb,
             building: len >> 31 == 1,
         };
         Some((refs, a))
@@ -1684,6 +1704,7 @@ mod tests {
             block: None,
             quarter: None,
             neighbourhood: None,
+            suburb: None,
             building: false,
         };
         let (a, c) = (addr("10"), addr("2"));
@@ -1740,8 +1761,8 @@ mod tests {
 
     #[test]
     fn japanese_block_addresses() {
-        let block = |q, n, b, h| jp::osm_block(q, n, b, h);
-        let named = |area: &str, number: &str| (Some(area.to_string()), number.to_string());
+        let block = |q, n, b, h| jp::osm_block(q, n, b, h, None, None);
+        let named = |area: &str, number: &str| Some((area.to_string(), number.to_string(), None));
         assert_eq!(
             block(None, Some("梅ヶ島"), "4269", Some("10")),
             named("梅ヶ島", "4269-10")
@@ -1752,13 +1773,27 @@ mod tests {
         );
         assert_eq!(
             block(Some("本町"), Some("２"), "３", None),
-            named("本町2丁目", "3")
+            named("本町二丁目", "3")
+        );
+        assert_eq!(
+            block(None, Some("鳥取北12丁目"), "6", Some("11")),
+            named("鳥取北十二丁目", "6-11")
         );
         assert_eq!(
             block(Some("本町"), Some("本町一丁目"), "9番地9", Some("9-9-1")),
             named("本町一丁目", "9-9-1")
         );
-        assert_eq!(block(None, Some("2"), "1", Some("5")), (None, "1-5".into()));
+        assert_eq!(block(None, Some("2"), "1", Some("5")), None);
+        assert_eq!(block(None, None, "1", Some("5")), None);
+        let city = |city, suburb| {
+            jp::osm_block(Some("歩坂町"), None, "22", None, Some(city), suburb)
+                .unwrap()
+                .2
+        };
+        assert_eq!(city("仙台市", Some("泉区")), Some("仙台市泉区".into()));
+        assert_eq!(city("仙台市", None), None);
+        assert_eq!(city("大田原市", None), Some("大田原市".into()));
+        assert_eq!(city("港区", None), Some("港区".into()));
 
         let tags = [
             ("addr:block_number", "4269"),
