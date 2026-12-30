@@ -67,6 +67,54 @@ pub fn mlit_number(number: &str, legacy: bool) -> Option<&str> {
     (!number.is_empty() && (1..=19).contains(&zone.parse::<u8>().ok()?)).then_some(number)
 }
 
+/// A block address's digits, with every separator Japanese writes as a hyphen.
+fn hyphenated(number: &str) -> String {
+    number
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .map(|c| match c {
+            '０'..='９' => char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap(),
+            _ => c,
+        })
+        .collect::<String>()
+        .trim_end_matches("番地")
+        .trim_end_matches('番')
+        .replace("番地", "-")
+        .replace(['番', 'の', '－', '−', '‐', 'ー', '―', '‑'], "-")
+        .replace('号', "")
+}
+
+/// OpenStreetMap's block addresses, which rarely name a street: the area's name and
+/// "block-house" stand in, the shape `japanese` reads a query into.
+pub fn osm_block(
+    quarter: Option<&str>,
+    neighbourhood: Option<&str>,
+    block: &str,
+    house: Option<&str>,
+) -> (Option<String>, String) {
+    let given = |v: Option<&str>| v.map(str::trim).filter(|v| !v.is_empty()).map(String::from);
+    let (quarter, neighbourhood) = (given(quarter), given(neighbourhood));
+    // a neighbourhood of digits alone is the quarter's chōme
+    let bare = |n: &str| {
+        n.chars()
+            .all(|c| c.is_ascii_digit() || ('０'..='９').contains(&c))
+    };
+    let area = match (quarter, neighbourhood) {
+        (Some(q), Some(n)) if n.starts_with(&q) => Some(n),
+        (Some(q), Some(n)) if bare(&n) => Some(format!("{q}{}丁目", hyphenated(&n))),
+        (Some(q), Some(n)) => Some(q + &n),
+        (Some(q), None) => Some(q),
+        (None, n) => n.filter(|n| !bare(n)),
+    };
+    let block = hyphenated(block);
+    let number = match house.map(hyphenated).filter(|h| !h.is_empty()) {
+        Some(h) if h.starts_with(&format!("{block}-")) => h,
+        Some(h) => format!("{block}-{h}"),
+        None => block,
+    };
+    (area, number)
+}
+
 static POSTCODE: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(r"^(?:日本国?)?〒?([0-9０-９]{3}[-－−‐―‑ー]?[0-9０-９]{4})").unwrap()
 });
@@ -156,12 +204,7 @@ fn readings(q: &str, block: bool) -> Vec<(String, String, String)> {
     {
         return vec![];
     }
-    let number = rest
-        .trim_end_matches("番地")
-        .trim_end_matches('番')
-        .replace("番地", "-")
-        .replace(['番', 'の', '－', '−', '‐', 'ー', '―', '‑'], "-")
-        .replace('号', "");
+    let number = hyphenated(rest);
     let numbers: Vec<&str> = number.split('-').collect();
     if !explicit && numbers.len() < 2 && !block || explicit && numbers.len() > 3 {
         return vec![];
