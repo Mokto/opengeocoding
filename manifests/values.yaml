@@ -38,7 +38,7 @@ index:
   # test` fails when the code and this disagree. Changing it, or anything under sources or
   # modelsVersion, names a new index: the leader builds it while the running pods keep
   # serving the old one.
-  builderHash: "d3f99af75fe75bda"
+  builderHash: "dd63bf2721cd4d85"
   modelsVersion: v1
   sources:
     overtureRelease: "2026-12-16.0"

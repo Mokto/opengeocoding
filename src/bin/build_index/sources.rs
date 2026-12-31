@@ -1793,7 +1793,7 @@ mod tests {
         assert_eq!(city("仙台市", Some("泉区")), Some("仙台市泉区".into()));
         assert_eq!(city("仙台市", None), None);
         assert_eq!(city("大田原市", None), Some("大田原市".into()));
-        assert_eq!(city("港区", None), Some("港区".into()));
+        assert_eq!(city("中村区", None), None);
 
         let tags = [
             ("addr:block_number", "4269"),

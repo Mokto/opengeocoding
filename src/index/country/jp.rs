@@ -147,7 +147,8 @@ pub fn osm_block(
     };
     let city = match (given(city), given(suburb).filter(|w| w.ends_with('区'))) {
         (Some(c), Some(w)) if c.ends_with('市') => Some(c + &w),
-        (c, _) => c.filter(|c| !WARD_CITIES.contains(&c.as_str())),
+        // a bare 中村区 would disagree with the register's 名古屋市中村区 and unname the town
+        (c, _) => c.filter(|c| !c.ends_with('区') && !WARD_CITIES.contains(&c.as_str())),
     };
     Some((area, number, city))
 }
