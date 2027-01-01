@@ -720,6 +720,16 @@ impl Index {
         a: &mut Map<String, Value>,
         display: &mut Vec<String>,
     ) {
+        self.address_parts(chain, en, a, |_, name| display.push(name.into()));
+    }
+
+    pub(super) fn address_parts<'a>(
+        &'a self,
+        chain: &[u32],
+        en: bool,
+        a: &mut Map<String, Value>,
+        mut part: impl FnMut(Option<u32>, &'a str),
+    ) {
         let mut settled = false;
         for &p in chain {
             let pl = &self.places[p as usize];
@@ -732,7 +742,7 @@ impl Index {
             if !a.contains_key(key) {
                 let name = pl.name(en);
                 a.insert(key.into(), name.into());
-                display.push(name.into());
+                part(Some(p), name);
             }
             if !pl.cc.is_empty() {
                 a.entry("country_code")
@@ -756,7 +766,7 @@ impl Index {
         if let Some((cc, name)) = sovereign {
             a.insert("country_code".into(), cc.into());
             a.insert("country".into(), name.into());
-            display.push(name.into());
+            part(self.country_places.get(cc).copied(), name);
         }
         // The territory stays a region, so the answer is not only the country.
         if a.get("country_code")
@@ -769,7 +779,7 @@ impl Index {
             if let Some(name) = territory {
                 a.entry("state").or_insert(name);
             }
-            display.push("Palestine".into());
+            part(None, "Palestine");
         }
         if let Some(code) = self.region_code(chain) {
             if let Some(province) = ie::irish_province(code) {

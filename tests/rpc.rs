@@ -529,6 +529,49 @@ async fn checks(env: &mut Env) -> Result<()> {
         status == StatusCode::NOT_FOUND,
         "stale ID returned {status}"
     );
+    for (method, body) in [
+        ("SuggestAddress", json!({"text":"Paris","language":"pl_PL"})),
+        (
+            "RetrieveSuggestion",
+            json!({"id":first["id"],"language":"pl-"}),
+        ),
+    ] {
+        let (status, error) = env.rpc(method, serde_json::to_vec(&body)?, false).await?;
+        ensure!(
+            status == StatusCode::BAD_REQUEST
+                && serde_json::from_slice::<Value>(&error)?["code"] == "invalid_argument",
+            "{method}: {status}"
+        );
+    }
+    let localized = env
+        .json(
+            "SuggestAddress",
+            json!({"text":"copenha", "limit":3, "language":"da-DK"}),
+        )
+        .await?;
+    let mut same = localized.clone();
+    for (i, suggestion) in localized["suggestions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .enumerate()
+    {
+        let retrieved = env
+            .json(
+                "RetrieveSuggestion",
+                json!({"id":suggestion["id"], "language":"da"}),
+            )
+            .await?;
+        ensure!(retrieved == *suggestion, "{suggestion} {retrieved}");
+        same["suggestions"][i]["displayName"] = suggested["suggestions"][i]["displayName"].clone();
+    }
+    ensure!(
+        same == suggested
+            && localized["suggestions"][0]["displayName"]
+                .as_str()
+                .is_some_and(|s| s.starts_with("København, ")),
+        "{localized}"
+    );
     println!("PASS: exact suggestion retrieval over Connect JSON and protobuf");
     let floor_text = "Rådhuspladsen 1, 4. th., København";
     let building = env

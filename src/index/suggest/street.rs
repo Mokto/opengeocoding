@@ -1743,6 +1743,27 @@ impl Index {
         }
     }
 
+    pub(super) fn suggestion_place(
+        &self,
+        a: DocAddress,
+        place: u32,
+        x: f64,
+        y: f64,
+    ) -> (u32, bool) {
+        // A road between towns is in no place, but in its country and a region's polygon.
+        if place != NONE {
+            return (place, false);
+        }
+        let Some(country) = self.doc_country(a) else {
+            return (self.area_place(x, y, ""), true);
+        };
+        let region = self
+            .area_at(y, x)
+            .0
+            .filter(|&p| self.places[p as usize].cc == self.places[country as usize].cc);
+        (region.unwrap_or(country), false)
+    }
+
     pub(in crate::index) fn street_suggestion(
         &self,
         a: tantivy::DocAddress,
@@ -1754,21 +1775,8 @@ impl Index {
     ) -> Suggestion {
         let mut display: Vec<String> = number.map(String::from).into_iter().collect();
         display.push(name.to_string());
-        // A road between towns is in no place, but in its country and a region's polygon.
-        let place = match (place, self.doc_country(a)) {
-            (NONE, Some(country)) => self
-                .area_at(y, x)
-                .0
-                .filter(|&p| self.places[p as usize].cc == self.places[country as usize].cc)
-                .unwrap_or(country),
-            _ => place,
-        };
         let mut country_code = String::new();
-        // a place found by the polygon that holds the point is already that polygon's region
-        let (place, spatial) = match place {
-            NONE => (self.area_place(x, y, ""), true),
-            p => (p, false),
-        };
+        let (place, spatial) = self.suggestion_place(a, place, x, y);
         if place != NONE {
             if let Some(chain) = number
                 .filter(|_| !spatial)

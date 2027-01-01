@@ -17,6 +17,7 @@ connectrpc = { version = "0.9", features = ["axum"] }
 deunicode = "1.6"
 connectrpc-reflection = { version = "0.9", default-features = false }
 httpdate = "1"
+icu_locale_core = { version = "2", features = ["alloc"] }
 indexmap = { version = "2", features = ["serde"] }
 prometheus = "0.14"
 regex = "1"

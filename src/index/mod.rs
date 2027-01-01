@@ -147,6 +147,7 @@ pub struct Index {
     suggest: suggest::Caches,
     /// Read only by a suggestion that asks for landmarks.
     landmarks: landmark::Landmarks,
+    landmark_text: tantivy::directory::OwnedBytes,
     buildings: std::collections::BTreeMap<String, country::gl::Building>,
     ae_buildings: HashMap<String, Option<country::ae::Building>>,
     /// `region_spelt`'s region names of a country as words, made when first asked for.
@@ -950,6 +951,12 @@ impl Index {
             place_names,
             place_prefixes: Mutex::default(),
             suggest: Default::default(),
+            landmark_text: if landmarks.list.is_empty() {
+                tantivy::directory::OwnedBytes::empty()
+            } else {
+                use tantivy::Directory;
+                mmap.open_read(Path::new("landmarks.tsv"))?.read_bytes()?
+            },
             landmarks,
             buildings,
             ae_buildings,

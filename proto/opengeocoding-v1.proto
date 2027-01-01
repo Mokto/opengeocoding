@@ -137,6 +137,8 @@ message SuggestAddressRequest {
   // Also suggest landmarks (type "landmark"): airports, stations, attractions, museums,
   // universities, hospitals and stadiums that OpenStreetMap links to Wikidata. Default false.
   bool include_landmarks = 5;
+  // Language tag for display_name only (e.g. "pl" or "pt-BR"). Missing names use the local name.
+  optional string language = 6;
 }
 
 // A place at the point weighs as if it were a thousand times as populous, one `scale_km` away
@@ -170,6 +172,8 @@ message Suggestion {
 message RetrieveSuggestionRequest {
   // Opaque ID returned by SuggestAddress. Valid only for the same index snapshot.
   string id = 1;
+  // Pass the same language as SuggestAddress to keep the selection's label.
+  optional string language = 2;
 }
 
 message SuggestAddressResponse {

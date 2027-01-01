@@ -359,23 +359,42 @@ impl Resolver {
         country_code: &str,
         focus: Option<crate::index::Focus>,
         landmarks: bool,
+        language: Option<String>,
     ) -> Result<Vec<crate::index::Suggestion>> {
         let core = self.0.clone();
         let (text, cc) = (text.to_owned(), country_code.to_owned());
         Ok(tokio::task::spawn_blocking(move || {
             let cc = Some(cc.as_str()).filter(|c| !c.is_empty());
             core.index.memoized(|| {
-                core.index
-                    .suggest(&text, limit, cc, focus.as_ref(), landmarks)
+                let mut found = core
+                    .index
+                    .suggest(&text, limit, cc, focus.as_ref(), landmarks);
+                if let Some(tag) = language {
+                    for suggestion in &mut found {
+                        core.index.localize(suggestion, &tag);
+                    }
+                }
+                found
             })
         })
         .await?)
     }
 
-    pub async fn retrieve_suggestion(&self, id: &str) -> Result<Option<crate::index::Suggestion>> {
+    pub async fn retrieve_suggestion(
+        &self,
+        id: &str,
+        language: Option<String>,
+    ) -> Result<Option<crate::index::Suggestion>> {
         let core = self.0.clone();
         let id = id.to_owned();
-        Ok(tokio::task::spawn_blocking(move || core.index.retrieve_suggestion(&id)).await?)
+        Ok(tokio::task::spawn_blocking(move || {
+            let mut found = core.index.retrieve_suggestion(&id)?;
+            if let Some(tag) = language {
+                core.index.localize(&mut found, &tag);
+            }
+            Some(found)
+        })
+        .await?)
     }
 
     /// The address that names a point's region; see `Index::reverse_region`.

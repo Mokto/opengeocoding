@@ -17,14 +17,9 @@ impl Index {
     /// None when it is no house of this index.
     pub(super) fn own_postcode(&self, s: &Suggestion) -> Option<String> {
         use tantivy::schema::Value as _;
-        let (addr, number) = s.retrieval_id.split_once('/').and_then(|(_, key)| {
-            let rest = key.strip_prefix('h')?;
-            let mut parts = rest.split(':');
-            let segment: u32 = parts.next()?.parse().ok()?;
-            let doc: u32 = parts.next()?.parse().ok()?;
-            let number = parts.next()?;
-            (!number.is_empty()).then(|| (tantivy::DocAddress::new(segment, doc), number))
-        })?;
+        let (_, key) = s.retrieval_id.split_once('/')?;
+        let (addr, number) = document_key(key.strip_prefix('h')?)?;
+        let number = number.filter(|n| !n.is_empty())?;
         let sid = self.fast(addr, "id") as u32;
         let shard = self.numbers.get(sid as usize % self.numbers.len())?;
         let mut key = sid.to_be_bytes().to_vec();
