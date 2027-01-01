@@ -1,0 +1,478 @@
+{
+  "10301775961": {
+    "id": 10301775961,
+    "point": [
+      34.12601,
+      131.031948
+    ],
+    "queries": [
+      "766-1 菊川町上岡枝, 下関市, 750-0312, Japan",
+      "菊川町上岡枝 766-1, 下関市, 750-0312, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "766",
+      "addr:city": "下関市",
+      "addr:housenumber": "1",
+      "addr:neighbourhood": "菊川町上岡枝",
+      "addr:postcode": "750-0312"
+    },
+    "timestamp": "2026-11-04T08:47:22Z",
+    "type": "node",
+    "version": 2
+  },
+  "11377262369": {
+    "id": 11377262369,
+    "point": [
+      32.983319,
+      132.942096
+    ],
+    "queries": [
+      "2-16 駅前町, 四万十市, 高知県, 787-0014, Japan",
+      "駅前町 2-16, 四万十市, 高知県, 787-0014, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "2",
+      "addr:city": "四万十市",
+      "addr:housenumber": "16",
+      "addr:neighbourhood": "駅前町",
+      "addr:postcode": "787-0014",
+      "addr:province": "高知県"
+    },
+    "timestamp": "2026-12-22T09:56:18Z",
+    "type": "node",
+    "version": 3
+  },
+  "12525133301": {
+    "id": 12525133301,
+    "point": [
+      36.854757,
+      139.998325
+    ],
+    "queries": [
+      "83-27 加治屋, 大田原市, 栃木県, 324-0046, Japan",
+      "加治屋 83-27, 大田原市, 栃木県, 324-0046, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "83",
+      "addr:city": "大田原市",
+      "addr:housenumber": "27",
+      "addr:neighbourhood": "加治屋",
+      "addr:postcode": "324-0046",
+      "addr:province": "栃木県"
+    },
+    "timestamp": "2026-12-23T07:04:35Z",
+    "type": "node",
+    "version": 3
+  },
+  "13478796431": {
+    "id": 13478796431,
+    "point": [
+      33.882508,
+      134.521789
+    ],
+    "queries": [
+      "2 加茂町龍山, 阿南市, 徳島県, 771-5173, Japan",
+      "加茂町龍山 2, 阿南市, 徳島県, 771-5173, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "2",
+      "addr:city": "阿南市",
+      "addr:neighbourhood": "龍山",
+      "addr:postcode": "771-5173",
+      "addr:province": "徳島県",
+      "addr:quarter": "加茂町"
+    },
+    "timestamp": "2026-12-28T07:14:41Z",
+    "type": "node",
+    "version": 3
+  },
+  "13702869201": {
+    "id": 13702869201,
+    "point": [
+      33.560089,
+      133.536824
+    ],
+    "queries": [
+      "1-27 帯屋町二丁目, 高知市, 高知県, 780-0841, Japan",
+      "帯屋町二丁目 1-27, 高知市, 高知県, 780-0841, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "1",
+      "addr:city": "高知市",
+      "addr:housenumber": "27",
+      "addr:neighbourhood": "帯屋町二丁目",
+      "addr:postcode": "780-0841",
+      "addr:province": "高知県"
+    },
+    "timestamp": "2026-12-28T11:10:09Z",
+    "type": "node",
+    "version": 3
+  },
+  "14074610101": {
+    "id": 14074610101,
+    "point": [
+      35.736422,
+      140.27375
+    ],
+    "queries": [
+      "116-1 中川, 酒々井町, 千葉県, 285-0921, Japan",
+      "中川 116-1, 酒々井町, 千葉県, 285-0921, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "116",
+      "addr:city": "酒々井町",
+      "addr:housenumber": "1",
+      "addr:neighbourhood": "中川",
+      "addr:postcode": "285-0921",
+      "addr:province": "千葉県"
+    },
+    "timestamp": "2026-12-10T13:55:39Z",
+    "type": "node",
+    "version": 3
+  },
+  "14144671301": {
+    "id": 14144671301,
+    "point": [
+      35.694373,
+      139.704604
+    ],
+    "queries": [
+      "1-5 歌舞伎町一丁目, 新宿区, 東京都, 160-0021, Japan",
+      "歌舞伎町一丁目 1-5, 新宿区, 東京都, 160-0021, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "1",
+      "addr:city": "新宿区",
+      "addr:housenumber": "5",
+      "addr:neighbourhood": "歌舞伎町一丁目",
+      "addr:postcode": "160-0021",
+      "addr:province": "東京都"
+    },
+    "timestamp": "2026-12-11T08:33:33Z",
+    "type": "node",
+    "version": 2
+  },
+  "1423778424": {
+    "id": 1423778424,
+    "point": [
+      33.748728,
+      130.927984
+    ],
+    "queries": [
+      "568 法正寺, 苅田町, 福岡県, 800-0334, Japan",
+      "法正寺 568, 苅田町, 福岡県, 800-0334, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "568",
+      "addr:city": "苅田町",
+      "addr:neighbourhood": "法正寺",
+      "addr:postcode": "800-0334",
+      "addr:province": "福岡県"
+    },
+    "timestamp": "2026-12-09T05:12:38Z",
+    "type": "node",
+    "version": 5
+  },
+  "3183950941": {
+    "id": 3183950941,
+    "point": [
+      33.86843,
+      134.090328
+    ],
+    "queries": [
+      "203 東祖谷菅生, 三好市, 徳島県, 778-0201, Japan",
+      "東祖谷菅生 203, 三好市, 徳島県, 778-0201, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "203",
+      "addr:city": "三好市",
+      "addr:neighbourhood": "東祖谷菅生",
+      "addr:postcode": "778-0201",
+      "addr:province": "徳島県"
+    },
+    "timestamp": "2026-12-28T07:14:41Z",
+    "type": "node",
+    "version": 5
+  },
+  "3485253093": {
+    "id": 3485253093,
+    "point": [
+      35.267921,
+      138.328049
+    ],
+    "queries": [
+      "4269-10 梅ヶ島, 葵区, 静岡市, 静岡県, 421-2301, Japan",
+      "梅ヶ島 4269-10, 葵区, 静岡市, 静岡県, 421-2301, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "4269",
+      "addr:city": "静岡市",
+      "addr:housenumber": "10",
+      "addr:neighbourhood": "梅ヶ島",
+      "addr:postcode": "421-2301",
+      "addr:province": "静岡県",
+      "addr:suburb": "葵区"
+    },
+    "timestamp": "2026-12-09T11:20:43Z",
+    "type": "node",
+    "version": 4
+  },
+  "3690794664": {
+    "id": 3690794664,
+    "point": [
+      38.261445,
+      140.887877
+    ],
+    "queries": [
+      "4-19 榴岡三丁目, 宮城野区, 仙台市, 宮城県, 983-0852, Japan",
+      "榴岡三丁目 4-19, 宮城野区, 仙台市, 宮城県, 983-0852, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "4",
+      "addr:city": "仙台市",
+      "addr:housenumber": "19",
+      "addr:neighbourhood": "榴岡三丁目",
+      "addr:postcode": "983-0852",
+      "addr:province": "宮城県",
+      "addr:suburb": "宮城野区"
+    },
+    "timestamp": "2026-10-19T17:42:46Z",
+    "type": "node",
+    "version": 5
+  },
+  "3939355038": {
+    "id": 3939355038,
+    "point": [
+      35.913226,
+      140.083249
+    ],
+    "queries": [
+      "1414-1 桑原, 取手市, 茨城県, Japan",
+      "桑原 1414-1, 取手市, 茨城県, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "1414",
+      "addr:city": "取手市",
+      "addr:housenumber": "1",
+      "addr:neighbourhood": "桑原",
+      "addr:province": "茨城県"
+    },
+    "timestamp": "2026-12-10T14:03:33Z",
+    "type": "node",
+    "version": 2
+  },
+  "4059576694": {
+    "id": 4059576694,
+    "point": [
+      41.948819,
+      140.387115
+    ],
+    "queries": [
+      "60-1 木間内, 厚沢部町, 北海道, 0431234, Japan",
+      "木間内 60-1, 厚沢部町, 北海道, 0431234, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "60",
+      "addr:city": "厚沢部町",
+      "addr:housenumber": "1",
+      "addr:neighbourhood": "木間内",
+      "addr:province": "北海道"
+    },
+    "timestamp": "2026-12-22T10:57:12Z",
+    "type": "node",
+    "version": 9
+  },
+  "4173495392": {
+    "id": 4173495392,
+    "point": [
+      36.235826,
+      138.923239
+    ],
+    "queries": [
+      "365 上野, 甘楽町, 群馬県, Japan",
+      "上野 365, 甘楽町, 群馬県, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "365",
+      "addr:city": "甘楽町",
+      "addr:neighbourhood": "上野",
+      "addr:province": "群馬県"
+    },
+    "timestamp": "2026-12-21T08:35:58Z",
+    "type": "node",
+    "version": 3
+  },
+  "4329812095": {
+    "id": 4329812095,
+    "point": [
+      36.473598,
+      139.871277
+    ],
+    "queries": [
+      "5-1022 茂原二丁目, 宇都宮市, 栃木県, 321-0145, Japan",
+      "茂原二丁目 5-1022, 宇都宮市, 栃木県, 321-0145, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "5",
+      "addr:city": "宇都宮市",
+      "addr:housenumber": "1022",
+      "addr:neighbourhood": "茂原二丁目",
+      "addr:postcode": "321-0145",
+      "addr:province": "栃木県"
+    },
+    "timestamp": "2026-12-20T14:21:53Z",
+    "type": "node",
+    "version": 5
+  },
+  "4588452437": {
+    "id": 4588452437,
+    "point": [
+      42.97333,
+      141.567758
+    ],
+    "queries": [
+      "1-12 新富町西一丁目, 北広島市, 北海道, 061-1127, Japan",
+      "新富町西一丁目 1-12, 北広島市, 北海道, 061-1127, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "1",
+      "addr:city": "北広島市",
+      "addr:housenumber": "12",
+      "addr:neighbourhood": "新富町西一丁目",
+      "addr:postcode": "061-1127",
+      "addr:province": "北海道"
+    },
+    "timestamp": "2026-12-28T06:15:35Z",
+    "type": "node",
+    "version": 3
+  },
+  "5274984154": {
+    "id": 5274984154,
+    "point": [
+      35.46391,
+      133.062631
+    ],
+    "queries": [
+      "472-2 朝日町伊勢宮, 松江市, 島根県, Japan",
+      "朝日町伊勢宮 472-2, 松江市, 島根県, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "472",
+      "addr:city": "松江市",
+      "addr:housenumber": "2",
+      "addr:neighbourhood": "朝日町伊勢宮",
+      "addr:province": "島根県"
+    },
+    "timestamp": "2026-12-23T13:27:07Z",
+    "type": "node",
+    "version": 6
+  },
+  "5360321723": {
+    "id": 5360321723,
+    "point": [
+      34.438994,
+      132.455969
+    ],
+    "queries": [
+      "6-1 山本三丁目, 安佐南区, 広島市, 広島県, 731-0137, Japan",
+      "山本三丁目 6-1, 安佐南区, 広島市, 広島県, 731-0137, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "6",
+      "addr:city": "広島市",
+      "addr:housenumber": "1",
+      "addr:neighbourhood": "山本三丁目",
+      "addr:postcode": "731-0137",
+      "addr:province": "広島県",
+      "addr:suburb": "安佐南区"
+    },
+    "timestamp": "2026-12-25T08:40:06Z",
+    "type": "node",
+    "version": 2
+  },
+  "5500219552": {
+    "id": 5500219552,
+    "point": [
+      36.824819,
+      139.711254
+    ],
+    "queries": [
+      "37 鬼怒川温泉滝, 日光市, 栃木県, 329-2921, Japan",
+      "鬼怒川温泉滝 37, 日光市, 栃木県, 329-2921, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "37",
+      "addr:city": "日光市",
+      "addr:country": "JP",
+      "addr:neighbourhood": "鬼怒川温泉滝",
+      "addr:postcode": "329-2921",
+      "addr:province": "栃木県"
+    },
+    "timestamp": "2026-12-23T07:02:47Z",
+    "type": "node",
+    "version": 4
+  },
+  "8125242940": {
+    "id": 8125242940,
+    "point": [
+      36.316547,
+      139.618381
+    ],
+    "queries": [
+      "1021 黒袴町東山, 佐野市, 栃木県, Japan",
+      "黒袴町東山 1021, 佐野市, 栃木県, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "1021",
+      "addr:city": "佐野市",
+      "addr:neighbourhood": "東山",
+      "addr:province": "栃木県",
+      "addr:quarter": "黒袴町"
+    },
+    "timestamp": "2026-12-13T13:02:58Z",
+    "type": "node",
+    "version": 2
+  },
+  "8869368217": {
+    "id": 1595949615,
+    "point": [
+      36.563962,
+      139.856956
+    ],
+    "queries": [
+      "2-26 鶴田一丁目, 宇都宮市, 栃木県, 320-0857, Japan",
+      "鶴田一丁目 2-26, 宇都宮市, 栃木県, 320-0857, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "2",
+      "addr:city": "宇都宮市",
+      "addr:housenumber": "26",
+      "addr:neighbourhood": "鶴田一丁目",
+      "addr:postcode": "320-0857",
+      "addr:province": "栃木県"
+    },
+    "timestamp": "2026-12-20T14:29:39Z",
+    "type": "way",
+    "version": 1
+  },
+  "8905740417": {
+    "id": 8905740417,
+    "point": [
+      36.919141,
+      138.444936
+    ],
+    "queries": [
+      "6700-3 豊郷, 389-2502, Japan",
+      "豊郷 6700-3, 389-2502, Japan"
+    ],
+    "tags": {
+      "addr:block_number": "6700",
+      "addr:housenumber": "3",
+      "addr:neighbourhood": "豊郷",
+      "addr:postcode": "389-2502"
+    },
+    "timestamp": "2026-12-25T02:26:00Z",
+    "type": "node",
+    "version": 3
+  }
+}

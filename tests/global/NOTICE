@@ -1,7 +1,7 @@
 Global address source-consistency benchmark
 
 The address records and coordinates in global-addresses.jsonl and the source-record
-snapshots in manifest.json are derived from OpenStreetMap data:
+snapshots in manifest.json and jp-blocks.json are derived from OpenStreetMap data:
 
   © OpenStreetMap contributors
   https://www.openstreetmap.org/copyright
@@ -12,7 +12,9 @@ This derived address database is made available under the Open Database License
 share-alike requirements when using or distributing derived databases. The
 project's PolyForm Shield source-code licence does not replace this data licence.
 Geofabrik provided the extracts; the manifest records public source URLs, source
-hashes, replication timestamps and selected OSM node IDs/versions.
+hashes, replication timestamps and selected OSM node IDs/versions. The Japanese
+block-address refresh uses the OpenStreetMap API (https://api.openstreetmap.org/)
+and records the updated node or way IDs, versions and timestamps in jp-blocks.json.
 
 Country clipping uses Natural Earth 1:10m countries, public domain:
   https://www.naturalearthdata.com/about/terms-of-use/

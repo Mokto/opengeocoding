@@ -16,7 +16,7 @@ This is an explicit market panel, not every sovereign country or a claim that om
 
 ## What the records establish
 
-Each selected record is an OpenStreetMap **address node**, with a complete `addr:housenumber`, `addr:street` or `addr:place`, and a source town/city or postcode. Coordinates are the mapped node's WGS84 point, not a geocoder response, building interpolation or a town representative. A node of an `addr:interpolation` way is not sampled: it anchors an estimated run of numbers, and in Canada most anchors are NRCan CanVec block-face range limits placed at road-segment ends, not houses: 29 of Canada's 50 groups were, which no building-point source holds at that position. Node ID, version and timestamp identify the source record. A 150 m tolerance checks proximity to that mapped point; it does not certify an entrance, surveyed position, apartment or cadastral building.
+The original draw uses OpenStreetMap **address nodes** (also ways under `--loose`), with a complete `addr:housenumber`, `addr:street` or `addr:place`, and a source town/city or postcode. The [Japanese refresh](#japanese-block-addresses) follows the same sample after retagging. Coordinates are the mapped node's WGS84 point, not a geocoder response, building interpolation or a town representative. A node of an `addr:interpolation` way is not sampled: it anchors an estimated run of numbers, and in Canada most anchors are NRCan CanVec block-face range limits placed at road-segment ends, not houses: 29 of Canada's 50 groups were, which no building-point source holds at that position. Node ID, version and timestamp identify the source record. A 150 m tolerance checks proximity to that mapped point; it does not certify an entrance, surveyed position, apartment or cadastral building.
 
 The forward expectation requires house resolution, the complete source number, country, source postcode when present, point proximity and `goodMatch`. It supplies no independent street-alias crosswalk: a nearby house on a different street with the same number can satisfy these checks. It never strips letters, splits ranges, replaces unit/civic compounds or invents missing source numbers. Numbers are compared as the index keys them: full-width digits as ASCII and without a trailing `號`/`号` ("number"), so `１１８號` is 118. Ranges and multi-value tagging conventions may expose source/representation disagreements rather than resolver defects; investigate before changing either code or expectations.
 
@@ -38,6 +38,14 @@ Only address fields are retained. Names, contacts, free-form `addr:full`, contri
 An early admission pilot found phone numbers and Plus Codes misfiled as house numbers, contact text inside address tags, and false country labels near coarse polygon borders. Its measurements are not a valid benchmark baseline. The final sample uses uniform source-only guards and fresh captures; admission never depends on a service answer or pass outcome.
 
 Keep the authoritative registry-first corpora and curated global place tests. This benchmark complements them by revealing missing index coverage, number-role failures and country/format problems across more markets. Do not tune against the hold-out, relabel failures or relax expectations to produce green country scores.
+
+## Japanese block addresses
+
+On 2027-01-01 we checked the 50 sampled Japanese nodes against the OSM API. The [refresh snapshot](../../tests/global/jp-blocks.json) keys 22 updated records by **original node ID**. Case IDs, locations, hold-outs and both component orders stay fixed. The `source` in each updated case identifies the new object and version and hashes the refresh file, not the original extract. These are new queries on the same sample, not a change in service accuracy.
+
+For records retagged without a street or place, use `addr:quarter` followed by `addr:neighbourhood` (at least one present) and the complete `addr:block_number`–`addr:housenumber` pair, or the block alone when that is all the source has. The raw tags remain separate. Node 4059576694 no longer carries a postcode; retain `0431234` from the original version rather than dropping the check. [Changeset 193544887](https://www.openstreetmap.org/changeset/193544887) transferred node 8869368217 to building 1595949615, whose centroid is about 3 m from the node.
+
+The other 28 retain the original sources: 23 unchanged, four without a named area (6303532786, 3987566193, 5132908824, 14115511001) and deleted node 13427407501 without a confirmed replacement. No locations are dropped or substituted. To capture a new snapshot, run `python3 tests/global/refresh-jp.py --manifest tests/global/manifest.json --out /tmp/jp-blocks.json` and review the source changes before replay. The API is live; use the checked-in snapshot for reproduction.
 
 ## Registry adjudications
 
@@ -81,10 +89,13 @@ python3 tests/global/build-addresses.py \
 python3 tests/global/adjudicate-gnaf.py apply \
   --corpus /tmp/global-address-replay/global-addresses.jsonl \
   --adjudications tests/global/adjudications.json --out /tmp/global-address-replay/adjudicated.jsonl
-cmp tests/global/global-addresses.jsonl /tmp/global-address-replay/adjudicated.jsonl
+python3 tests/global/refresh-jp.py --manifest tests/global/manifest.json \
+  --corpus /tmp/global-address-replay/adjudicated.jsonl --snapshot tests/global/jp-blocks.json \
+  --out /tmp/global-address-replay/refreshed.jsonl
+cmp tests/global/global-addresses.jsonl /tmp/global-address-replay/refreshed.jsonl
 ```
 
-The second step adds the [registry adjudications](#registry-adjudications); it is separate because the manifest binds the generator's hash to the capture.
+The [registry adjudications](#registry-adjudications) and [Japanese refresh](#japanese-block-addresses) are separate steps because the manifest binds the generator's hash to the original capture.
 
 To resample the original data, retain every PBF named by the manifest, its exact SHA256, the countryInfo.txt snapshot, and the pinned Natural Earth file. A `-latest` URL changes over time; downloading its current contents is a **new data experiment**, not a reproduction. `urls.txt` beside the PBFs records their public Geofabrik URLs, one per line.
 
