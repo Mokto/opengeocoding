@@ -32,7 +32,7 @@ use arrow_array::{
 use geo::{Assigner, KINDS, Poly, PolyFile, wkb_line, wkb_point, wkb_polygons};
 use hashbrown::HashTable;
 use opengeocoding::index::{
-    country::{ae, au, br, kr, nc},
+    country::{ae, au, br, jp, kr, nc},
     reverse::{self, StreetSpill, street_edges},
     schema::{
         self, Bucket, Num, NumberSpill, TOWN_CITY, fold, fold_into, held_slot, pack, pc_norm,
@@ -1438,6 +1438,12 @@ impl<'s, 'a> Sink<'s, 'a> {
     fn ranked(mut self, rank: u8) -> Self {
         self.rank = rank;
         self
+    }
+
+    fn country_at(&self, x: f64, y: f64) -> Option<[u8; 2]> {
+        let a = self.shared.assigner;
+        let place = a.place(x, y).or_else(|| a.admin(x, y))?;
+        Some(self.shared.countries[place as usize])
     }
 
     /// One address. Without a country, the containing place's is used, else, with no place, the

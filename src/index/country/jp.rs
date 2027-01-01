@@ -67,6 +67,92 @@ pub fn mlit_number(number: &str, legacy: bool) -> Option<&str> {
     (!number.is_empty() && (1..=19).contains(&zone.parse::<u8>().ok()?)).then_some(number)
 }
 
+/// A block address's digits, with every separator Japanese writes as a hyphen.
+fn hyphenated(number: &str) -> String {
+    number
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .map(|c| match c {
+            '０'..='９' => char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap(),
+            _ => c,
+        })
+        .collect::<String>()
+        .trim_end_matches("番地")
+        .trim_end_matches('番')
+        .replace("番地", "-")
+        .replace(['番', 'の', '－', '−', '‐', 'ー', '―', '‑'], "-")
+        .replace('号', "")
+}
+
+/// Cities whose addresses name a ward: "仙台市泉区", never "仙台市" alone.
+const WARD_CITIES: [&str; 20] = [
+    "札幌市",
+    "仙台市",
+    "さいたま市",
+    "千葉市",
+    "横浜市",
+    "川崎市",
+    "相模原市",
+    "新潟市",
+    "静岡市",
+    "浜松市",
+    "名古屋市",
+    "京都市",
+    "大阪市",
+    "堺市",
+    "神戸市",
+    "岡山市",
+    "広島市",
+    "北九州市",
+    "福岡市",
+    "熊本市",
+];
+
+/// An OpenStreetMap block address without a street, as (street, number, city): the area's name
+/// and "block-house", the shape `japanese` reads a query into. None when no area is named.
+pub fn osm_block(
+    quarter: Option<&str>,
+    neighbourhood: Option<&str>,
+    block: &str,
+    house: Option<&str>,
+    city: Option<&str>,
+    suburb: Option<&str>,
+) -> Option<(String, String, Option<String>)> {
+    let given = |v: Option<&str>| v.map(str::trim).filter(|v| !v.is_empty()).map(String::from);
+    // registers write the chōme in kanji, a digit neighbourhood alone being the quarter's
+    let chome = |n: &str| {
+        let digits = hyphenated(n.strip_suffix("丁目").unwrap_or(n));
+        let start = digits.trim_end_matches(|c: char| c.is_ascii_digit()).len();
+        match digits[start..].parse().ok().and_then(kanji_numeral) {
+            Some(k) => format!("{}{k}丁目", &digits[..start]),
+            None => n.to_string(),
+        }
+    };
+    let area = match (given(quarter), given(neighbourhood)) {
+        (Some(q), Some(n)) => {
+            let n = chome(&n);
+            if n.starts_with(&q) { n } else { q + &n }
+        }
+        (Some(q), None) => q,
+        (None, Some(n)) if n.ends_with("丁目") => {
+            Some(chome(&n)).filter(|n| !n.starts_with('丁'))?
+        }
+        (None, n) => n.filter(|n| !n.chars().all(char::is_numeric))?,
+    };
+    let block = hyphenated(block);
+    let number = match house.map(hyphenated).filter(|h| !h.is_empty()) {
+        Some(h) if h.starts_with(&format!("{block}-")) => h,
+        Some(h) => format!("{block}-{h}"),
+        None => block,
+    };
+    let city = match (given(city), given(suburb).filter(|w| w.ends_with('区'))) {
+        (Some(c), Some(w)) if c.ends_with('市') => Some(c + &w),
+        // a bare 中村区 would disagree with the register's 名古屋市中村区 and unname the town
+        (c, _) => c.filter(|c| !c.ends_with('区') && !WARD_CITIES.contains(&c.as_str())),
+    };
+    Some((area, number, city))
+}
+
 static POSTCODE: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(r"^(?:日本国?)?〒?([0-9０-９]{3}[-－−‐―‑ー]?[0-9０-９]{4})").unwrap()
 });
@@ -156,12 +242,7 @@ fn readings(q: &str, block: bool) -> Vec<(String, String, String)> {
     {
         return vec![];
     }
-    let number = rest
-        .trim_end_matches("番地")
-        .trim_end_matches('番')
-        .replace("番地", "-")
-        .replace(['番', 'の', '－', '−', '‐', 'ー', '―', '‑'], "-")
-        .replace('号', "");
+    let number = hyphenated(rest);
     let numbers: Vec<&str> = number.split('-').collect();
     if !explicit && numbers.len() < 2 && !block || explicit && numbers.len() > 3 {
         return vec![];

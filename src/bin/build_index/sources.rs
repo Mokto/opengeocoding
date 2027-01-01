@@ -2,7 +2,7 @@
 //! extracts. Both feed the same `Sink` as Overture rows, so a house number that several sources
 //! hold on the same street collapses to one FST key.
 use super::{
-    Shared, Sink, ae, country, geo,
+    Shared, Sink, ae, country, geo, jp,
     landmarks::{self, Landmark},
     numbers_with_unit,
     progress::{self, Progress},
@@ -747,6 +747,10 @@ struct Addr<'a> {
     street: Option<&'a str>,
     postcode: Option<&'a str>,
     city: Option<&'a str>,
+    block: Option<&'a str>,
+    quarter: Option<&'a str>,
+    neighbourhood: Option<&'a str>,
+    suburb: Option<&'a str>,
     building: bool,
 }
 
@@ -761,13 +765,17 @@ impl<'a> Addr<'a> {
                 "addr:postcode" => a.postcode = Some(v),
                 "addr:city" => a.city = Some(v),
                 "addr:place" => place = Some(v),
+                "addr:block_number" => a.block = Some(v),
+                "addr:quarter" => a.quarter = Some(v),
+                "addr:neighbourhood" => a.neighbourhood = Some(v),
+                "addr:suburb" => a.suburb = Some(v),
                 "building" | "building:part" if !v.is_empty() && v != "no" => a.building = true,
                 _ => {}
             }
         }
         // addr:place numbers within a hamlet or square that has no street of its own
         a.street = a.street.or(place);
-        (a.number.is_some() || a.postcode.is_some()).then_some(a)
+        (a.number.is_some() || a.postcode.is_some() || a.block.is_some()).then_some(a)
     }
 
     fn owned(&self) -> OwnedAddr {
@@ -777,19 +785,47 @@ impl<'a> Addr<'a> {
             street: o(self.street),
             postcode: o(self.postcode),
             city: o(self.city),
+            block: o(self.block),
+            quarter: o(self.quarter),
+            neighbourhood: o(self.neighbourhood),
+            suburb: o(self.suburb),
             building: self.building,
         }
     }
 
     fn add(&self, sink: &mut Sink, x: f64, y: f64) {
+        // an address with a street of its own stays as it is written
+        let jp = self
+            .block
+            .filter(|_| self.street.is_none() && sink.country_at(x, y) == Some(*b"JP"))
+            .and_then(|block| {
+                jp::osm_block(
+                    self.quarter,
+                    self.neighbourhood,
+                    block,
+                    self.number,
+                    self.city,
+                    self.suburb,
+                )
+            });
+        let (street, number, city) = match &jp {
+            Some((street, number, city)) => (
+                Some(street.as_str()),
+                Some(number.as_str()),
+                city.as_deref(),
+            ),
+            // a block number alone says nothing elsewhere
+            None if self.block.is_some() && self.number.or(self.postcode).is_none() => return,
+            None => (self.street, self.number, self.city),
+        };
         sink.add(
             None,
             x,
             y,
-            self.street,
-            self.number,
+            street,
+            number,
             self.postcode,
-            self.city.map(|name| (name, "addr:city")).as_slice(),
+            city.map(|name| (name, "addr:city")).as_slice(),
         );
     }
 }
@@ -904,7 +940,27 @@ struct OwnedAddr {
     street: Option<String>,
     postcode: Option<String>,
     city: Option<String>,
+    block: Option<String>,
+    quarter: Option<String>,
+    neighbourhood: Option<String>,
+    suburb: Option<String>,
     building: bool,
+}
+
+impl OwnedAddr {
+    fn borrowed(&self) -> Addr<'_> {
+        Addr {
+            number: self.number.as_deref(),
+            street: self.street.as_deref(),
+            postcode: self.postcode.as_deref(),
+            city: self.city.as_deref(),
+            block: self.block.as_deref(),
+            quarter: self.quarter.as_deref(),
+            neighbourhood: self.neighbourhood.as_deref(),
+            suburb: self.suburb.as_deref(),
+            building: self.building,
+        }
+    }
 }
 
 /// Per-job buffer, appended to the shared one when rayon drops it.
@@ -916,12 +972,16 @@ impl<T> Drop for Collect<'_, T> {
     }
 }
 
-const ADDR_KEYS: [&str; 8] = [
+const ADDR_KEYS: [&str; 12] = [
     "addr:housenumber",
     "addr:street",
     "addr:postcode",
     "addr:city",
     "addr:place",
+    "addr:block_number",
+    "addr:quarter",
+    "addr:neighbourhood",
+    "addr:suburb",
     "addr:interpolation",
     "building",
     "building:part",
@@ -962,7 +1022,7 @@ impl Kinds {
 }
 
 /// Addresses of ways, kept from the first pass: a u32 node count (top bit set for a building),
-/// i64 node refs, then four fields, each a u16 length (MAX for none) and its bytes.
+/// i64 node refs, then eight fields, each a u16 length (MAX for none) and its bytes.
 /// Dropping a buffer hands it to the shared list.
 struct Packed<'m>(Vec<u8>, &'m Mutex<Vec<Vec<u8>>>);
 
@@ -975,7 +1035,16 @@ impl Packed<'_> {
         for r in refs {
             self.0.extend(r.to_le_bytes());
         }
-        for f in [a.number, a.street, a.postcode, a.city] {
+        for f in [
+            a.number,
+            a.street,
+            a.postcode,
+            a.city,
+            a.block,
+            a.quarter,
+            a.neighbourhood,
+            a.suburb,
+        ] {
             match f.filter(|s| s.len() < usize::from(u16::MAX)) {
                 Some(s) => {
                     self.0.extend((s.len() as u16).to_le_bytes());
@@ -1014,11 +1083,16 @@ fn unpack_addrs(mut b: &[u8]) -> impl Iterator<Item = (&[u8], Addr<'_>)> {
             Some(std::str::from_utf8(s).ok())
         };
         let (number, street, postcode, city) = (field()?, field()?, field()?, field()?);
+        let (block, quarter, neighbourhood, suburb) = (field()?, field()?, field()?, field()?);
         let a = Addr {
             number,
             street,
             postcode,
             city,
+            block,
+            quarter,
+            neighbourhood,
+            suburb,
             building: len >> 31 == 1,
         };
         Some((refs, a))
@@ -1309,8 +1383,11 @@ pub fn osm(dir: &Path, shared: &Shared, first: u32) -> (usize, Vec<Landmark>) {
                         (v != u64::MAX).then(|| unpack(v))
                     });
                     let at = centroid(vec![points.clone().flatten().collect()]);
-                    if !a.building && address_point(points).is_none() && a.number.take().is_some() {
-                        skipped.fetch_add(1, Relaxed);
+                    if !a.building && address_point(points).is_none() {
+                        let (number, block) = (a.number.take(), a.block.take());
+                        if number.or(block).is_some() {
+                            skipped.fetch_add(1, Relaxed);
+                        }
                     }
                     if let Some((x, y)) = at {
                         a.add(sink, x, y);
@@ -1400,18 +1477,14 @@ pub fn osm(dir: &Path, shared: &Shared, first: u32) -> (usize, Vec<Landmark>) {
                     || refs.is_some_and(|refs| {
                         address_point(refs.into_iter().flatten().map(|&r| coord(r))).is_some()
                     });
-                if !precise && a.number.is_some() {
-                    skipped.fetch_add(1, Relaxed);
+                let mut a = a.borrowed();
+                if !precise {
+                    let (number, block) = (a.number.take(), a.block.take());
+                    if number.or(block).is_some() {
+                        skipped.fetch_add(1, Relaxed);
+                    }
                 }
-                sink.add(
-                    None,
-                    x,
-                    y,
-                    a.street.as_deref(),
-                    a.number.as_deref().filter(|_| precise),
-                    a.postcode.as_deref(),
-                    a.city.as_deref().map(|name| (name, "addr:city")).as_slice(),
-                );
+                a.add(sink, x, y);
             },
         );
         let file = first + files.iter().position(|f| f == path).unwrap() as u32;
@@ -1628,6 +1701,10 @@ mod tests {
             street: Some("High St".into()),
             postcode: Some("AB1".into()),
             city: None,
+            block: None,
+            quarter: None,
+            neighbourhood: None,
+            suburb: None,
             building: false,
         };
         let (a, c) = (addr("10"), addr("2"));
@@ -1680,6 +1757,58 @@ mod tests {
         assert!(Addr::from([("addr:postcode", "SW1A 1AA")].into_iter()).is_some());
         let (x, y) = unpack(pack(-0.1276, 51.5072));
         assert!((x + 0.1276).abs() < 1e-5 && (y - 51.5072).abs() < 1e-5);
+    }
+
+    #[test]
+    fn japanese_block_addresses() {
+        let block = |q, n, b, h| jp::osm_block(q, n, b, h, None, None);
+        let named = |area: &str, number: &str| Some((area.to_string(), number.to_string(), None));
+        assert_eq!(
+            block(None, Some("梅ヶ島"), "4269", Some("10")),
+            named("梅ヶ島", "4269-10")
+        );
+        assert_eq!(
+            block(Some("芝公園"), Some("四丁目"), "2番", Some("8号")),
+            named("芝公園四丁目", "2-8")
+        );
+        assert_eq!(
+            block(Some("本町"), Some("２"), "３", None),
+            named("本町二丁目", "3")
+        );
+        assert_eq!(
+            block(None, Some("鳥取北12丁目"), "6", Some("11")),
+            named("鳥取北十二丁目", "6-11")
+        );
+        assert_eq!(
+            block(Some("本町"), Some("本町一丁目"), "9番地9", Some("9-9-1")),
+            named("本町一丁目", "9-9-1")
+        );
+        assert_eq!(block(None, Some("2"), "1", Some("5")), None);
+        assert_eq!(block(None, None, "1", Some("5")), None);
+        let city = |city, suburb| {
+            jp::osm_block(Some("歩坂町"), None, "22", None, Some(city), suburb)
+                .unwrap()
+                .2
+        };
+        assert_eq!(city("仙台市", Some("泉区")), Some("仙台市泉区".into()));
+        assert_eq!(city("仙台市", None), None);
+        assert_eq!(city("大田原市", None), Some("大田原市".into()));
+        assert_eq!(city("中村区", None), None);
+
+        let tags = [
+            ("addr:block_number", "4269"),
+            ("addr:quarter", "q"),
+            ("addr:neighbourhood", "n"),
+        ];
+        let a = Addr::from(tags.into_iter()).unwrap();
+        let list = Mutex::new(vec![]);
+        Packed(vec![], &list).put(&[7], &a);
+        let list = list.into_inner().unwrap();
+        let (_, a) = unpack_addrs(&list[0]).next().unwrap();
+        assert_eq!(
+            (a.number, a.block, a.quarter, a.neighbourhood),
+            (None, Some("4269"), Some("q"), Some("n"))
+        );
     }
 
     #[test]
