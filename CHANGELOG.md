@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.18.0](https://github.com/Mokto/opengeocoding/compare/v1.17.2...v1.18.0) (2027-01-01)
+
+
+### Features
+
+* choose the language of address suggestion labels ([#678](https://github.com/Mokto/opengeocoding/issues/678)) ([04f3179](https://github.com/Mokto/opengeocoding/commit/04f3179a79d9f68d39cd721a0e67bfa0af31acac))
+
+
+### Bug Fixes
+
+* find more streets past flat parts, split roads and missing apostrophes ([#674](https://github.com/Mokto/opengeocoding/issues/674)) ([bba5c68](https://github.com/Mokto/opengeocoding/commit/bba5c68591c29e3c9b7b934e50d4ef78a1996966))
+* index Overture release 2026-12-16.0 ([#668](https://github.com/Mokto/opengeocoding/issues/668)) ([86c18b9](https://github.com/Mokto/opengeocoding/commit/86c18b98d782f319418afca34ca6c28df455ffc5))
+* read DENUE editions with capital column headers ([#675](https://github.com/Mokto/opengeocoding/issues/675)) ([da45fcb](https://github.com/Mokto/opengeocoding/commit/da45fcbfb51051cd3a4eaf19d698464ee9831d81))
+* read Japanese block addresses from OpenStreetMap ([#677](https://github.com/Mokto/opengeocoding/issues/677)) ([f636ee9](https://github.com/Mokto/opengeocoding/commit/f636ee90e9cb0cd3e62feae36cb4502913fb8d3a))
+* skip the split DENUE record instead of stopping the build ([#676](https://github.com/Mokto/opengeocoding/issues/676)) ([f07e991](https://github.com/Mokto/opengeocoding/commit/f07e991cac8d37ae46055daa1a3ba2dcc84aec19))
+* suggest streets and houses when the town is typed first ([#679](https://github.com/Mokto/opengeocoding/issues/679)) ([c552cb3](https://github.com/Mokto/opengeocoding/commit/c552cb348de578c14e57ff4e4c5a24dd0c2b3a0f))
+
 ## [1.17.2](https://github.com/Mokto/opengeocoding/compare/v1.17.1...v1.17.2) (2026-12-25)
 
 
