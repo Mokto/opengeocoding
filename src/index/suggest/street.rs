@@ -40,7 +40,9 @@ thread_local! {
     static TRUNCATED_STREETS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
+#[derive(Default)]
 struct StreetRetries {
+    city: Vec<u32>,
     parts: Vec<Vec<String>>,
     comma_number: bool,
     bairro: bool,
@@ -154,6 +156,56 @@ impl Index {
         out
     }
 
+    pub(super) fn city_first(
+        &self,
+        typed: &Typed,
+        cc: Option<&str>,
+        focus: Option<&Focus>,
+        want: usize,
+    ) -> Vec<Suggestion> {
+        // Bound the number of place lookups even on a long line of single-letter words.
+        let splits: Vec<_> = match typed.parts.as_slice() {
+            [town, road] => vec![(town.as_str(), road.as_str())],
+            [text] => text
+                .match_indices(' ')
+                .take(5)
+                .map(|(i, _)| (&text[..i], &text[i + 1..]))
+                .collect(),
+            _ => return vec![],
+        };
+        for (town, road) in splits.into_iter().rev() {
+            let key = name_key(town);
+            let city: Vec<_> = self
+                .suggest_places(&[town.to_string()], false, cc, focus, Names::Strict, 8)
+                .into_iter()
+                .filter_map(|(id, _)| {
+                    let p = &self.places[id as usize];
+                    (p.named(key)
+                        && (p.subtype.as_ref() == "locality" || p.city_like || p.settlement_twin))
+                        .then_some(id)
+                })
+                .collect();
+            if !city.is_empty() {
+                // Reversing the comma parts would close the road prefix, open the town
+                // and allow the ordinary retries to drop the town constraint.
+                return self.streets_from(
+                    &Typed {
+                        parts: vec![road.to_string()],
+                        open: typed.open,
+                    },
+                    cc,
+                    focus,
+                    want,
+                    &mut StreetRetries {
+                        city,
+                        ..Default::default()
+                    },
+                );
+            }
+        }
+        vec![]
+    }
+
     pub(in crate::index) fn suggest_streets(
         &self,
         typed: &Typed,
@@ -168,8 +220,7 @@ impl Index {
             want,
             &mut StreetRetries {
                 parts: vec![typed.parts.clone()],
-                comma_number: false,
-                bairro: false,
+                ..Default::default()
             },
         )
     }
@@ -439,7 +490,19 @@ impl Index {
                     }
                 }
             }
-            let found = if one_part {
+            let found = if !chain.city.is_empty() {
+                self.streets_typed(
+                    &road_words,
+                    road_open,
+                    Some(&chain.city),
+                    number_word,
+                    number_open,
+                    cc,
+                    None,
+                    None,
+                    want,
+                )
+            } else if one_part {
                 // "main st springfield": the end of the text may name the town, and then the
                 // streets there are better than any other "main st"
                 let mut found = vec![];
@@ -733,6 +796,9 @@ impl Index {
         }
         if out.is_empty() {
             out = streets;
+        }
+        if !chain.city.is_empty() {
+            return out;
         }
         // "Fulham Road, London, SW6 1HS": no house, and no street in the places named, so the
         // streets the postcode serves

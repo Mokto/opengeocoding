@@ -643,6 +643,24 @@ fn floor_fallback_uses_the_buildings_country_and_preserves_constraints() {
 }
 
 #[test]
+fn a_city_first_number_is_open_only_while_typing() {
+    let (index, dir) = tiny();
+    let ids = |q| {
+        index
+            .suggest(q, 5, Some("fr"), None, false)
+            .into_iter()
+            .map(|s| s.id)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        ids("Paris, Rue de Rivoli 12"),
+        ["h7:12", "h7:120", "h7:12a"]
+    );
+    assert_eq!(ids("Paris Rue de Rivoli 12 "), ["h7:12"]);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn completes_streets_houses_and_postcodes() {
     let (index, dir) = tiny();
     let street = &index.suggest("rue de riv", 5, None, None, false)[0];

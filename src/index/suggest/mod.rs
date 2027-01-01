@@ -381,6 +381,13 @@ impl Index {
         }
         let extra = kept(extra, cc, limit.saturating_sub(out.len()));
         if extra.is_empty() {
+            if out.is_empty() && limit > 0 && text.chars().count() <= MAX_TEXT {
+                return kept(
+                    self.city_first(&Typed::new(text), cc, focus, limit),
+                    cc,
+                    limit,
+                );
+            }
             return out;
         }
         let at = out
