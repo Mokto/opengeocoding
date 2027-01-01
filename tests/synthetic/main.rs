@@ -539,6 +539,55 @@ fn a_house_number_keyed_with_its_label_is_suggested_before_or_after_the_road() {
 }
 
 #[test]
+fn city_first_suggestions_keep_the_street_in_the_named_place() {
+    let at = |text, cc| index().suggest(text, 5, Some(cc), None, false);
+    for text in [
+        "Paris rue de Rivoli",
+        "Paris, rue de Riv",
+        "Paris rue de Rivo",
+    ] {
+        let found = at(text, "fr");
+        assert_eq!(found[0].kind, "street", "{text}");
+        assert!(
+            found[0].display_name.starts_with("Rue de Rivoli, Paris"),
+            "{text}"
+        );
+    }
+    for (text, cc, road, number) in [
+        ("Paris rue de Rivoli 2", "fr", "Rue de Rivoli", "2"),
+        ("Paris, 2 rue de Riv", "fr", "Rue de Rivoli", "2"),
+        (
+            "Kota Bharu Jalan Sultan Ibrahim 21",
+            "my",
+            "Jalan Sultan Ibrahim",
+            "21",
+        ),
+        (
+            "Damnica, Mikołaja Kopernika 11",
+            "pl",
+            "Mikołaja Kopernika",
+            "11",
+        ),
+    ] {
+        let found = at(text, cc);
+        assert_eq!(found.first().map(|s| s.kind), Some("address"), "{text}");
+        assert!(
+            metres((found[0].x, found[0].y), house(street(road), number)) < 5.0,
+            "{text}"
+        );
+    }
+    for (text, cc) in [
+        // Cedar Avenue is filed under Ashford; North Ashford is only the mailing town.
+        ("North Ashford Cedar Avenue 104", "us"),
+        ("Damnica Szeroka", "pl"),
+        ("Damnica, Szeroka 7", "pl"),
+        ("Paris rue de Rivoli", "us"),
+    ] {
+        assert!(at(text, cc).is_empty(), "{text}");
+    }
+}
+
+#[test]
 fn suggestions_find_houses_postcodes_and_names_in_other_languages() {
     world::id::check_suggest(index());
     let at = |text: &str, cc| index().suggest(text, 5, cc, None, false);

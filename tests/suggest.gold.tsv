@@ -133,6 +133,19 @@ brooklyn		1		us	40.650	-73.950	15
 kensington, london		1		gb	51.499	-0.190	5			London is not an ancestor of Kensington in the data (a borough of London is)
 shibuya		1		jp	35.659	139.700	10			
 kreuzberg, berlin		1		de	52.499	13.403	5			
+paris rue de rivoli	fr	1	street	fr	48.860	2.340	3			
+szczerców praga	pl	1	street	pl	51.332	19.113	3			
+szczerców, praga	pl	1	street	pl	51.332	19.113	3			
+szczerców praga 100	pl	1	address	pl	51.332	19.113	3			
+warszawa marszałkowska	pl	1	street	pl	52.230	21.012	4	16		
+warszawa, marszałkowska	pl	1	street	pl	52.230	21.012	4			
+kraków floriańska	pl	1	street	pl	50.065	19.945	2			
+berlin friedrichstraße	de	1	street	de	52.520	13.390	4			
+budapest andrássy út	hu	1	street	hu	47.498	19.040	5			
+praha vodičkova	cz	1	street	cz	50.076	14.438	3			
+københavn vesterbrogade	dk	1	street	dk	55.676	12.568	4			
+new york 350 5th avenue	us	1	address	us	40.7484	-73.9857	1			
+london, downing street 10	gb	1	address	gb	51.5034	-0.1276	1			
 rue de rivoli, paris		1	street	fr	48.860	2.340	3			
 avenue des champs-élysées, paris		1	street	fr	48.870	2.307	3			
 oxford street, london		1	street	gb	51.515	-0.142	3			
