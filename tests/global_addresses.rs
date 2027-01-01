@@ -1,4 +1,4 @@
-use opengeocoding::eval::holdout;
+use opengeocoding::eval::{holdout, sha256_hex};
 use serde_json::Value;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -12,6 +12,9 @@ fn global_address_benchmark_preserves_its_source_records_and_scope() {
     let manifest: Value =
         serde_json::from_slice(&fs::read(root.join("manifest.json")).unwrap()).unwrap();
     let text = fs::read_to_string(root.join("global-addresses.jsonl")).unwrap();
+    let blocks = fs::read(root.join("jp-blocks.json")).unwrap();
+    let blocks_sha = sha256_hex(&blocks);
+    let mut updates: BTreeMap<String, Value> = serde_json::from_slice(&blocks).unwrap();
     let adjudications: Value =
         serde_json::from_slice(&fs::read(root.join("adjudications.json")).unwrap()).unwrap();
     let mut alternatives: BTreeMap<(u64, u64), &Value> = adjudications["au"]
@@ -52,19 +55,38 @@ fn global_address_benchmark_preserves_its_source_records_and_scope() {
             coverage["locations"].as_u64().unwrap() as usize,
             records.len()
         );
-        for record in records {
+        for original in records {
+            let sample = original["id"].as_u64().unwrap();
+            let prefix = if original["type"] == "way" { "w" } else { "" };
+            let update = (cc == "jp")
+                .then(|| updates.remove(&sample.to_string()))
+                .flatten();
+            let record = update.as_ref().unwrap_or(original);
             let node = record["id"].as_u64().unwrap();
-            // addresses mapped on buildings (`--loose`) are ways, with their own id space
             let kind = record["type"].as_str().unwrap_or("node");
             assert!(matches!(kind, "node" | "way"));
-            let prefix = if kind == "way" { "w" } else { "" };
+            let tags = &record["tags"];
+            let (number, sha) = if update.is_some() {
+                let mut number = tags["addr:block_number"].as_str().unwrap().to_owned();
+                if let Some(house) = tags["addr:housenumber"].as_str() {
+                    number.push('-');
+                    number.push_str(house);
+                }
+                (number, blocks_sha.as_str())
+            } else {
+                (
+                    tags["addr:housenumber"].as_str().unwrap().to_owned(),
+                    snapshot["proof"]["source_sha256"].as_str().unwrap(),
+                )
+            };
             let version = record["version"].as_u64().unwrap();
             let alternative = (cc == "au")
                 .then(|| alternatives.remove(&(node, version)))
                 .flatten();
             let queries = record["queries"].as_array().unwrap();
+            assert_eq!(queries.len(), original["queries"].as_array().unwrap().len());
             for (variant, query) in queries.iter().enumerate() {
-                let id = format!("global-osm-{cc}-{prefix}{node}-{variant}");
+                let id = format!("global-osm-{cc}-{prefix}{sample}-{variant}");
                 assert!(expected.insert(id.clone()));
                 let case = by_id[id.as_str()];
                 assert_eq!(&case["query"], query);
@@ -104,14 +126,17 @@ fn global_address_benchmark_preserves_its_source_records_and_scope() {
                 assert_eq!(expect["point"], record["point"]);
                 assert_eq!(expect["level"], "house");
                 assert_eq!(expect["radius_km"], 0.15);
+                assert_eq!(expect["good_match"], true);
+                assert_eq!(expect["components"]["house_number"], number);
                 assert_eq!(
-                    expect["components"]["house_number"],
-                    record["tags"]["addr:housenumber"]
+                    &expect["components"]["postcode"],
+                    tags.get("addr:postcode")
+                        .unwrap_or(&original["tags"]["addr:postcode"])
                 );
-                assert_eq!(case["location"], record["location"]);
+                assert_eq!(case["location"], original["location"]);
                 assert_eq!(
                     case["holdout"],
-                    holdout(record["location"].as_str().unwrap())
+                    holdout(original["location"].as_str().unwrap())
                 );
                 assert_eq!(
                     case["source"]["name"],
@@ -125,10 +150,9 @@ fn global_address_benchmark_preserves_its_source_records_and_scope() {
                         record["version"].as_u64().unwrap()
                     )
                 );
-                assert_eq!(
-                    case["source"]["snapshot_sha256"],
-                    snapshot["proof"]["source_sha256"]
-                );
+                assert_eq!(case["source"]["snapshot_sha256"], sha);
+                assert_eq!(case["source"]["ref"], node.to_string());
+                assert_eq!(case["source"]["timestamp"], record["timestamp"]);
                 assert_eq!(
                     case["source"]["evaluation_role"],
                     manifest["evaluation_role"]
@@ -143,6 +167,7 @@ fn global_address_benchmark_preserves_its_source_records_and_scope() {
             }
         }
     }
+    assert!(updates.is_empty(), "unused Japanese block addresses");
     assert!(alternatives.is_empty(), "unused adjudications");
     for case in &cases {
         assert!(ids.insert(case["id"].as_str().unwrap().to_owned()));

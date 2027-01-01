@@ -11,6 +11,9 @@ spec.loader.exec_module(module)
 spec = importlib.util.spec_from_file_location("adjudicate", Path(__file__).with_name("adjudicate-gnaf.py"))
 adjudicate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(adjudicate)
+spec = importlib.util.spec_from_file_location("refresh", Path(__file__).with_name("refresh-jp.py"))
+refresh = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(refresh)
 
 
 def node(node_id=1, number="12A", lat="28.6", lon="77.2"):
@@ -129,8 +132,23 @@ class Addresses(unittest.TestCase):
             rows.extend(module.cases(snapshot["records"], snapshot["proof"]))
         replayed = [json.dumps(r, ensure_ascii=False) + "\n" for r in rows]
         adjudications = json.loads((root / "adjudications.json").read_bytes())
-        expected = adjudicate.apply(replayed, adjudications).encode()
-        self.assertEqual((root / "global-addresses.jsonl").read_bytes(), expected)
+        adjudicated = adjudicate.apply(replayed, adjudications)
+        blocks = (root / "jp-blocks.json").read_bytes()
+        expected = refresh.apply(adjudicated.splitlines(), refresh.originals(manifest), blocks)
+        self.assertEqual((root / "global-addresses.jsonl").read_bytes(), expected.encode())
+
+    def test_japanese_block_keeps_the_sample_and_complete_number(self):
+        old = node()
+        old["tags"]["addr:postcode"] = "123-4567"
+        source = {"type": "way", "id": 2, "version": 1, "point": [35, 139],
+                  "tags": {"addr:quarter": "山町", "addr:neighbourhood": "東", "addr:block_number": "12"}}
+        for house, number in [(None, "12"), ("3", "12-3")]:
+            if house:
+                source["tags"]["addr:housenumber"] = house
+            r = refresh.project(source, old)
+            self.assertEqual(r["location"], old["location"])
+            self.assertEqual(r["queries"], [f"{number} 山町東, 123-4567, Japan", f"山町東 {number}, 123-4567, Japan"])
+            self.assertEqual(r["tags"]["addr:housenumber"], number)
 
     def test_an_adjudication_adds_the_registry_point_and_keeps_the_source_one(self):
         attrs = {"id": "7", "version": "3", "lat": "-30.0", "lon": "150.0"}
