@@ -89,7 +89,7 @@ fn tiny() -> (Index, std::path::PathBuf) {
             46.0,
             "",
             "France",
-            &en("France"),
+            &format!("{}{SEP}pl=Francja", en("France")),
         ),
         place(
             "region",
@@ -113,7 +113,10 @@ fn tiny() -> (Index, std::path::PathBuf) {
             48.85,
             "1",
             "Paris",
-            &format!("{}{SEP}fr=Paris", en("Paris")),
+            &format!(
+                "{}{SEP}fr=Paris{SEP}pl=Paryż{SEP}pt=Paris{SEP}pt-BR=Paris (BR)",
+                en("Paris")
+            ),
         ),
         place(
             "country",
@@ -397,6 +400,83 @@ fn retrieval_ids_survive_reopening_and_reject_invalid_references() {
     ] {
         let id = format!("{}/{key}", index.suggestion_scope);
         assert!(index.retrieve_suggestion(&id).is_none(), "{key}");
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn landmark_name_and_its_place_use_the_selected_language() {
+    let (index, dir) = tiny();
+    std::fs::write(
+        dir.join("landmarks.tsv"),
+        format!(
+            "station\t2\t2.35\t48.88\tQ1\tGare du Nord\ten=North Station{SEP}pl=Dworzec Północny\n"
+        ),
+    )
+    .unwrap();
+    crate::index::landmark::build(&dir, index.places.len()).unwrap();
+    let index = Index::open(&dir, Arc::new(Parser::unloaded(0))).unwrap();
+    let mut found = index
+        .suggest("Gare du Nord", 5, Some("fr"), None, true)
+        .remove(0);
+    assert_eq!(
+        found.display_name,
+        "North Station, Paris, Ile-de-France, France"
+    );
+    let mut picked = index.retrieve_suggestion(&found.retrieval_id).unwrap();
+    index.localize(&mut found, "pl-pl");
+    assert_eq!(
+        found.display_name,
+        "Dworzec Północny, Paryż, Île-de-France, Francja"
+    );
+    index.localize(&mut picked, "zz");
+    assert_eq!(
+        picked.display_name,
+        "Gare du Nord, Paris, Île-de-France, France"
+    );
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn languages_share_one_cache_budget() {
+    let (index, dir) = tiny();
+    for i in 0..=MAX_CACHED {
+        let mut country = index.place_suggestion(0);
+        index.localize(&mut country, &format!("fr-x-{i}"));
+    }
+    assert!(index.suggest.translated.lock().unwrap().len() <= MAX_CACHED);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn selected_labels_use_the_requested_language_then_primary_names() {
+    let (index, dir) = tiny();
+    for (text, prefix) in [
+        ("Paris", ""),
+        ("Rue de Rivoli", "Rue de Rivoli, "),
+        ("Rue de Rivoli 13", "13, Rue de Rivoli, 11111, "),
+        ("75001", "75001, "),
+    ] {
+        let original = index.suggest(text, 1, Some("fr"), None, false).remove(0);
+        for (tag, label) in [
+            ("pl", "Paryż, Île-de-France, Francja"),
+            ("pt-br", "Paris (BR), Île-de-France, France"),
+            ("pl-pl", "Paryż, Île-de-France, Francja"),
+            ("en", "Paris, Ile-de-France, France"),
+            ("zz", "Paris, Île-de-France, France"),
+        ] {
+            let mut selected = index.retrieve_suggestion(&original.retrieval_id).unwrap();
+            index.localize(&mut selected, tag);
+            assert_eq!(
+                selected.display_name,
+                format!("{prefix}{label}"),
+                "{text} {tag}"
+            );
+        }
+        assert_eq!(
+            index.suggest(text, 1, Some("fr"), None, false)[0].display_name,
+            original.display_name
+        );
     }
     std::fs::remove_dir_all(dir).unwrap();
 }

@@ -17,6 +17,18 @@ fn valid_coordinates(lat: f32, lon: f32) -> bool {
     (-90.0..=90.0).contains(&lat) && (-180.0..=180.0).contains(&lon)
 }
 
+fn language(tag: Option<&str>) -> Result<Option<String>, ConnectError> {
+    tag.map(|tag| {
+        if tag.len() > 255 || tag.contains('_') || tag.parse::<icu_locale_core::Locale>().is_err() {
+            return Err(ConnectError::invalid_argument(
+                "Enter a language tag such as pl or pt-BR.",
+            ));
+        }
+        Ok(tag.to_ascii_lowercase())
+    })
+    .transpose()
+}
+
 const REVERSE_RADIUS_DEFAULT: u32 = 500;
 const REVERSE_RADIUS_MAX: u32 = 2000;
 const REVERSE_DEFAULT: usize = 1;
@@ -205,6 +217,7 @@ impl OpenGeocoding for Service {
                     country,
                     focus,
                     request.include_landmarks,
+                    language(request.language)?,
                 )
                 .await?;
             Ok(SuggestAddressResponse {
@@ -225,7 +238,7 @@ impl OpenGeocoding for Service {
                 return Err(ConnectError::invalid_argument("Enter a valid suggestion ID.").into());
             }
             self.resolver
-                .retrieve_suggestion(request.id)
+                .retrieve_suggestion(request.id, language(request.language)?)
                 .await?
                 .map(Suggestion::from)
                 .ok_or_else(|| {
@@ -325,7 +338,30 @@ impl From<crate::index::Suggestion> for Suggestion {
 
 #[cfg(test)]
 mod tests {
-    use super::valid_coordinates;
+    use super::{language, valid_coordinates};
+
+    #[test]
+    fn suggestion_language_tags() {
+        assert_eq!(language(None).unwrap(), None);
+        for tag in ["pl", "pt-BR", "zh-Hant-TW", "es-419", "ZZ"] {
+            assert_eq!(language(Some(tag)).unwrap(), Some(tag.to_ascii_lowercase()));
+        }
+        for tag in [
+            "",
+            "p",
+            "pl-",
+            "-fr",
+            " pt",
+            "en_US",
+            "pt--BR",
+            "12",
+            "中文",
+            "en-x",
+            "not-a-language-tag-!",
+        ] {
+            assert!(language(Some(tag)).is_err(), "{tag}");
+        }
+    }
 
     #[test]
     fn coordinates_must_be_on_the_globe() {

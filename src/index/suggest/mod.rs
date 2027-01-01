@@ -2,6 +2,7 @@
 //! calls libpostal, which misreads half-typed words: the last word is a prefix of terms read
 //! from the index's term dictionary, and the commas the user types say where the town starts.
 mod landmark;
+mod language;
 mod place;
 mod postcode;
 mod street;
@@ -123,15 +124,19 @@ pub(super) type PrefixTerms = Arc<[(String, u32)]>;
 pub(super) type Candidates = Arc<[(u32, u8, u64)]>;
 /// The text, whether it is still being typed, and whether names one edit from it are wanted.
 pub(super) type NamesKey = (Box<str>, bool, bool);
+type Cache<K, V> = Mutex<HashMap<K, V>>;
+
 /// What suggestions look up again and again: a place's English name and its address line, which
 /// `Place::name` finds by scanning the place's names in every language.
 #[derive(Default)]
 pub(super) struct Caches {
     /// Folded name and folded English name, by place.
-    folded: Mutex<HashMap<u32, Arc<[String; 2]>>>,
-    labels: Mutex<HashMap<u32, Arc<str>>>,
+    folded: Cache<u32, Arc<[String; 2]>>,
+    labels: Cache<u32, Arc<str>>,
     /// The same in the places' own names, for a house.
-    local_labels: Mutex<HashMap<u32, Arc<str>>>,
+    local_labels: Cache<u32, Arc<str>>,
+    translated: Cache<(u32, Box<str>), Arc<str>>,
+    landmark_rows: std::sync::OnceLock<Vec<std::ops::Range<usize>>>,
     /// Every folded country name and its code, sorted.
     country_names: std::sync::OnceLock<Vec<(String, String)>>,
     egyptian_counties: std::sync::OnceLock<Vec<u32>>,
@@ -139,7 +144,11 @@ pub(super) struct Caches {
     island_wide: std::sync::OnceLock<HashMap<Box<str>, u32>>,
 }
 
-fn remember<V: Clone>(cache: &Mutex<HashMap<u32, V>>, id: u32, make: impl FnOnce() -> V) -> V {
+fn remember<K: Eq + std::hash::Hash, V: Clone>(
+    cache: &Cache<K, V>,
+    id: K,
+    make: impl FnOnce() -> V,
+) -> V {
     if let Some(hit) = cache.lock().unwrap().get(&id) {
         return hit.clone();
     }
@@ -182,6 +191,17 @@ pub struct Suggestion {
     pub y: f64,
     /// Places only: min lon, min lat, max lon, max lat.
     pub bbox: Option<[f32; 4]>,
+}
+
+fn document_key(rest: &str) -> Option<(DocAddress, Option<&str>)> {
+    let mut parts = rest.split(':');
+    let segment = parts.next()?.parse().ok()?;
+    let doc = parts.next()?.parse().ok()?;
+    let number = parts.next();
+    parts
+        .next()
+        .is_none()
+        .then_some((DocAddress::new(segment, doc), number))
 }
 
 /// `out` in the country asked for, without repeats, and at most `limit`.
@@ -1334,15 +1354,9 @@ impl Index {
                 Some(self.landmark_suggestion(id))
             }
             "s" | "h" | "z" | "a" => {
-                let mut parts = rest.split(':');
-                let segment: u32 = parts.next()?.parse().ok()?;
-                let doc: u32 = parts.next()?.parse().ok()?;
-                let number = if kind == "h" || kind == "a" {
-                    Some(parts.next()?)
-                } else {
-                    None
-                };
-                if parts.next().is_some() {
+                let (a, number) = document_key(rest)?;
+                let (segment, doc) = (a.segment_ord, a.doc_id);
+                if number.is_some() != matches!(kind, "h" | "a") {
                     return None;
                 }
                 let reader = self.searcher.segment_readers().get(segment as usize)?;
@@ -1361,7 +1375,6 @@ impl Index {
                 {
                     return None;
                 }
-                let a = tantivy::DocAddress::new(segment, doc);
                 if kind == "z" {
                     return self.postcode_suggestion(a);
                 }

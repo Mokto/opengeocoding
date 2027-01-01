@@ -155,16 +155,25 @@ impl Index {
     }
 
     fn chain_label(&self, id: u32, en: bool) -> Arc<str> {
-        let mut keys: Vec<&str> = vec![];
-        let mut parts: Vec<&str> = vec![];
+        let mut parts = vec![];
+        self.label_parts(id, en, |_, name| parts.push(name));
+        parts.join(", ").into()
+    }
+
+    pub(super) fn label_parts<'a>(
+        &'a self,
+        id: u32,
+        en: bool,
+        mut part: impl FnMut(Option<u32>, &'a str),
+    ) {
+        let mut keys = vec![];
         for p in self.chain(id) {
             let pl = &self.places[p as usize];
             if !keys.contains(&pl.key()) {
                 keys.push(pl.key());
-                parts.push(pl.name(en));
+                part(Some(p), pl.name(en));
             }
         }
-        parts.join(", ").into()
     }
 
     /// Whether `place` lies in what each qualifier names: a country, a region or province by name
