@@ -174,36 +174,95 @@ impl Index {
             _ => return vec![],
         };
         for (town, road) in splits.into_iter().rev() {
-            let key = name_key(town);
-            let city: Vec<_> = self
-                .suggest_places(&[town.to_string()], false, cc, focus, Names::Strict, 8)
-                .into_iter()
-                .filter_map(|(id, _)| {
-                    let p = &self.places[id as usize];
-                    (p.named(key)
-                        && (p.subtype.as_ref() == "locality" || p.city_like || p.settlement_twin))
-                        .then_some(id)
-                })
-                .collect();
+            let city = self.cities(town, false, cc, focus);
             if !city.is_empty() {
                 // Reversing the comma parts would close the road prefix, open the town
                 // and allow the ordinary retries to drop the town constraint.
-                return self.streets_from(
-                    &Typed {
-                        parts: vec![road.to_string()],
-                        open: typed.open,
-                    },
-                    cc,
-                    focus,
-                    want,
-                    &mut StreetRetries {
-                        city,
-                        ..Default::default()
-                    },
-                );
+                return self.streets_of(city, road, typed.open, cc, focus, want);
             }
         }
         vec![]
+    }
+
+    /// "Rue de Rivoli 12 Paris": a number ends the road and the town follows with no comma.
+    pub(super) fn number_then_town(
+        &self,
+        typed: &Typed,
+        cc: Option<&str>,
+        focus: Option<&Focus>,
+        want: usize,
+    ) -> Vec<Suggestion> {
+        let [text] = typed.parts.as_slice() else {
+            return vec![];
+        };
+        let words: Vec<&str> = text.split(' ').collect();
+        // after the number, or after its suffix too ("12 bis Paris"), the longest town first
+        let splits: std::collections::BTreeSet<usize> = (1..words.len())
+            .filter(|&i| has_digit(words[i]))
+            .flat_map(|i| [i + 1, i + 2])
+            .filter(|&at| at < words.len() && !has_digit(words[at]))
+            .take(6)
+            .collect();
+        let mut streets = vec![];
+        for at in splits {
+            let town = words[at..].join(" ");
+            let mut city = self.cities(&town, false, cc, focus);
+            let named = !city.is_empty();
+            if !named && typed.open {
+                city = self.cities(&town, true, cc, focus);
+            }
+            if city.is_empty() {
+                continue;
+            }
+            let found = self.streets_of(city, &words[..at].join(" "), false, cc, focus, want);
+            let (houses, roads): (Vec<_>, Vec<_>) =
+                found.into_iter().partition(|s| s.kind == "address");
+            if !houses.is_empty() {
+                return houses;
+            }
+            if named && streets.is_empty() {
+                streets = roads;
+            }
+        }
+        streets
+    }
+
+    /// The settlements named `town`, or with `open` those a name of which starts so.
+    fn cities(&self, town: &str, open: bool, cc: Option<&str>, focus: Option<&Focus>) -> Vec<u32> {
+        let key = name_key(town);
+        self.suggest_places(&[town.to_string()], open, cc, focus, Names::Strict, 8)
+            .into_iter()
+            .filter(|&(id, fit)| {
+                let p = &self.places[id as usize];
+                (if open { fit <= 2 } else { p.named(key) })
+                    && (p.subtype.as_ref() == "locality" || p.city_like || p.settlement_twin)
+            })
+            .map(|(id, _)| id)
+            .collect()
+    }
+
+    fn streets_of(
+        &self,
+        city: Vec<u32>,
+        road: &str,
+        open: bool,
+        cc: Option<&str>,
+        focus: Option<&Focus>,
+        want: usize,
+    ) -> Vec<Suggestion> {
+        self.streets_from(
+            &Typed {
+                parts: vec![road.to_string()],
+                open,
+            },
+            cc,
+            focus,
+            want,
+            &mut StreetRetries {
+                city,
+                ..Default::default()
+            },
+        )
     }
 
     pub(in crate::index) fn suggest_streets(

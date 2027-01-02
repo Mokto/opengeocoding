@@ -146,6 +146,11 @@ praha vodičkova	cz	1	street	cz	50.076	14.438	3
 københavn vesterbrogade	dk	1	street	dk	55.676	12.568	4			
 new york 350 5th avenue	us	1	address	us	40.7484	-73.9857	1			
 london, downing street 10	gb	1	address	gb	51.5034	-0.1276	1			
+praga 100 szczerców	pl	1	address	pl	51.332	19.113	3			
+praga 100 szczer	pl	1	address	pl	51.332	19.113	3			
+platz der republik 1 berlin	de	1	address	de	52.5186	13.3762	1			
+downing street 10 london	gb	1	address	gb	51.5034	-0.1276	1			
+dam 1 amsterdam	nl	1	address	nl	52.3731	4.8913	1			
 rue de rivoli, paris		1	street	fr	48.860	2.340	3			
 avenue des champs-élysées, paris		1	street	fr	48.870	2.307	3			
 oxford street, london		1	street	gb	51.515	-0.142	3			
