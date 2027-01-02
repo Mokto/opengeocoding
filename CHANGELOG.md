@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.1](https://github.com/Mokto/opengeocoding/compare/v1.18.0...v1.18.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* suggest houses when the town follows the number without a comma ([#681](https://github.com/Mokto/opengeocoding/issues/681)) ([292a7a3](https://github.com/Mokto/opengeocoding/commit/292a7a3887f0abe4692c5357622f609be9f47ab5))
+
 ## [1.18.0](https://github.com/Mokto/opengeocoding/compare/v1.17.2...v1.18.0) (2027-01-01)
 
 
