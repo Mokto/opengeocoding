@@ -588,6 +588,45 @@ fn city_first_suggestions_keep_the_street_in_the_named_place() {
 }
 
 #[test]
+fn a_town_after_the_house_number_needs_no_comma() {
+    let at = |text, cc| index().suggest(text, 5, Some(cc), None, false);
+    for (text, cc, road, number) in [
+        ("Rue de Rivoli 2 Paris", "fr", "Rue de Rivoli", "2"),
+        ("Rue de Rivoli 2 Par", "fr", "Rue de Rivoli", "2"),
+        (
+            "Jalan Sultan Ibrahim 21 Kota Bharu",
+            "my",
+            "Jalan Sultan Ibrahim",
+            "21",
+        ),
+        (
+            "Mikołaja Kopernika 11 Damnica",
+            "pl",
+            "Mikołaja Kopernika",
+            "11",
+        ),
+    ] {
+        let found = at(text, cc);
+        assert_eq!(found.first().map(|s| s.kind), Some("address"), "{text}");
+        assert!(
+            metres((found[0].x, found[0].y), house(street(road), number)) < 5.0,
+            "{text}"
+        );
+    }
+    let unknown = at("Mikołaja Kopernika 9999 Damnica", "pl");
+    assert_eq!(unknown.first().map(|s| s.kind), Some("street"));
+    assert!(unknown[0].display_name.contains("Damnica"));
+    for (text, cc) in [
+        ("Mikołaja Kopernika 9999 Damn", "pl"),
+        ("Rue de Rivoli 2 Damnica", "pl"),
+        ("Rue de Rivoli 2 Par ", "fr"),
+        ("Cedar Avenue 104 North Ashford", "us"),
+    ] {
+        assert!(at(text, cc).is_empty(), "{text}");
+    }
+}
+
+#[test]
 fn suggestions_find_houses_postcodes_and_names_in_other_languages() {
     world::id::check_suggest(index());
     let at = |text: &str, cc| index().suggest(text, 5, cc, None, false);
